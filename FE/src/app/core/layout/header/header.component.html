@@ -8,7 +8,7 @@
     </a>
 
     <nav class="header__nav" [attr.aria-label]="'common.nav.main' | transloco">
-      <app-nav-links />
+      <app-nav-links variant="header" />
     </nav>
 
     <app-search-form class="header__search" />
@@ -28,7 +28,7 @@
 
 <app-drawer #menu [heading]="'common.nav.menu' | transloco">
   <nav [attr.aria-label]="'common.nav.main' | transloco">
-    <app-nav-links direction="column" (navigated)="menu.close()" />
+    <app-nav-links variant="drawer" (navigated)="menu.close()" />
   </nav>
   <app-language-switch class="header__menu-language" />
 </app-drawer>

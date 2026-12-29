@@ -36,6 +36,9 @@ Tokens live in src/styles/_tokens.scss. Components use variables, never hex code
 
 ## Header
 - Surface background, 3px primary bottom border.
+- Menu links: hover and active look the same: primary text and a 5px red bar over the
+  header border, growing from the center (150ms), slanted like the logo. In the
+  mobile menu the bar is vertical, on the left. Never two active items.
 
 ## Logo (public/brand/)
 - horizon-logo.svg (mark and wordmark): screens >= 640px, height 48px.

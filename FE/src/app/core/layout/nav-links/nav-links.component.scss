@@ -2,33 +2,115 @@
 
 .nav-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-24);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.nav-links--column {
-  flex-direction: column;
-}
-
 .nav-links__link {
-  display: inline-flex;
+  position: relative;
+  display: flex;
   align-items: center;
   min-height: var(--control-height);
-  border-block: 2px solid transparent;
   color: inherit;
   font-weight: var(--font-weight-bold);
   text-decoration: none;
   white-space: nowrap;
+  transition: color var(--duration-fast) ease-out;
+}
 
-  @include hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+// Header and drawer: hover and active share one red bar and the primary color.
+.nav-links--header,
+.nav-links--drawer {
+  .nav-links__link::after {
+    position: absolute;
+    background: var(--color-price);
+    content: '';
+    transition: transform var(--duration-fast) ease-out;
+  }
+
+  .nav-links__link--active {
+    color: var(--color-primary);
+  }
+
+  .nav-links__link {
+    @include hover {
+      color: var(--color-primary);
+    }
   }
 }
 
-.nav-links__link--active {
-  border-bottom-color: var(--nav-active-color, var(--color-price));
+.nav-links--header {
+  .nav-links__link {
+    height: var(--header-height);
+    padding-inline: var(--space-12);
+
+    // Covers the header border; slanted like the logo.
+    &::after {
+      right: var(--space-8);
+      bottom: calc(-1 * var(--header-border));
+      left: var(--space-8);
+      height: 5px;
+      clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+      transform: scaleX(0);
+    }
+
+    @include hover {
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  .nav-links__link--active::after {
+    transform: scaleX(1);
+  }
+}
+
+.nav-links--drawer {
+  flex-direction: column;
+
+  .nav-links__link {
+    padding-inline: var(--space-16);
+
+    &::after {
+      top: var(--space-8);
+      bottom: var(--space-8);
+      left: 0;
+      width: 3px;
+      transform: scaleY(0);
+    }
+
+    @include hover {
+      &::after {
+        transform: scaleY(1);
+      }
+    }
+  }
+
+  .nav-links__link--active::after {
+    transform: scaleY(1);
+  }
+}
+
+// On a shortcut page "Products" matches too: highlight only the shortcut.
+.nav-links:has(.nav-links__link--shortcut.nav-links__link--active)
+  .nav-links__link--active:not(.nav-links__link--shortcut, :hover) {
+  color: inherit;
+
+  &::after {
+    transform: scale(0);
+  }
+}
+
+.nav-links--footer {
+  flex-wrap: wrap;
+  gap: 0 var(--space-24);
+
+  .nav-links__link {
+    @include hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
 }

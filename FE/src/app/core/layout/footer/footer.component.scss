@@ -2,7 +2,6 @@
 
 .footer {
   --color-focus: var(--color-focus-on-dark);
-  --nav-active-color: transparent;
 
   padding-block: var(--space-32);
   padding-bottom: calc(var(--space-32) + env(safe-area-inset-bottom, 0px));

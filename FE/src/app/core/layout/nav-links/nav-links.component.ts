@@ -11,7 +11,7 @@ import { MAIN_NAV, SHORTCUT_NAV } from './nav-items';
   styleUrl: './nav-links.component.scss',
 })
 export class NavLinksComponent {
-  readonly direction = input<'row' | 'column'>('row');
+  readonly variant = input.required<'header' | 'drawer' | 'footer'>();
   readonly navigated = output<void>();
 
   protected readonly mainNav = MAIN_NAV;

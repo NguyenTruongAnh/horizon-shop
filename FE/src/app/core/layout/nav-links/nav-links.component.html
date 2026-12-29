@@ -1,4 +1,4 @@
-<ul class="nav-links" [class.nav-links--column]="direction() === 'column'">
+<ul [class]="'nav-links nav-links--' + variant()">
   @for (item of mainNav; track item.labelKey) {
     <li>
       <a
@@ -15,7 +15,7 @@
   @for (item of shortcutNav; track item.name) {
     <li>
       <a
-        class="nav-links__link"
+        class="nav-links__link nav-links__link--shortcut"
         [routerLink]="item.path"
         [queryParams]="item.queryParams"
         routerLinkActive="nav-links__link--active"
