@@ -4,7 +4,10 @@ Read docs/business.md before building a feature.
 Paths to docs are from the repo root.
 
 ## Commands (run in FE/)
-- npm start | npm run build | npm test | npm run lint | npm run e2e
+- npm start | npm run build | npm test | npm run lint | npm run format:check
+- npm run build:mock, then npm run serve:ssr: optimized build on port 4000
+- npm run e2e (added in step 11 of docs/plan.md)
+- Install with npm ci. Node version: .nvmrc.
 
 ## Read when needed
 - Writing or reviewing any code: FE/docs/code-quality.md (required)
@@ -49,7 +52,7 @@ src/
   No deep imports, no cycles.
 
 ## Done means
-- npm run lint, npm test and npm run build pass.
+- npm run lint, npm run format:check, npm test and npm run build pass.
 - No hard-coded UI text; new keys exist in vi.json and en.json.
 - Checked at 360px, 768px, 1280px: no horizontal scroll, no broken layout.
 - No layout shift on a slow network.

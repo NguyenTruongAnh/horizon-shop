@@ -2,9 +2,9 @@
 Finish and verify each step before the next, then commit it (docs/git.md). Ask before going
 beyond a step.
 
-0. Node: Angular 22 needs ^22.22.3, ^24.15.0 or >=26. Run git init and add a
+0. (done) Node: Angular 22 needs ^22.22.3, ^24.15.0 or >=26. Run git init and add a
    .gitignore.
-1. Create the Angular 22 project in FE/ with SSR, keep existing files. Set up
+1. (done) Create the Angular 22 project in FE/ with SSR, keep existing files. Set up
    lint, Prettier, tests, angular.json schematics and the development, mock and
    production configurations (FE/docs/api.md). Confirm rxResource with SSR.
 2. Tokens, fonts, i18n, preferences.

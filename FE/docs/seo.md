@@ -31,4 +31,5 @@ the browser (CSR). The app runs locally for now; hosting is undecided.
 
 ## Deployment (later)
 - Two servers: Node runs Angular SSR, another runs the ASP.NET Core API.
-- Configure the allowed hosts of the SSR server.
+- Allowed hosts: angular.json allows localhost only. Add the real domain with the
+  NG_ALLOWED_HOSTS environment variable; other hosts get HTTP 400.

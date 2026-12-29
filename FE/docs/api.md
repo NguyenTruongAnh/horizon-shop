@@ -13,8 +13,7 @@
 - core/api/mock.providers.ts exports an empty list. The development and mock
   configurations swap it for the mock version with fileReplacements in
   angular.json, so mock code (interceptor, data, mock user) never reaches a
-  production build. Do not choose
-  mocks with a runtime flag.
+  production build. Do not choose mocks with a runtime flag.
 
 ## ApiService (core/api/api.service.ts)
 The only class that injects HttpClient, except the i18n loader (core/i18n/).
@@ -73,7 +72,7 @@ All return Observable<T>.
 
 ## Requests
 - Api classes return Observables. Pages read them with rxResource, which cancels
-  stale requests and exposes loading and error as signals. Confirm its status
-  and SSR behavior in step 1 of docs/plan.md.
+  stale requests and exposes loading and error as signals (stable since v22;
+  checked with SSR, transfer cache and HTTP 404).
 - Search: debounce 300ms.
 - Avoid repeating the same request on server and client (HTTP transfer cache).
