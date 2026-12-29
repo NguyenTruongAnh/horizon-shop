@@ -1,0 +1,34 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="header__logo" routerLink="/" aria-label="Horizon">
+      <picture>
+        <source media="(min-width: 640px)" srcset="/brand/horizon-logo.svg" />
+        <img src="/brand/horizon-icon.svg" alt="" />
+      </picture>
+    </a>
+
+    <nav class="header__nav" [attr.aria-label]="'common.nav.main' | transloco">
+      <app-nav-links />
+    </nav>
+
+    <app-search-form class="header__search" />
+    <app-language-switch class="header__language" />
+
+    <button
+      type="button"
+      class="header__menu-button"
+      aria-haspopup="dialog"
+      [attr.aria-label]="'common.actions.openMenu' | transloco"
+      (click)="menu.open()"
+    >
+      <svg lucideMenu aria-hidden="true"></svg>
+    </button>
+  </div>
+</header>
+
+<app-drawer #menu [heading]="'common.nav.menu' | transloco">
+  <nav [attr.aria-label]="'common.nav.main' | transloco">
+    <app-nav-links direction="column" (navigated)="menu.close()" />
+  </nav>
+  <app-language-switch class="header__menu-language" />
+</app-drawer>

@@ -1,0 +1,16 @@
+<ng-template #panel>
+  <div class="drawer">
+    <div class="drawer__header">
+      <h2 class="drawer__heading">{{ heading() }}</h2>
+      <button
+        type="button"
+        class="drawer__close"
+        [attr.aria-label]="'common.actions.close' | transloco"
+        (click)="close()"
+      >
+        <svg lucideX aria-hidden="true"></svg>
+      </button>
+    </div>
+    <ng-content />
+  </div>
+</ng-template>

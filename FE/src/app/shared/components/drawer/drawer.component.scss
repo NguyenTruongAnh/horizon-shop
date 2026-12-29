@@ -1,0 +1,31 @@
+@use 'mixins' as *;
+
+.drawer {
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-16);
+  padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom, 0px));
+  background: var(--color-surface);
+  animation: drawer-in var(--duration-slow) ease-out;
+}
+
+.drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-16);
+}
+
+.drawer__heading {
+  font-size: var(--font-size-lg);
+}
+
+.drawer__close {
+  @include icon-button;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}

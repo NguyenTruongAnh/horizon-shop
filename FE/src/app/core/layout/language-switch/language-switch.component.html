@@ -1,0 +1,14 @@
+<div class="language-switch" role="group" [attr.aria-label]="'common.language.label' | transloco">
+  @for (language of languages; track language) {
+    <button
+      type="button"
+      class="language-switch__option"
+      [attr.lang]="language"
+      [attr.aria-pressed]="language === currentLanguage()"
+      [attr.aria-label]="'common.language.' + language | transloco"
+      (click)="selectLanguage(language)"
+    >
+      {{ language }}
+    </button>
+  }
+</div>

@@ -21,7 +21,7 @@ Use these everywhere. Ask before adding anything else.
 - Markdown: render the marked output with [innerHTML] so Angular sanitizes it.
   Never use bypassSecurityTrustHtml.
 - Wrap each third-party widget in one component in shared/, so features never
-  import the library directly.
+  import the library directly. Icons are the exception: import them one by one.
 - Lazy load Swiper and PhotoSwipe with @defer; browser only (SSR safe).
 
 ## Motion

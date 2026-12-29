@@ -1,8 +1,8 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
-  {
-    path: '**',
-    renderMode: RenderMode.Server,
-  },
+  { path: '', renderMode: RenderMode.Server },
+  { path: 'products', renderMode: RenderMode.Server },
+  { path: 'contact', renderMode: RenderMode.Prerender },
+  { path: '**', renderMode: RenderMode.Server, status: 404 },
 ];

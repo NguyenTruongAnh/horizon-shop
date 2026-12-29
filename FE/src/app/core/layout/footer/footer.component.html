@@ -1,0 +1,17 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <img
+        class="footer__logo"
+        src="/brand/horizon-logo-dark.svg"
+        alt="Horizon"
+        width="179"
+        height="48"
+      />
+      <p class="footer__tagline">{{ 'common.footer.tagline' | transloco }}</p>
+    </div>
+    <nav [attr.aria-label]="'common.nav.footer' | transloco">
+      <app-nav-links />
+    </nav>
+  </div>
+</footer>

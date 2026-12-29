@@ -4,13 +4,41 @@
       "search": "Search",
       "openMenu": "Open menu",
       "retry": "Retry",
-      "viewMore": "View more"
+      "viewMore": "View more",
+      "close": "Close",
+      "skipToContent": "Skip to main content",
+      "backHome": "Back to home"
     },
     "validation": {
       "required": "This field is required"
     },
     "errors": {
-      "loadFailed": "Could not load data"
+      "loadFailed": "Could not load data",
+      "notFoundTitle": "Page not found",
+      "notFoundMessage": "The page you are looking for does not exist or has moved."
+    },
+    "nav": {
+      "menu": "Menu",
+      "main": "Main menu",
+      "footer": "Footer menu",
+      "home": "Home",
+      "products": "Products",
+      "contact": "Contact"
+    },
+    "search": {
+      "label": "Search products",
+      "placeholder": "Search products"
+    },
+    "language": {
+      "label": "Language",
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "footer": {
+      "tagline": "Model kits, figures and action figures."
+    },
+    "messages": {
+      "comingSoon": "This page is under construction."
     }
   },
   "product": {
@@ -23,6 +51,10 @@
       "inStock": "In stock",
       "preOrder": "Pre-order",
       "soldOut": "Sold out"
+    },
+    "meta": {
+      "listTitle": "Products",
+      "listDescription": "Browse model kits, figures and action figures at Horizon."
     }
   },
   "contact": {
@@ -30,6 +62,16 @@
     "zalo": "Chat on Zalo",
     "facebook": "Message on Facebook",
     "phone": "Call us",
-    "copyLink": "Copy product link"
+    "copyLink": "Copy product link",
+    "meta": {
+      "title": "Contact",
+      "description": "Contact Horizon by Zalo, Facebook or phone."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Home",
+      "description": "Horizon showcases model kits, figures and action figures from Bandai, Kotobukiya and more."
+    }
   }
 }

@@ -1,0 +1,14 @@
+@use 'mixins' as *;
+
+// Outer wrapper of every page: width, side gutters and vertical rhythm.
+.page {
+  @include container;
+
+  display: grid;
+  gap: var(--space-16);
+  padding-block: var(--space-24);
+
+  @include from-desktop {
+    padding-block: var(--space-48);
+  }
+}

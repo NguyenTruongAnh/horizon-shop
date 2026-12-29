@@ -1,0 +1,28 @@
+<ul class="nav-links" [class.nav-links--column]="direction() === 'column'">
+  @for (item of mainNav; track item.labelKey) {
+    <li>
+      <a
+        class="nav-links__link"
+        [routerLink]="item.path"
+        routerLinkActive="nav-links__link--active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="item.activeMatch"
+        (click)="navigated.emit()"
+        >{{ item.labelKey | transloco }}</a
+      >
+    </li>
+  }
+  @for (item of shortcutNav; track item.name) {
+    <li>
+      <a
+        class="nav-links__link"
+        [routerLink]="item.path"
+        [queryParams]="item.queryParams"
+        routerLinkActive="nav-links__link--active"
+        [routerLinkActiveOptions]="item.activeMatch"
+        (click)="navigated.emit()"
+        >{{ item.name }}</a
+      >
+    </li>
+  }
+</ul>

@@ -1,2 +1,8 @@
-<h1>Horizon</h1>
-<router-outlet />
+<a class="skip-link" href="#main" (click)="skipToContent($event, main)">{{
+  'common.actions.skipToContent' | transloco
+}}</a>
+<app-header />
+<main #main id="main" class="main" tabindex="-1">
+  <router-outlet />
+</main>
+<app-footer />

@@ -7,8 +7,10 @@ beyond a step.
 1. (done) Create the Angular 22 project in FE/ with SSR, keep existing files. Set up
    lint, Prettier, tests, angular.json schematics and the development, mock and
    production configurations (FE/docs/api.md). Confirm rxResource with SSR.
-2. Tokens, fonts, i18n, preferences.
-3. Layout (header, footer), routing, 404.
+2. (done) Tokens, fonts, i18n, preferences.
+3. (done) Layout (header, footer), routing, 404. Still to add with their pages:
+   /products/:slug (step 8), /login and /forbidden (step 10), canonical URL and
+   Open Graph tags (step 8).
 4. core: ApiService, interceptors, mock data.
 5. shared: product-image, skeleton, empty and error states.
 6. Product card and contact dialog.

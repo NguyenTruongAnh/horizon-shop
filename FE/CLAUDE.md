@@ -33,7 +33,7 @@ Paths to docs are from the repo root.
 src/
   environments/
   app/
-    core/        # api/, auth/, layout/, error/, i18n/, preferences/
+    core/        # api/, auth/, layout/, error/, i18n/, preferences/, seo/
     shared/      # business-free components, pipes, directives
     features/
       <name>/       # product, home, contact

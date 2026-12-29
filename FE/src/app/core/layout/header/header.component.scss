@@ -1,0 +1,71 @@
+@use 'mixins' as *;
+
+:host {
+  position: sticky;
+  z-index: var(--z-header);
+  top: 0;
+}
+
+.header {
+  border-bottom: 3px solid var(--color-primary);
+  background: var(--color-surface);
+}
+
+.header__inner {
+  @include container;
+
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  min-height: 64px;
+
+  @include from-tablet {
+    gap: var(--space-16);
+  }
+}
+
+.header__logo {
+  flex: none;
+
+  img {
+    width: 44px;
+    height: 44px;
+
+    @include from-tablet {
+      width: 179px;
+      height: 48px;
+    }
+  }
+}
+
+.header__search {
+  flex: 1;
+  min-width: 0;
+
+  @include from-desktop {
+    max-width: 320px;
+    margin-left: auto;
+  }
+}
+
+.header__nav,
+.header__language {
+  display: none;
+
+  @include from-desktop {
+    display: block;
+  }
+}
+
+.header__menu-language {
+  // Aligns the first label, centered in its button, with the links above.
+  margin-left: calc(-1 * var(--space-12));
+}
+
+.header__menu-button {
+  @include icon-button;
+
+  @include from-desktop {
+    display: none;
+  }
+}

@@ -1,0 +1,25 @@
+<!-- action and name keep the search working before hydration. -->
+<form
+  class="search-form"
+  role="search"
+  action="/products"
+  method="get"
+  (submit)="search($event, query.value)"
+>
+  <input
+    #query
+    class="search-form__input"
+    type="search"
+    name="q"
+    autocomplete="off"
+    [attr.aria-label]="'common.search.label' | transloco"
+    [placeholder]="'common.search.placeholder' | transloco"
+  />
+  <button
+    type="submit"
+    class="search-form__submit"
+    [attr.aria-label]="'common.actions.search' | transloco"
+  >
+    <svg lucideSearch aria-hidden="true"></svg>
+  </button>
+</form>

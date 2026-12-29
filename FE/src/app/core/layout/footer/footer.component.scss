@@ -1,0 +1,30 @@
+@use 'mixins' as *;
+
+.footer {
+  --color-focus: var(--color-focus-on-dark);
+  --nav-active-color: transparent;
+
+  padding-block: var(--space-32);
+  padding-bottom: calc(var(--space-32) + env(safe-area-inset-bottom, 0px));
+  background: var(--color-text);
+  color: var(--color-on-dark);
+}
+
+.footer__inner {
+  @include container;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+
+  @include from-desktop {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.footer__tagline {
+  margin-top: var(--space-12);
+  font-size: var(--font-size-sm);
+}

@@ -70,6 +70,9 @@ Tokens live in src/styles/_tokens.scss. Components use variables, never hex code
 - Sizes: 12, 14, 16 (body), 20, 24, 32px, declared as tokens in rem.
 
 ## Other tokens
+- Content width: 1280px at most; side gutter 16px, 32px from 1024px. Wrap each
+  page in the .page class.
+- --color-focus: primary; --color-focus-on-dark inside dark areas.
 - Spacing: 4, 8, 12, 16, 24, 32, 48px.
 - Radius: 4, 8, 12px.
 - Breakpoints: 640px, 1024px, defined once as SCSS mixins.

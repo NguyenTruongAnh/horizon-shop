@@ -16,8 +16,7 @@
   production build. Do not choose mocks with a runtime flag.
 
 ## ApiService (core/api/api.service.ts)
-The only class that injects HttpClient, except the i18n loader (core/i18n/).
-Prefixes environment.apiUrl.
+The only class that injects HttpClient. Prefixes environment.apiUrl.
   get<T>(path, params?)   post<T>(path, body)
   patch<T>(path, body)    delete<T>(path)
 All return Observable<T>.

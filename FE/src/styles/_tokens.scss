@@ -1,0 +1,61 @@
+:root {
+  --color-bg: #f5f8ff;
+  --color-surface: #fff;
+  --color-text: #101828;
+  --color-text-muted: #475467;
+  --color-border: #d0d5dd;
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-primary-active: #1e3a8a;
+  --color-price: #d92d20;
+  --color-preorder: #ffc400;
+  --color-preorder-hover: #e6ae00;
+  --color-preorder-active: #cc9a00;
+  --color-stock-bg: #dcfae6;
+  --color-stock-text: #085d3a;
+  --color-soldout-bg: #e4e7ec;
+  --color-soldout-text: #344054;
+  --color-soldout-frame: #98a2b3;
+  --color-outline: #667085;
+  --color-outline-hover: #f2f4f7;
+  --color-outline-active: #e4e7ec;
+  --color-on-primary: #fff;
+  --color-on-dark: #fff;
+  --color-focus: var(--color-primary);
+  --color-focus-on-dark: #3b82f6;
+
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-heading: 'Saira', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-regular: 400;
+  --font-weight-bold: 600;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --control-height: 44px;
+  --layout-max-width: 1280px;
+
+  --duration-fast: 150ms;
+  --duration-slow: 250ms;
+
+  // The CDK overlay (drawer, dialog) uses 1000.
+  --z-header: 100;
+  --z-drawer: 1000;
+  --z-dialog: 1000;
+  --z-toast: 1100;
+}

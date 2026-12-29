@@ -4,13 +4,41 @@
       "search": "Tìm kiếm",
       "openMenu": "Mở menu",
       "retry": "Thử lại",
-      "viewMore": "Xem thêm"
+      "viewMore": "Xem thêm",
+      "close": "Đóng",
+      "skipToContent": "Bỏ qua, đến nội dung chính",
+      "backHome": "Về trang chủ"
     },
     "validation": {
       "required": "Vui lòng nhập thông tin này"
     },
     "errors": {
-      "loadFailed": "Không tải được dữ liệu"
+      "loadFailed": "Không tải được dữ liệu",
+      "notFoundTitle": "Không tìm thấy trang",
+      "notFoundMessage": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi."
+    },
+    "nav": {
+      "menu": "Menu",
+      "main": "Menu chính",
+      "footer": "Menu cuối trang",
+      "home": "Trang chủ",
+      "products": "Sản phẩm",
+      "contact": "Liên hệ"
+    },
+    "search": {
+      "label": "Tìm sản phẩm",
+      "placeholder": "Tìm sản phẩm"
+    },
+    "language": {
+      "label": "Ngôn ngữ",
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "footer": {
+      "tagline": "Mô hình lắp ráp, figure và action figure."
+    },
+    "messages": {
+      "comingSoon": "Nội dung trang này đang được xây dựng."
     }
   },
   "product": {
@@ -23,6 +51,10 @@
       "inStock": "Còn hàng",
       "preOrder": "Đặt trước",
       "soldOut": "Hết hàng"
+    },
+    "meta": {
+      "listTitle": "Sản phẩm",
+      "listDescription": "Danh sách mô hình lắp ráp, figure và action figure tại Horizon."
     }
   },
   "contact": {
@@ -30,6 +62,16 @@
     "zalo": "Chat qua Zalo",
     "facebook": "Nhắn qua Facebook",
     "phone": "Gọi điện",
-    "copyLink": "Sao chép link sản phẩm"
+    "copyLink": "Sao chép link sản phẩm",
+    "meta": {
+      "title": "Liên hệ",
+      "description": "Liên hệ Horizon qua Zalo, Facebook hoặc điện thoại."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Trang chủ",
+      "description": "Horizon giới thiệu mô hình lắp ráp, figure và action figure từ Bandai, Kotobukiya và nhiều hãng khác."
+    }
   }
 }
