@@ -1,0 +1,19 @@
+# Build plan
+Finish and verify each step before the next, then commit it. Ask before going
+beyond a step.
+
+0. Node: Angular 22 needs ^22.22.3, ^24.15.0 or >=26. Run git init and add a
+   .gitignore.
+1. Create the Angular 22 project in FE/ with SSR, keep existing files. Set up
+   lint, Prettier, tests, angular.json schematics and the development, mock and
+   production configurations (FE/docs/api.md). Confirm rxResource with SSR.
+2. Tokens, fonts, i18n, preferences.
+3. Layout (header, footer), routing, 404.
+4. core: ApiService, interceptors, mock data.
+5. shared: product-image, skeleton, empty and error states.
+6. Product card and contact dialog.
+7. Product list page.
+8. Product detail page.
+9. Home and contact pages.
+10. core/auth: guards and permission directive.
+11. Playwright flows, accessibility and performance check on the mock build.

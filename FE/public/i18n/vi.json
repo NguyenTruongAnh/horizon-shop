@@ -1,0 +1,35 @@
+{
+  "common": {
+    "actions": {
+      "search": "Tìm kiếm",
+      "openMenu": "Mở menu",
+      "retry": "Thử lại",
+      "viewMore": "Xem thêm"
+    },
+    "validation": {
+      "required": "Vui lòng nhập thông tin này"
+    },
+    "errors": {
+      "loadFailed": "Không tải được dữ liệu"
+    }
+  },
+  "product": {
+    "actions": {
+      "buyNow": "Liên hệ mua",
+      "preOrder": "Đặt trước ngay",
+      "askRestock": "Hỏi khi có hàng"
+    },
+    "status": {
+      "inStock": "Còn hàng",
+      "preOrder": "Đặt trước",
+      "soldOut": "Hết hàng"
+    }
+  },
+  "contact": {
+    "title": "Liên hệ mua hàng",
+    "zalo": "Chat qua Zalo",
+    "facebook": "Nhắn qua Facebook",
+    "phone": "Gọi điện",
+    "copyLink": "Sao chép link sản phẩm"
+  }
+}

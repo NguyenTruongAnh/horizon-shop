@@ -1,0 +1,91 @@
+# Business
+
+## Phase 1 scope
+- Visitors browse products without logging in.
+- NO cart, payment or admin screens.
+- Every buy button opens a contact dialog: Zalo, Facebook, phone.
+- Login and permissions are prepared in code only, for later use.
+- Selling online (cart, payment) is a possible later phase. Do not build it now.
+
+## Pages
+| Route | Content |
+|---|---|
+| / | Banner, new products, featured products |
+| /products | Search, filter, sort, pagination |
+| /products/:slug | Product detail |
+| /contact | Contact information |
+| ** | 404 not found |
+| /login, /forbidden | Placeholders |
+
+## Product
+| Field | Notes |
+|---|---|
+| id, slug, name | slug is used in the URL |
+| price | VND, integer, required |
+| images | url, alt, width, height (px); first is the cover; see Product images |
+| category | kind of product: model_kit, figure, action_figure, other |
+| brand | manufacturer, { slug, name }: Bandai, Kotobukiya, Good Smile, ... |
+| series | product line, { slug, name }: Gundam, Frame Arms Girl, Megami Device, ...; optional |
+| grade, scale | e.g. HG, 1/144 or 1/7; optional |
+| status | in_stock, pre_order, sold_out |
+| createdAt | ISO 8601; drives "new products" |
+| isFeatured | boolean; drives "featured products" |
+| description | Markdown: intro, box contents, notes; optional |
+
+- Gundam is a series, not a brand: its manufacturer is Bandai.
+- Brands and series are data: adding one must not require a code change.
+- Names and descriptions are shown as the API returns them in every UI language.
+- TODO (owner): do pre-order products need an expected date or a deposit? Are
+  there products with "contact for price"?
+
+## Product images
+- Upload standard: ratio 4:5, recommended 1200x1500px, product centered with
+  about 8% margin on each side.
+- The site always fills a 4:5 frame: an image with another ratio loses its
+  edges but never leaves empty bands. Zoom shows the full original.
+- Later: the admin upload has a 4:5 crop step; the backend validates the ratio
+  and generates smaller sizes.
+
+## Status
+Vietnamese text shown below; the code uses translation keys.
+| status | Label (UI) | Button (UI) |
+|---|---|---|
+| in_stock | Còn hàng | Liên hệ mua |
+| pre_order | Đặt trước | Đặt trước ngay |
+| sold_out | Hết hàng | Hỏi khi có hàng (enabled) |
+
+## Rules
+- sold_out products stay in the list.
+- Search, filters, sort and page are kept in query params.
+
+## Listing
+- Page size 12. Sort: newest (default), price ascending, price descending.
+- Home: 8 newest; up to 8 featured.
+- Search matches product name, brand and series; ignores case and Vietnamese
+  accents.
+- Related products: same series first, then same category; exclude the current
+  product; at most 4. Hide the block when empty.
+
+## Contact
+- Zalo (https://zalo.me/<phone>), Facebook (page or Messenger link), phone (tel:).
+- Values live in one config file, never in components. TODO: real values.
+- The dialog shows the product name and a "copy link" action.
+
+## Navigation and home
+- Menu: Home, Products, Contact; shortcuts Gundam (/products?series=gundam) and
+  Kotobukiya (/products?brand=kotobukiya).
+- Header search opens /products?q=...
+- Home banner: one static image and a link to /products.
+- /contact: the three contact channels.
+
+## Filters
+- category, brand, series, status. Each accepts several values: any value within
+  one filter, all filters combined.
+- Changing the search, a filter or the sort goes back to page 1.
+- Ignore unknown or invalid query param values.
+
+## Mock data
+- 30 products covering every status and category, at least 3 brands and 4 series,
+  missing series/grade/scale/description, long names, and one broken image.
+- Images are 4:5, plus a few with other ratios to test cropping.
+- Images are generated placeholders in FE/public/mock/.

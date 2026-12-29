@@ -1,0 +1,35 @@
+{
+  "common": {
+    "actions": {
+      "search": "Search",
+      "openMenu": "Open menu",
+      "retry": "Retry",
+      "viewMore": "View more"
+    },
+    "validation": {
+      "required": "This field is required"
+    },
+    "errors": {
+      "loadFailed": "Could not load data"
+    }
+  },
+  "product": {
+    "actions": {
+      "buyNow": "Contact to buy",
+      "preOrder": "Pre-order now",
+      "askRestock": "Ask about restock"
+    },
+    "status": {
+      "inStock": "In stock",
+      "preOrder": "Pre-order",
+      "soldOut": "Sold out"
+    }
+  },
+  "contact": {
+    "title": "Contact to buy",
+    "zalo": "Chat on Zalo",
+    "facebook": "Message on Facebook",
+    "phone": "Call us",
+    "copyLink": "Copy product link"
+  }
+}

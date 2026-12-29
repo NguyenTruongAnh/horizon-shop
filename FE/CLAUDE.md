@@ -1,0 +1,57 @@
+# Horizon frontend (Angular 22)
+Read docs/business.md before building a feature.
+
+Paths to docs are from the repo root.
+
+## Commands (run in FE/)
+- npm start | npm run build | npm test | npm run lint | npm run e2e
+
+## Read when needed
+- Writing or reviewing any code: FE/docs/code-quality.md (required)
+- Tests: FE/docs/testing.md
+- Language and theme choice: FE/docs/preferences.md
+- Routes, rendering, SEO: FE/docs/seo.md
+- Colors, logo, cards, buttons: FE/docs/style.md
+- Layout, images, loading, responsive: FE/docs/ux.md
+- HTTP, environment, mock data, errors: FE/docs/api.md
+- Login and permissions: FE/docs/auth.md
+- Any user-visible text: FE/docs/i18n.md (required)
+- Forms and state: FE/docs/forms-state.md
+- Product pages: FE/src/app/features/product/CLAUDE.md
+
+- UI libraries, icons, animation: FE/docs/libraries.md
+
+## Stack
+- Standalone components, signals, TypeScript strict, zoneless, @if/@for.
+- OnPush is the default since v22: do not declare it, do not use Eager.
+- SSR for the first load, then CSR navigation (@angular/ssr). SCSS.
+
+## Structure
+src/
+  environments/
+  app/
+    core/        # api/, auth/, layout/, error/, i18n/, preferences/
+    shared/      # business-free components, pipes, directives
+    features/
+      <name>/       # product, home, contact
+        pages/ components/ services/ models/ mocks/
+        <name>.routes.ts
+    app.config.ts
+    app.routes.ts
+
+## Placement
+- Default: features/<name>/components/.
+- Move to shared/ only when at least 2 features need the same behavior and
+  it holds no business logic. Ask me first.
+- shared/ calls no APIs and never imports from features/.
+- A feature may import another feature only through its public-api.ts
+  (e.g. home uses ProductCardComponent and ProductApi from product).
+  No deep imports, no cycles.
+
+## Done means
+- npm run lint, npm test and npm run build pass.
+- No hard-coded UI text; new keys exist in vi.json and en.json.
+- Checked at 360px, 768px, 1280px: no horizontal scroll, no broken layout.
+- No layout shift on a slow network.
+- No hydration errors in the browser console.
+- npm run e2e passes when a main flow changed (browse, filter, detail, contact).
