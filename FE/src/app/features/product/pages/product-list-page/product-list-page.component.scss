@@ -1,0 +1,40 @@
+@use 'mixins' as *;
+
+.product-list {
+  @include from-desktop {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: var(--space-32);
+    align-items: start;
+  }
+}
+
+.product-list__sidebar {
+  display: none;
+
+  @include from-desktop {
+    display: block;
+  }
+}
+
+.product-list__content {
+  display: grid;
+  gap: var(--space-16);
+  justify-items: start;
+}
+
+.product-list__catalog-button {
+  @include part;
+
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: center;
+  min-height: var(--control-height);
+  padding-inline: var(--space-16);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+
+  @include from-desktop {
+    display: none;
+  }
+}

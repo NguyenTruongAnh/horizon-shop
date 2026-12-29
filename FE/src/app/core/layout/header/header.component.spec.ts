@@ -36,13 +36,6 @@ describe('HeaderComponent', () => {
     expect(search('   ')).toHaveBeenCalledWith(['/products'], { queryParams: {} });
   });
 
-  it('links the shortcuts to filtered product lists', () => {
-    const links = [...element.querySelectorAll('nav a')].map((link) => link.getAttribute('href'));
-
-    expect(links).toContain('/products?series=gundam');
-    expect(links).toContain('/products?brand=kotobukiya');
-  });
-
   it('opens the menu and closes it after choosing a link', async () => {
     element.querySelector<HTMLButtonElement>('[aria-haspopup=dialog]')!.click();
     await fixture.whenStable();

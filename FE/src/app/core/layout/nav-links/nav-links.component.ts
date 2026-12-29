@@ -2,7 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { MAIN_NAV, SHORTCUT_NAV } from './nav-items';
+import { MAIN_NAV } from './nav-items';
 
 @Component({
   selector: 'app-nav-links',
@@ -15,5 +15,4 @@ export class NavLinksComponent {
   readonly navigated = output<void>();
 
   protected readonly mainNav = MAIN_NAV;
-  protected readonly shortcutNav = SHORTCUT_NAV;
 }

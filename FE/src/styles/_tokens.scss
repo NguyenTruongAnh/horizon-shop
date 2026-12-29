@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 :root {
   --color-bg: #f5f8ff;
   --color-surface: #fff;
@@ -7,6 +9,7 @@
   --color-primary: #1d4ed8;
   --color-primary-hover: #1e40af;
   --color-primary-active: #1e3a8a;
+  --color-primary-soft: #dce7ff;
   --color-price: #d92d20;
   --color-preorder: #ffc400;
   --color-preorder-hover: #e6ae00;
@@ -21,6 +24,14 @@
   --color-outline-active: #e4e7ec;
   --color-on-primary: #fff;
   --color-on-dark: #fff;
+  --color-surface-dark: var(--color-text);
+  --color-surface-dark-hover: #1f2a44;
+
+  // Runner design language, see docs/FE/style.md.
+  --color-rail: #98a2b3;
+  --color-rail-on-dark: #475467;
+  --color-cut: var(--color-price);
+  --rail-width: 4px;
   --color-focus: var(--color-primary);
   --color-focus-on-dark: #3b82f6;
 
@@ -49,7 +60,6 @@
 
   --control-height: 44px;
   --header-height: 64px;
-  --header-border: 3px;
   --layout-max-width: 1280px;
 
   --duration-fast: 150ms;
@@ -60,4 +70,10 @@
   --z-drawer: 1000;
   --z-dialog: 1000;
   --z-toast: 1100;
+}
+
+@include from-desktop {
+  :root {
+    --header-height: 80px;
+  }
 }

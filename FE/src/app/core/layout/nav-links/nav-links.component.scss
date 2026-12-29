@@ -8,7 +8,6 @@
 }
 
 .nav-links__link {
-  position: relative;
   display: flex;
   align-items: center;
   min-height: var(--control-height);
@@ -16,90 +15,98 @@
   font-weight: var(--font-weight-bold);
   text-decoration: none;
   white-space: nowrap;
-  transition: color var(--duration-fast) ease-out;
 }
 
-// Header and drawer: hover and active share one red bar and the primary color.
-.nav-links--header,
-.nav-links--drawer {
-  .nav-links__link::after {
-    position: absolute;
-    background: var(--color-price);
-    content: '';
-    transition: transform var(--duration-fast) ease-out;
-  }
-
-  .nav-links__link--active {
-    color: var(--color-primary);
-  }
-
-  .nav-links__link {
-    @include hover {
-      color: var(--color-primary);
-    }
-  }
-}
-
+// Horizontal runner: parts hang between two rails.
 .nav-links--header {
-  .nav-links__link {
-    height: var(--header-height);
-    padding-inline: var(--space-12);
+  position: relative;
+  gap: 20px;
+  align-items: center;
+  height: var(--header-height);
+  padding-inline: 20px;
 
-    // Covers the header border; slanted like the logo.
-    &::after {
-      right: var(--space-8);
-      bottom: calc(-1 * var(--header-border));
-      left: var(--space-8);
-      height: 5px;
-      clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
-      transform: scaleX(0);
-    }
-
-    @include hover {
-      &::after {
-        transform: scaleX(1);
-      }
-    }
+  &::before,
+  &::after {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: var(--rail-width);
+    border-radius: 2px;
+    background: var(--color-rail-on-dark);
+    content: '';
   }
 
-  .nav-links__link--active::after {
-    transform: scaleX(1);
+  &::before {
+    top: 9px;
   }
-}
-
-.nav-links--drawer {
-  flex-direction: column;
-
-  .nav-links__link {
-    padding-inline: var(--space-16);
-
-    &::after {
-      top: var(--space-8);
-      bottom: var(--space-8);
-      left: 0;
-      width: 3px;
-      transform: scaleY(0);
-    }
-
-    @include hover {
-      &::after {
-        transform: scaleY(1);
-      }
-    }
-  }
-
-  .nav-links__link--active::after {
-    transform: scaleY(1);
-  }
-}
-
-// On a shortcut page "Products" matches too: highlight only the shortcut.
-.nav-links:has(.nav-links__link--shortcut.nav-links__link--active)
-  .nav-links__link--active:not(.nav-links__link--shortcut, :hover) {
-  color: inherit;
 
   &::after {
-    transform: scale(0);
+    bottom: 9px;
+  }
+
+  .nav-links__link {
+    position: relative;
+    padding-inline: 18px;
+    border: 2px solid var(--color-rail-on-dark);
+    border-radius: var(--radius-md);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    transition:
+      background-color var(--duration-fast) ease-out,
+      border-color var(--duration-fast) ease-out;
+
+    // Gates to the rails.
+    &::before,
+    &::after {
+      position: absolute;
+      left: calc(50% - 3px);
+      width: 6px;
+      height: 7px;
+      background: var(--color-rail-on-dark);
+      content: '';
+      transition: transform var(--duration-fast) ease-out;
+    }
+
+    &::before {
+      bottom: 100%;
+      transform-origin: top;
+    }
+
+    &::after {
+      top: 100%;
+      transform-origin: bottom;
+    }
+
+    @include hover {
+      border-color: var(--color-on-dark);
+      background: var(--color-surface-dark-hover);
+    }
+
+    &[aria-current='page'] {
+      @include part-selected;
+
+      &::before,
+      &::after {
+        background: var(--color-cut);
+        transform: scaleY(0.35);
+      }
+    }
+  }
+}
+
+.nav-links--drawer {
+  @include runner-list;
+
+  gap: var(--space-12);
+
+  .nav-links__link {
+    @include runner-list-part;
+
+    min-height: 52px;
+    padding-inline: var(--space-16);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
   }
 }
 

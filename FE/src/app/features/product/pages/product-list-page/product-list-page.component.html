@@ -1,4 +1,27 @@
-<section class="page">
-  <h1>{{ 'product.meta.listTitle' | transloco }}</h1>
-  <p>{{ 'common.messages.comingSoon' | transloco }}</p>
-</section>
+<div class="page product-list">
+  <aside class="product-list__sidebar">
+    <nav [attr.aria-label]="'product.catalog.heading' | transloco">
+      <app-catalog-menu [filters]="filters()" />
+    </nav>
+  </aside>
+
+  <section class="product-list__content">
+    <h1>{{ 'product.meta.listTitle' | transloco }}</h1>
+    <button
+      type="button"
+      class="product-list__catalog-button"
+      aria-haspopup="dialog"
+      (click)="catalog.open()"
+    >
+      <svg lucideLayoutGrid aria-hidden="true"></svg>
+      {{ 'product.catalog.heading' | transloco }}
+    </button>
+    <p>{{ 'common.messages.comingSoon' | transloco }}</p>
+  </section>
+</div>
+
+<app-drawer #catalog [heading]="'product.catalog.heading' | transloco">
+  <nav [attr.aria-label]="'product.catalog.heading' | transloco">
+    <app-catalog-menu [filters]="filters()" (navigated)="catalog.close()" />
+  </nav>
+</app-drawer>

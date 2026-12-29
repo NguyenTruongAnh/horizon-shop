@@ -1,21 +1,23 @@
 @use 'mixins' as *;
 
+// Colors default to light areas; dark areas override the --switch-* values.
 .language-switch {
   display: inline-flex;
+  border: 2px solid var(--switch-rail, var(--color-rail));
+  border-radius: var(--radius-md);
 }
 
 .language-switch__option {
   @include icon-button;
 
-  color: var(--color-text-muted);
+  border-radius: 6px;
+  font-family: var(--font-heading);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
+  font-weight: 700;
   text-transform: uppercase;
 
   &[aria-pressed='true'] {
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+    background: var(--switch-selected, var(--color-text));
+    color: var(--switch-on-selected, var(--color-on-dark));
   }
 }

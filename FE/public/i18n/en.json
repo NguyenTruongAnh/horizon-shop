@@ -55,6 +55,16 @@
     "meta": {
       "listTitle": "Products",
       "listDescription": "Browse model kits, figures and action figures at Horizon."
+    },
+    "catalog": {
+      "all": "All {{name}}",
+      "allProducts": "All products",
+      "heading": "Categories",
+      "gundam": "Gundam",
+      "kotobukiya": "Kotobukiya",
+      "figure": "Figures",
+      "actionFigure": "Action figures",
+      "allShort": "All"
     }
   },
   "contact": {

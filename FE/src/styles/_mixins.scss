@@ -48,6 +48,82 @@ $desktop: 1024px;
   transition: background-color var(--duration-fast) ease-out;
 
   @include hover {
-    background: var(--color-outline-hover);
+    background: var(--icon-button-hover, var(--color-outline-hover));
+  }
+}
+
+// A plastic part: the base shape of links, buttons and cards.
+@mixin part {
+  border: 2px solid var(--color-rail);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition:
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out;
+
+  @include hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+}
+
+// The selected part, cut from its runner.
+@mixin part-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+// Vertical runner: a rail on the left of a list, with a gate to every part.
+@mixin runner-list {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0 0 0 20px;
+  list-style: none;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--rail-width);
+    border-radius: 2px;
+    background: var(--color-rail);
+    content: '';
+  }
+}
+
+// A link in a runner-list. Mark the selected one with aria-current="page".
+@mixin runner-list-part {
+  @include part;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding-inline: var(--space-12);
+  color: var(--color-text);
+  text-decoration: none;
+
+  &::before {
+    position: absolute;
+    right: calc(100% + 2px);
+    width: 16px;
+    height: 6px;
+    background: var(--color-rail);
+    content: '';
+    transform-origin: left;
+    transition: transform var(--duration-fast) ease-out;
+  }
+
+  &[aria-current='page'] {
+    @include part-selected;
+
+    &::before {
+      background: var(--color-cut);
+      transform: scaleX(0.4);
+    }
   }
 }

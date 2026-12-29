@@ -55,6 +55,16 @@
     "meta": {
       "listTitle": "Sản phẩm",
       "listDescription": "Danh sách mô hình lắp ráp, figure và action figure tại Horizon."
+    },
+    "catalog": {
+      "all": "Tất cả {{name}}",
+      "allProducts": "Tất cả sản phẩm",
+      "heading": "Danh mục",
+      "gundam": "Gundam",
+      "kotobukiya": "Kotobukiya",
+      "figure": "Figure",
+      "actionFigure": "Action figure",
+      "allShort": "Tất cả"
     }
   },
   "contact": {

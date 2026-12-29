@@ -1,0 +1,112 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  border: var(--rail-width) solid var(--color-rail);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.catalog-menu__groups {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog-menu__group {
+  padding: var(--space-8) var(--space-12);
+  border-top: var(--rail-width) solid var(--color-rail);
+}
+
+.catalog-menu__all {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  margin: var(--space-8) var(--space-12);
+  padding-inline: var(--space-12);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+
+  @include hover {
+    background: var(--color-primary-soft);
+  }
+
+  &[aria-current='page'] {
+    @include part-selected;
+  }
+}
+
+.catalog-menu__toggle {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+
+  @include hover {
+    color: var(--color-primary);
+  }
+}
+
+.catalog-menu__tag {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--color-surface-dark);
+  color: var(--color-on-dark);
+  font-size: var(--font-size-md);
+
+  [aria-expanded='true'] > & {
+    background: var(--color-cut);
+  }
+}
+
+.catalog-menu__chevron {
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  transition: transform var(--duration-fast) ease-out;
+
+  [aria-expanded='true'] > & {
+    transform: rotate(180deg);
+  }
+}
+
+.catalog-menu__items {
+  @include runner-list;
+
+  margin: 0 0 var(--space-4) 14px;
+  padding-top: var(--space-8);
+}
+
+.catalog-menu__link {
+  @include runner-list-part;
+
+  gap: var(--space-8);
+}
+
+.catalog-menu__code {
+  flex: none;
+  min-width: 20px;
+  color: var(--color-text-muted);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+
+  [aria-current='page'] > & {
+    color: inherit;
+  }
+}

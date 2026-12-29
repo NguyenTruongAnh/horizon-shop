@@ -1,0 +1,55 @@
+<a
+  class="catalog-menu__all"
+  routerLink="/products"
+  [attr.aria-current]="isUnfiltered() ? 'page' : null"
+  (click)="navigated.emit()"
+  >{{ 'product.catalog.allProducts' | transloco }}</a
+>
+<ul class="catalog-menu__groups">
+  @for (group of groups; track group.id) {
+    @let label = group.labelKey | transloco;
+    @let isOpen = group.id === openGroupId();
+    @let code = groupCodes[$index];
+    <li class="catalog-menu__group">
+      <button
+        type="button"
+        class="catalog-menu__toggle"
+        [attr.aria-expanded]="isOpen"
+        (click)="toggleGroup(group.id)"
+      >
+        <span class="catalog-menu__tag" aria-hidden="true">{{ code }}</span>
+        <span class="catalog-menu__label">{{ label }}</span>
+        <svg lucideChevronDown class="catalog-menu__chevron" aria-hidden="true"></svg>
+      </button>
+      <ul class="catalog-menu__items" [hidden]="!isOpen">
+        <li>
+          <a
+            class="catalog-menu__link"
+            routerLink="/products"
+            [queryParams]="group.filters"
+            [attr.aria-label]="'product.catalog.all' | transloco: { name: label }"
+            [attr.aria-current]="isCurrent(group.filters) ? 'page' : null"
+            (click)="navigated.emit()"
+            ><span class="catalog-menu__code" aria-hidden="true">{{ code }}</span
+            ><span class="catalog-menu__label">{{
+              'product.catalog.allShort' | transloco
+            }}</span></a
+          >
+        </li>
+        @for (item of group.items; track item.name) {
+          <li>
+            <a
+              class="catalog-menu__link"
+              routerLink="/products"
+              [queryParams]="item.filters"
+              [attr.aria-current]="isCurrent(item.filters) ? 'page' : null"
+              (click)="navigated.emit()"
+              ><span class="catalog-menu__code" aria-hidden="true">{{ code }}{{ $index + 1 }}</span
+              ><span class="catalog-menu__label">{{ item.name }}</span></a
+            >
+          </li>
+        }
+      </ul>
+    </li>
+  }
+</ul>
