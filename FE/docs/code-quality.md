@@ -25,7 +25,7 @@
 
 ## Tooling and git
 - angular-eslint and Prettier; no warnings left behind.
-- Conventional commits in English: feat:, fix:, refactor:, docs:, test:, chore:
+- Commits and branches: docs/git.md
 
 ## Naming
 | What | Rule | Example |

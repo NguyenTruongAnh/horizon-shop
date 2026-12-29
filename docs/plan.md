@@ -1,5 +1,5 @@
 # Build plan
-Finish and verify each step before the next, then commit it. Ask before going
+Finish and verify each step before the next, then commit it (docs/git.md). Ask before going
 beyond a step.
 
 0. Node: Angular 22 needs ^22.22.3, ^24.15.0 or >=26. Run git init and add a

@@ -15,4 +15,5 @@ description: Builds a new page, feature or component in the Horizon Angular fron
 5. Verify in FE/: npm run lint, npm test, npm run build.
 6. Check 360px, 768px and 1280px, keyboard use, loading, empty and error states.
 7. Update the docs when a rule or business behavior changed.
-8. Report what was done, what was verified and what was not.
+8. When asked to commit, or when finishing a plan step, follow docs/git.md.
+9. Report what was done, what was verified and what was not.

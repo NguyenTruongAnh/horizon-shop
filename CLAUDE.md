@@ -10,6 +10,7 @@ with MySQL (not final).
 - Business, pages, data: docs/business.md
 - Frontend rules: FE/CLAUDE.md
 - Build order: docs/plan.md
+- Before any commit: docs/git.md (required)
 
 ## Principles
 - Ask before acting when a requirement is unclear or conflicts with these docs.
