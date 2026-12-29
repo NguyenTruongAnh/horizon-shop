@@ -6,8 +6,8 @@ description: Builds a new page, feature or component in the Horizon Angular fron
 # Add a feature
 
 1. Read docs/business.md and FE/CLAUDE.md (paths from the repo root).
-2. Read the topic files in FE/docs/ that the task touches. Always read
-   code-quality.md and i18n.md, and the feature's own CLAUDE.md if it has one.
+2. Read the topic files in docs/FE/ that the task touches. Always read
+   code-quality.md and i18n.md, style.md for any visible UI, and the feature's own CLAUDE.md if it has one.
 3. State the files you will create or change. Ask if a rule is missing or
    two rules conflict.
 4. Build in this order: model, mock data, api/service, components, route,
@@ -15,5 +15,5 @@ description: Builds a new page, feature or component in the Horizon Angular fron
 5. Verify in FE/: npm run lint, npm test, npm run build.
 6. Check 360px, 768px and 1280px, keyboard use, loading, empty and error states.
 7. Update the docs when a rule or business behavior changed.
-8. When asked to commit, or when finishing a plan step, follow docs/git.md.
+8. Commit only when the owner asks, following docs/git.md.
 9. Report what was done, what was verified and what was not.

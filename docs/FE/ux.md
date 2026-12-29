@@ -6,7 +6,7 @@
 | < 640px | 2 columns | 1 column: images, then info |
 | 640-1023px | 3 columns | 1 column |
 | >= 1024px | 4 columns | 2 columns |
-- Header < 640px: logo icon only (links home, aria-label "Horizon"), search, menu.
+- Header < 640px: logo mark only (links home, aria-label "Horizon"), search, menu.
 - Filters open in a drawer on mobile.
 - Detail page on mobile: sticky buy button, respect safe areas.
 

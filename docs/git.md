@@ -60,4 +60,5 @@ Example:
   public. A leaked secret must be revoked: deleting it from git is not enough.
 - Never rewrite pushed history (force push, amend, rebase). Undo with git revert.
 - Do not skip hooks (--no-verify).
-- Claude pushes, merges into main and opens pull requests only when asked.
+- Claude commits, pushes, merges into main and opens pull requests only when the
+  owner asks, even when a step or feature is finished.

@@ -55,18 +55,8 @@ All return Observable<T>.
   fileReplacements entry.
 - Response shapes are provisional until the backend contract exists.
 
-## Contract (to agree with the ASP.NET Core API)
-- JSON in camelCase; dates in ISO 8601.
-- Lists: PagedResult<T> = { items, page, pageSize, totalCount }
-- Errors: ProblemDetails { type, title, status, detail, errors? }
-  where errors is { field: string[] } for validation.
-- Product query: q, category, brand, series, status, sort, page, pageSize
-  Several values repeat the key: brand=bandai&brand=kotobukiya. brand and series
-  use slugs.
-- Filter options (brands and series) come from the API, not from code.
-- ProductImage includes width and height.
-- The API runs on its own server: it must allow the frontend origin with CORS,
-  and never use * together with cookies.
+## Contract with the backend
+- docs/api-contract.md: formats, query params and errors.
 - Do not show server detail text to users; map errors to translation keys.
 
 ## Requests

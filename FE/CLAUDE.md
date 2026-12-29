@@ -6,23 +6,24 @@ Paths to docs are from the repo root.
 ## Commands (run in FE/)
 - npm start | npm run build | npm test | npm run lint | npm run format:check
 - npm run build:mock, then npm run serve:ssr: optimized build on port 4000
-- npm run e2e (added in step 11 of docs/plan.md)
+- npm run e2e (added in step 11 of docs/FE/plan.md)
 - Install with npm ci. Node version: .nvmrc.
 
 ## Read when needed
-- Writing or reviewing any code: FE/docs/code-quality.md (required)
-- Tests: FE/docs/testing.md
-- Language and theme choice: FE/docs/preferences.md
-- Routes, rendering, SEO: FE/docs/seo.md
-- Colors, logo, cards, buttons: FE/docs/style.md
-- Layout, images, loading, responsive: FE/docs/ux.md
-- HTTP, environment, mock data, errors: FE/docs/api.md
-- Login and permissions: FE/docs/auth.md
-- Any user-visible text: FE/docs/i18n.md (required)
-- Forms and state: FE/docs/forms-state.md
+- Writing or reviewing any code: docs/FE/code-quality.md (required)
+- Tests: docs/FE/testing.md
+- Language and theme choice: docs/FE/preferences.md
+- Routes, rendering, SEO: docs/FE/seo.md
+- Any visible UI (design language, colors, logo, cards): docs/FE/style.md (required)
+- Layout, images, loading, responsive: docs/FE/ux.md
+- HTTP, environment, mock data, errors: docs/FE/api.md
+- Request and response formats: docs/api-contract.md
+- Login and permissions: docs/FE/auth.md
+- Any user-visible text: docs/FE/i18n.md (required)
+- Forms and state: docs/FE/forms-state.md
 - Product pages: FE/src/app/features/product/CLAUDE.md
 
-- UI libraries, icons, animation: FE/docs/libraries.md
+- UI libraries, icons, animation: docs/FE/libraries.md
 
 ## Stack
 - Standalone components, signals, TypeScript strict, zoneless, @if/@for.

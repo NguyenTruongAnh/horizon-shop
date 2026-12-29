@@ -8,7 +8,7 @@ Business rules: docs/business.md (from repo root).
 4. Related products
 
 ## Description
-- Markdown: render as described in FE/docs/libraries.md (sanitized by Angular).
+- Markdown: render as described in docs/FE/libraries.md (sanitized by Angular).
 - Collapse when long, with "Xem thêm"; keep the content in the HTML.
 - Hide the block when empty.
 
@@ -20,5 +20,8 @@ Fields: docs/business.md. Once written, the files in models/ are the source of
 truth for types. ProductStatus and ProductCategory are unions of the API values.
 
 ## List page
+- Catalog menu: config/catalog-menu.ts holds every entry; the filters use the
+  query param names. Entries: docs/business.md.
+
 Search, filters (drawer on mobile), sort, grid of cards, pagination.
 State lives in query params.

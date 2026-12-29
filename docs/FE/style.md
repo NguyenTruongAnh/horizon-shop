@@ -1,0 +1,122 @@
+# Style: Horizon (colors taken from the logo)
+
+## Design language: the runner
+Every screen looks like a model kit runner: the plastic frame that holds the parts
+of a kit. New UI must reuse these pieces before inventing a new look.
+
+| Piece | Meaning | Look |
+|---|---|---|
+| Rail | groups or frames content | 4px line, --color-rail (--color-rail-on-dark on dark) |
+| Part | anything clickable: link, button, card | 2px border, 8px radius, flat fill, no shadow |
+| Gate | joins a part to its rail | 6px stub |
+| Selected part | cut from the runner | primary fill, white text; the gate shrinks to a red stub |
+| Tag | names a group | 32px dark square with a letter; red when open |
+| Part code | numbers items in a group | A1, A2...: Saira 12px, muted |
+
+- Mixins in src/styles/_mixins.scss: part, part-selected, runner-list,
+  runner-list-part. Use them; do not copy their CSS.
+- Hover: primary border and primary-soft fill (on dark: white border and
+  surface-dark-hover).
+- Codes, tags, rails and gates are decoration: aria-hidden or pseudo-elements.
+  Meaning always comes from text and aria attributes.
+- Keep it calm: one runner per area, gates only where something can be selected.
+  Text blocks and prices stay plain. No glow, gradients, shadows or slanted shapes.
+
+How to apply it to the next screens:
+- Product list: cards are parts in a grid, without gates. Filters are parts;
+  active filters are selected parts. The filter drawer uses runner-list.
+- Pagination: a horizontal runner like the header menu; the current page is the
+  selected part.
+- Product detail: the main image sits in a 4px rail frame; thumbnails are parts
+  on a runner, the current one selected. Specs are a table split by rails.
+- Dialogs and drawers: surface panel, heading in Saira, actions as parts.
+- Section titles (home): a tag-like dark square before the title is allowed; do
+  not number sections.
+
+Tokens live in src/styles/_tokens.scss. Components use variables, never hex codes.
+
+:root {
+  --color-bg: #F5F8FF;
+  --color-surface: #FFFFFF;
+  --color-text: #101828;
+  --color-text-muted: #475467;
+  --color-border: #D0D5DD;
+  --color-primary: #1D4ED8;
+  --color-primary-hover: #1E40AF;
+  --color-primary-active: #1E3A8A;
+  --color-primary-soft: #DCE7FF;
+  --color-price: #D92D20;
+  --color-preorder: #FFC400;
+  --color-preorder-hover: #E6AE00;
+  --color-preorder-active: #CC9A00;
+  --color-stock-bg: #DCFAE6;
+  --color-stock-text: #085D3A;
+  --color-soldout-bg: #E4E7EC;
+  --color-soldout-text: #344054;
+  --color-soldout-frame: #98A2B3;
+  --color-outline: #667085;
+  --color-outline-hover: #F2F4F7;
+  --color-outline-active: #E4E7EC;
+  --color-surface-dark: #101828;
+  --color-surface-dark-hover: #1F2A44;
+  --color-rail: #98A2B3;
+  --color-rail-on-dark: #475467;
+  --color-cut: #D92D20;
+}
+
+## Color roles
+- Text color: text, header and footer background. Primary: buttons, links, banner.
+- Red: prices (sold_out price is muted), cut gates and the open group tag.
+- Yellow: pre-order state only, never as text color.
+
+## Contrast rules
+- Header and footer (dark): links white, focus ring #3B82F6 (primary is too dim there).
+- Form field borders use --color-outline; --color-border is for dividers only.
+- Price red only on bg or surface. It is 4.54:1 on bg: do not lighten either.
+
+## Header and menus
+- Header: surface-dark, 80px high from 1024px, 64px below. The menu is a
+  horizontal runner: parts between two rails.
+- Mobile menu and catalog menu: runner-list. The catalog menu is a rail frame
+  with one compartment per group (A, B, C...) and part codes on its items.
+
+## Logo (public/brand/)
+- horizon-logo-dark.svg: header and footer (dark), height 48px. Below 640px the
+  header shows only its mark, 44px, cropped with object-fit.
+- horizon-logo.svg: light backgrounds.
+- horizon-icon.svg: avatar, stickers.
+- horizon-favicon.svg: browser tab, 16-32px.
+- Do not recolor, stretch or add effects.
+
+## Buttons by status (keep this mapping in one place)
+| status | Badge | Button |
+|---|---|---|
+| in_stock | stock-bg / stock-text | primary, white text |
+| pre_order | preorder, text color | preorder, text color |
+| sold_out | soldout-bg / soldout-text | surface, outline border |
+- Min height 44px. Hover inside @media (hover: hover).
+- :focus-visible: 2px primary outline, 2px offset (cards: see below).
+
+## Product card
+- A part (2px border, 8px radius). Border color by status: in_stock primary,
+  pre_order preorder, sold_out soldout-frame.
+- Order: status badge and grade/scale, 4:5 image, brand in caps,
+  name (max 2 lines), price, button (8px radius).
+- Button focus: white ring drawn inward on the primary button, text color on the
+  preorder and outline buttons (a primary ring is invisible on a primary button).
+- The product name is a link stretched over the card; the buy button sits above
+  it as a sibling. Never nest a button inside a link.
+- Hover: lift 4px, image scale 1.04; off with prefers-reduced-motion.
+
+## Typography (self-hosted, with Vietnamese glyphs)
+- Body: "Be Vietnam Pro", system-ui. Headings: "Saira", sans-serif.
+- Sizes: 12, 14, 16 (body), 20, 24, 32px, declared as tokens in rem.
+
+## Other tokens
+- Content width: 1280px at most; side gutter 16px, 32px from 1024px. Wrap each
+  page in the .page class.
+- --color-focus: primary; --color-focus-on-dark inside dark areas.
+- Spacing: 4, 8, 12, 16, 24, 32, 48px.
+- Radius: 4, 8, 12px.
+- Breakpoints: 640px, 1024px, defined once as SCSS mixins.
+- z-index: named tokens for header, drawer, dialog, toast.

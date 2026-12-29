@@ -72,14 +72,20 @@ Vietnamese text shown below; the code uses translation keys.
 - The dialog shows the product name and a "copy link" action.
 
 ## Navigation and home
-- Menu: Home, Products, Contact; shortcuts Gundam (/products?series=gundam) and
-  Kotobukiya (/products?brand=kotobukiya).
+- Header menu: Home, Products, Contact. No brand or series shortcuts there.
+- The product page has a catalog menu (left column from 1024px, drawer below):
+  - Gundam: by grade (HG, RG, MG, PG, SD)
+  - Kotobukiya: by series (Megami Device, Frame Arms Girl, ...)
+  - Figure: by brand (Good Smile Company, Alter, ...)
+  - Action figure: by series (S.H.Figuarts, figma, ...)
+- The catalog menu is curated in one config file. An entry sets the filters and
+  replaces the current ones.
 - Header search opens /products?q=...
 - Home banner: one static image and a link to /products.
 - /contact: the three contact channels.
 
 ## Filters
-- category, brand, series, status. Each accepts several values: any value within
+- category, brand, series, grade, status. Each accepts several values: any value within
   one filter, all filters combined.
 - Changing the search, a filter or the sort goes back to page 1.
 - Ignore unknown or invalid query param values.
