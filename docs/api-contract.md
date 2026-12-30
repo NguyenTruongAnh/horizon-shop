@@ -7,16 +7,17 @@ Product fields and their meaning: docs/business.md.
 - Lists: PagedResult<T> = { items, page, pageSize, totalCount }
 - Errors: ProblemDetails { type, title, status, detail, errors? }
   where errors is { field: string[] } for validation.
-- Product query: q, category, brand, series, grade, status, sort, page, pageSize
+- Product query: q, category, brand, series, grade, status, price, sort, page, pageSize
   Several values repeat the key: brand=bandai&brand=kotobukiya. brand and series
-  use slugs; grade is lowercase (hg).
+  use slugs; grade is lowercase (hg). price is one range in VND, from-to, both
+  included: 500000-1000000, or 2000000- without an upper end.
 - Unknown filter values are ignored, not an error: brand=nope alone returns every
   product. /product-filters lists every value the API knows, also those without
   products now, so the frontend can tell which ones are ignored.
 - sort: newest (default), price_asc, price_desc.
 - A page past the end returns the last page; the page field says which one.
 - Endpoints: GET /products -> PagedResult<Product>;
-  GET /product-filters -> { brands, series, grades }, where brands and
+  GET /product-filters -> { brands, series, grades, maxPrice }, where brands and
   series are { slug, name }[] sorted by name and grades are names (HG).
 - Nothing but a slug follows /products/, so no product can have the address of
   another endpoint.

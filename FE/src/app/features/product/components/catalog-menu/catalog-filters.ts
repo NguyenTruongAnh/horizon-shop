@@ -5,7 +5,7 @@ const CATALOG_KEYS = ['category', 'brand', 'series', 'grade'] as const;
 
 /** Whether the list shows exactly what a menu entry links to. */
 export function isExactMatch(entry: CatalogFilters, current: ProductFilters): boolean {
-  const hasOtherFilters = current.q !== '' || current.status.length > 0;
+  const hasOtherFilters = current.q !== '' || current.status.length > 0 || current.price.length > 0;
   return !hasOtherFilters && CATALOG_KEYS.every((key) => isOnlyValue(entry[key], current[key]));
 }
 

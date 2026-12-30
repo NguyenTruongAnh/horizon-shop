@@ -1,6 +1,6 @@
 @for (group of groups(); track group.key) {
   @let isOpen = isGroupOpen(group.key);
-  @let selectedCount = filters()[group.key].length;
+  @let selectedCount = selectedValues(group.key).length;
   <fieldset class="filter-panel__group">
     <legend class="filter-panel__legend">
       <button
@@ -17,6 +17,14 @@
       </button>
     </legend>
     <div class="filter-panel__options" [hidden]="!isOpen">
+      @if (group.key === 'price') {
+        <app-price-slider
+          class="filter-panel__price"
+          [range]="priceRange()"
+          [maxPrice]="options()?.maxPrice ?? 0"
+          (rangeChange)="changePrice($event)"
+        />
+      }
       @for (option of visibleOptions(group); track option.value) {
         <button
           type="button"
@@ -41,3 +49,4 @@
     </div>
   </fieldset>
 }
+<ng-content />

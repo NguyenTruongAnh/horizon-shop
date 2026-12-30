@@ -15,18 +15,20 @@ import { PagedResult } from '../../../../core/api/paged-result.model';
 import { DrawerComponent } from '../../../../shared/components/drawer/drawer.component';
 import { LoadingIndicatorComponent } from '../../../../shared/components/loading-indicator/loading-indicator.component';
 import { StateMessageComponent } from '../../../../shared/components/state-message/state-message.component';
-import { ActiveFiltersComponent } from '../../components/active-filters/active-filters.component';
-import { CatalogMenuComponent } from '../../components/catalog-menu/catalog-menu.component';
 import {
+  ActiveFiltersComponent,
   FilterChange,
-  FilterPanelComponent,
-} from '../../components/filter-panel/filter-panel.component';
+} from '../../components/active-filters/active-filters.component';
+import { CatalogMenuComponent } from '../../components/catalog-menu/catalog-menu.component';
+import { FilterPanelComponent } from '../../components/filter-panel/filter-panel.component';
 import { PaginationComponent } from '../../components/pagination/pagination.component';
 import { ProductCardSkeletonComponent } from '../../components/product-card-skeleton/product-card-skeleton.component';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
 import { PRODUCT_SORT_LABELS } from '../../config/product-sort';
 import {
   FILTER_KEYS,
+  FilterSelection,
+  NO_FILTERS,
   ProductFilters,
   countFilters,
   keepKnownFilters,
@@ -46,7 +48,14 @@ import {
 } from '../../models/product.model';
 import { ProductContactService } from '../../services/product-contact.service';
 import { ProductApi } from '../../services/product.api';
-import { QueryParam, toKnownValues, toPage, toSingleValue, toValues } from './query-param';
+import {
+  QueryParam,
+  toKnownValues,
+  toPage,
+  toPriceRange,
+  toSingleValue,
+  toValues,
+} from './query-param';
 
 /** Cards of the first row on the widest screen. */
 const PRIORITY_IMAGES = 4;
@@ -86,6 +95,7 @@ export class ProductListPageComponent {
   readonly status = input<readonly ProductStatus[], QueryParam>([], {
     transform: toKnownValues(PRODUCT_STATUSES),
   });
+  readonly price = input<readonly string[], QueryParam>([], { transform: toPriceRange });
   readonly sort = input<string, QueryParam>('', { transform: toSingleValue });
   readonly page = input(1, { transform: toPage });
 
@@ -102,6 +112,7 @@ export class ProductListPageComponent {
     series: this.series(),
     grade: this.grade(),
     status: this.status(),
+    price: this.price(),
   }));
   protected readonly currentSort = computed(
     () => PRODUCT_SORTS.find((sort) => sort === this.sort()) ?? DEFAULT_SORT,
@@ -156,8 +167,16 @@ export class ProductListPageComponent {
     this.updateQuery({ [key]: values.length > 0 ? values : null });
   }
 
+  protected applyFilters(selection: FilterSelection): void {
+    this.updateQuery(
+      Object.fromEntries(
+        FILTER_KEYS.map((key) => [key, selection[key].length > 0 ? selection[key] : null]),
+      ),
+    );
+  }
+
   protected clearFilters(): void {
-    this.updateQuery(Object.fromEntries(FILTER_KEYS.map((key) => [key, null])));
+    this.applyFilters(NO_FILTERS);
   }
 
   protected clearSearch(): void {

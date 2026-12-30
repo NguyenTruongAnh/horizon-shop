@@ -8,12 +8,14 @@ export interface FilterOption {
   value: string;
   /** A translation key, or a name from the API that stays as it is. */
   labelKey?: string;
+  labelParams?: Record<string, string>;
   name?: string;
 }
 
 export interface FilterGroup {
   key: FilterKey;
   labelKey: string;
+  /** Empty for the price, which has a slider. */
   options: readonly FilterOption[];
 }
 
@@ -35,6 +37,7 @@ export function buildFilterGroups(options: ProductFilterOptions | undefined): Fi
         labelKey: PRODUCT_CATEGORY_LABELS[value],
       })),
     },
+    { key: 'price', labelKey: 'product.filter.price', options: [] },
     {
       key: 'grade',
       labelKey: 'product.filter.grade',
@@ -43,7 +46,7 @@ export function buildFilterGroups(options: ProductFilterOptions | undefined): Fi
     { key: 'brand', labelKey: 'product.filter.brand', options: toOptions(options?.brands) },
     { key: 'series', labelKey: 'product.filter.series', options: toOptions(options?.series) },
   ];
-  return groups.filter((group) => group.options.length > 0);
+  return groups.filter(({ key, options: values }) => key === 'price' || values.length > 0);
 }
 
 function toOptions(items: readonly NamedSlug[] = []): FilterOption[] {

@@ -20,6 +20,9 @@
 .product-list__filters {
   @include panel;
 
+  // Height of the apply bar.
+  --filter-panel-covered: calc(var(--control-height) + 2 * var(--space-8));
+
   padding: var(--space-4) var(--space-12);
 }
 
@@ -195,8 +198,24 @@
 }
 
 .product-list__state-button,
-.product-list__show-results {
+.product-list__apply {
   @include primary-button;
+
+  &[aria-disabled='true'] {
+    background: var(--color-soldout-bg);
+    color: var(--color-soldout-text);
+    cursor: default;
+  }
+}
+
+// In sight while the filters scroll by.
+.product-list__apply-bar {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  display: grid;
+  padding-block: var(--space-8);
+  background: var(--color-surface);
 }
 
 // One row when both buttons fit, else one above the other.
@@ -212,7 +231,7 @@
   @include text-button;
 }
 
-.product-list__show-results {
+.product-list__drawer-footer .product-list__apply {
   flex: 1;
   padding-inline: var(--space-12);
   white-space: nowrap;

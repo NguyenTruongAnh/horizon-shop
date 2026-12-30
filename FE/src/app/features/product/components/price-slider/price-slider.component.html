@@ -1,0 +1,31 @@
+<p class="price-slider__label">{{ label().key | transloco: label().params }}</p>
+<div
+  class="price-slider__rail"
+  [style.--slider-from]="from() / end()"
+  [style.--slider-to]="to() / end()"
+>
+  <input
+    #fromHandle
+    type="range"
+    class="price-slider__input price-slider__input--from"
+    min="0"
+    [attr.aria-label]="'product.price.lowest' | transloco"
+    [attr.aria-valuetext]="from() | price: language()"
+    [max]="end()"
+    [step]="step"
+    [value]="from()"
+    (input)="changeFrom(fromHandle)"
+  />
+  <input
+    #toHandle
+    type="range"
+    class="price-slider__input price-slider__input--to"
+    min="0"
+    [attr.aria-label]="'product.price.highest' | transloco"
+    [attr.aria-valuetext]="to() | price: language()"
+    [max]="end()"
+    [step]="step"
+    [value]="to()"
+    (input)="changeTo(toHandle)"
+  />
+</div>

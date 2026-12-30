@@ -18,4 +18,6 @@ export interface ProductFilterOptions {
   series: readonly NamedSlug[];
   /** As shown: HG. */
   grades: readonly string[];
+  /** Highest price of all products, in VND. */
+  maxPrice: number;
 }

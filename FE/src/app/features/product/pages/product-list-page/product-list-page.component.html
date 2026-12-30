@@ -4,18 +4,34 @@
       <h2 id="catalog-heading" class="product-list__panel-heading">
         {{ 'product.catalog.heading' | transloco }}
       </h2>
-      <app-catalog-menu class="product-list__catalog" [filters]="filters()" />
+      <app-catalog-menu
+        class="product-list__catalog"
+        [filters]="filters()"
+        (navigated)="sidebarFilters.reset()"
+      />
     </nav>
     <section aria-labelledby="filter-heading">
       <h2 id="filter-heading" class="product-list__panel-heading">
         {{ 'product.filter.heading' | transloco }}
       </h2>
       <app-filter-panel
+        #sidebarFilters
         class="product-list__filters"
         [filters]="filters()"
         [options]="filterOptions()"
-        (filterChange)="changeFilter($event)"
-      />
+        (applied)="applyFilters($event)"
+      >
+        <div class="product-list__apply-bar">
+          <button
+            type="button"
+            class="product-list__apply"
+            [attr.aria-disabled]="!sidebarFilters.hasChanges()"
+            (click)="sidebarFilters.apply()"
+          >
+            {{ 'product.filter.apply' | transloco }}
+          </button>
+        </div>
+      </app-filter-panel>
     </section>
   </aside>
 
@@ -46,7 +62,7 @@
           type="button"
           class="product-list__drawer-button"
           aria-haspopup="dialog"
-          (click)="filterDrawer.open()"
+          (click)="drawerFilters.reset(); filterDrawer.open()"
         >
           <svg lucideSlidersHorizontal aria-hidden="true"></svg>
           {{ 'product.filter.heading' | transloco }}
@@ -91,7 +107,7 @@
         [filters]="filters()"
         [options]="filterOptions()"
         (filterChange)="changeFilter($event)"
-        (cleared)="clearFilters()"
+        (cleared)="sidebarFilters.clear(); clearFilters()"
       />
     }
 
@@ -133,7 +149,11 @@
             [message]="'product.list.emptyMessage' | transloco"
           >
             <svg lucideSearchX icon aria-hidden="true"></svg>
-            <button type="button" class="product-list__state-button" (click)="showAll()">
+            <button
+              type="button"
+              class="product-list__state-button"
+              (click)="sidebarFilters.clear(); showAll()"
+            >
               {{ 'product.list.showAll' | transloco }}
             </button>
           </app-state-message>
@@ -157,18 +177,23 @@
 
 <app-drawer #filterDrawer [heading]="'product.filter.heading' | transloco">
   <app-filter-panel
+    #drawerFilters
     [filters]="filters()"
     [options]="filterOptions()"
-    (filterChange)="changeFilter($event)"
+    (applied)="applyFilters($event)"
   />
   <div drawerFooter class="product-list__drawer-footer">
-    @if (filterCount() > 0) {
-      <button type="button" class="product-list__clear-filters" (click)="clearFilters()">
+    @if (drawerFilters.draftCount() > 0) {
+      <button type="button" class="product-list__clear-filters" (click)="drawerFilters.clear()">
         {{ 'product.filter.clear' | transloco }}
       </button>
     }
-    <button type="button" class="product-list__show-results" (click)="filterDrawer.close()">
-      {{ 'product.filter.showResults' | transloco: { count: result()?.totalCount ?? 0 } }}
+    <button
+      type="button"
+      class="product-list__apply"
+      (click)="drawerFilters.apply(); filterDrawer.close()"
+    >
+      {{ 'product.filter.apply' | transloco }}
     </button>
   </div>
 </app-drawer>

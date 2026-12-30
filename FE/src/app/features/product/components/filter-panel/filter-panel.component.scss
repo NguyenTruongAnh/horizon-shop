@@ -77,3 +77,16 @@
 .filter-panel__more {
   @include text-button;
 }
+
+.filter-panel__price {
+  flex: 1;
+  min-width: 0;
+}
+
+// Room for what covers the end of the panel, when a control gets the focus.
+.filter-panel__toggle,
+.filter-panel__option,
+.filter-panel__more,
+.filter-panel__price {
+  scroll-margin-bottom: var(--filter-panel-covered, 0);
+}

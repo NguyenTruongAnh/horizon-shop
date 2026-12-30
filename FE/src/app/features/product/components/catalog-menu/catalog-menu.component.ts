@@ -9,8 +9,8 @@ import { ProductFilters } from '../../models/product-filters.model';
 import { findActiveGroup, isExactMatch } from './catalog-filters';
 
 /**
- * Product categories. At most one group is open: the current one, or the first
- * one while nothing is filtered.
+ * Product categories. At most one group is open: at first the current one, or the
+ * first one when nothing is filtered.
  */
 @Component({
   selector: 'app-catalog-menu',
@@ -26,38 +26,23 @@ export class CatalogMenuComponent {
   /** Decorative part codes (A, A1, A2...), like on a model kit runner. */
   protected readonly groupCodes = 'ABCDEFGHIJ';
   protected readonly isUnfiltered = computed(() => this.isCurrent({}));
-  /** Active group id. "all" is separate from the first group, which it opens. */
-  private readonly activeSection = computed(() =>
-    this.isUnfiltered() ? 'all' : (findActiveGroup(this.groups, this.filters())?.id ?? 'none'),
-  );
   /**
-   * Changes when the visitor moves in the catalog, not when only the status does.
-   * Text, so that equal filters in new arrays do not count as a move.
+   * Id of the open group, '' for none. Chosen once, on arrival: later only the visitor
+   * opens or closes a group, so the filters below never move under the pointer.
    */
-  private readonly menuPosition = computed(() => {
-    const { q, category, brand, series, grade } = this.filters();
-    return JSON.stringify([q, category, brand, series, grade]);
-  });
-  /**
-   * The visitor's own choice: a group id, '' for all closed, null for no choice.
-   * Moving to another menu position resets it, unless no group matches there.
-   */
-  private readonly chosenGroupId = linkedSignal<string, string | null>({
-    source: this.menuPosition,
-    computation: (_position, previous) =>
-      // Untracked: only a move may reset the choice.
-      untracked(this.activeSection) === 'none' ? (previous?.value ?? null) : null,
-  });
-  protected readonly openGroupId = computed(() => {
-    const section = this.activeSection();
-    return this.chosenGroupId() ?? (section === 'all' ? this.groups[0].id : section);
-  });
+  protected readonly openGroupId = linkedSignal(() => untracked(() => this.findFirstOpenGroup()));
 
   protected isCurrent(filters: CatalogFilters): boolean {
     return isExactMatch(filters, this.filters());
   }
 
   protected toggleGroup(id: string): void {
-    this.chosenGroupId.set(this.openGroupId() === id ? '' : id);
+    this.openGroupId.set(this.openGroupId() === id ? '' : id);
+  }
+
+  private findFirstOpenGroup(): string {
+    return this.isUnfiltered()
+      ? this.groups[0].id
+      : (findActiveGroup(this.groups, this.filters())?.id ?? '');
   }
 }

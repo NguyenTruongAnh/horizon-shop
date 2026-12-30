@@ -33,6 +33,19 @@ describe('product mock data', () => {
     expect(items.map((product) => product.grade).sort()).toEqual(['HG', 'RG']);
   });
 
+  it('filters by price, both ends included', () => {
+    const prices = (query: string) =>
+      search(`${query}&pageSize=50`).items.map((product) => product.price);
+
+    expect(prices('price=420000-1050000')).toEqual(expect.arrayContaining([420_000, 1_050_000]));
+    expect(prices('price=2000000-').every((price) => price >= 2_000_000)).toBe(true);
+    expect(prices('price=0-500000').every((price) => price <= 500_000)).toBe(true);
+  });
+
+  it.each(['abc', '5', '2-1', '0-'])('ignores the price range %s', (range) => {
+    expect(search(`price=${range}`).totalCount).toBe(30);
+  });
+
   it('ignores filter values that do not exist', () => {
     expect(search('brand=khongco&grade=xx&status=foo').totalCount).toBe(30);
     expect(search('grade=hg&grade=xx').totalCount).toBe(search('grade=hg').totalCount);

@@ -9,9 +9,9 @@
 | >= 1280px | 4 columns | 2 columns |
 - Header < 640px: logo mark only (links home, aria-label "Horizon"), search, menu.
 - Product list: from 1024px the catalog menu and the filters are in the left
-  column; below, each opens in a drawer. A filter applies at once and keeps the
+  column; below, each opens in a drawer. The filters apply together with a button and keep the
   scroll position; changing the page goes to the top.
-- Filter groups fold: availability and product type start open, the others open by
+- Filter groups fold: availability, product type and price start open, the others open by
   hand or when they have a selected value. Lists over 6 options have "Show more".
 - A drawer keeps its actions in a footer that does not scroll (drawerFooter).
 - Detail page below 640px: the price and the buy button stick to the bottom, above

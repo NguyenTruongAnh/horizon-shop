@@ -1,3 +1,5 @@
+import { parsePriceRange } from '../../models/price-range';
+
 /** What the router binds: missing, given once, or repeated (brand=a&brand=b). */
 export type QueryParam = string | readonly string[] | undefined;
 
@@ -20,6 +22,13 @@ export function toKnownValues<T extends string>(
     const values = toValues(param);
     return knownValues.filter((known) => values.includes(known));
   };
+}
+
+/** The first valid price range, as a list like the other filters. */
+export function toPriceRange(param: QueryParam): readonly string[] {
+  return toValues(param)
+    .filter((value) => parsePriceRange(value))
+    .slice(0, 1);
 }
 
 /** A page number from 1; anything else is the first page. */

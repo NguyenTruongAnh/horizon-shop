@@ -89,15 +89,24 @@
       "heading": "Bộ lọc",
       "status": "Tình trạng",
       "category": "Loại sản phẩm",
+      "price": "Khoảng giá",
       "grade": "Grade",
       "brand": "Hãng",
       "series": "Dòng sản phẩm",
       "clear": "Xóa bộ lọc",
-      "showResults": "Xem {{count}} sản phẩm",
+      "apply": "Áp dụng",
       "active": "Đang lọc",
       "remove": "Bỏ lọc {{name}}",
       "more": "Xem thêm",
       "less": "Thu gọn"
+    },
+    "price": {
+      "any": "Tất cả mức giá",
+      "from": "Từ {{from}}",
+      "to": "Đến {{to}}",
+      "between": "{{from}} – {{to}}",
+      "lowest": "Giá thấp nhất",
+      "highest": "Giá cao nhất"
     },
     "sort": {
       "label": "Sắp xếp",

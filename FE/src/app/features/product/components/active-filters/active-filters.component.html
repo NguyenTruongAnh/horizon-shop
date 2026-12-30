@@ -1,6 +1,9 @@
 <ul class="active-filters" [attr.aria-label]="'product.filter.active' | transloco">
   @for (chip of chips(); track chip.key + chip.option.value) {
-    @let name = chip.option.labelKey ? (chip.option.labelKey | transloco) : chip.option.name;
+    @let name =
+      chip.option.labelKey
+        ? (chip.option.labelKey | transloco: chip.option.labelParams)
+        : chip.option.name;
     <li>
       <button
         type="button"

@@ -1,6 +1,7 @@
 import { HttpParams } from '@angular/common/http';
 
 import { PagedResult } from '../../../core/api/paged-result.model';
+import { PriceRange, parsePriceRange } from '../models/price-range';
 import { ProductFilterOptions } from '../models/product-list.model';
 import { NamedSlug, PRODUCT_CATEGORIES, PRODUCT_STATUSES, Product } from '../models/product.model';
 
@@ -10,8 +11,12 @@ export function searchProducts(
   params: HttpParams,
 ): PagedResult<Product> {
   const wanted = knownFilterValues(products, params);
+  const priceRange = parsePriceRange(params.get('price') ?? undefined);
   const matches = products.filter(
-    (product) => matchesFilters(product, wanted) && matchesSearch(product, params.get('q') ?? ''),
+    (product) =>
+      matchesFilters(product, wanted) &&
+      isInRange(product.price, priceRange) &&
+      matchesSearch(product, params.get('q') ?? ''),
   );
   const sorted = sortProducts(matches, params.get('sort'));
 
@@ -54,6 +59,7 @@ export function listFilterOptions(products: readonly Product[]): ProductFilterOp
     brands: uniqueByName(products.map((product) => product.brand)),
     series: uniqueByName(products.flatMap((product) => product.series ?? [])),
     grades: [...new Set(grades)].sort(),
+    maxPrice: Math.max(...products.map((product) => product.price)),
   };
 }
 
@@ -90,6 +96,10 @@ function matchesFilters(product: Product, wanted: Record<string, readonly string
   return Object.entries(values).every(([key, value]) => {
     return wanted[key].length === 0 || (value !== undefined && wanted[key].includes(value));
   });
+}
+
+function isInRange(price: number, range: PriceRange | undefined): boolean {
+  return !range || (price >= range.from && price <= (range.to ?? Infinity));
 }
 
 function matchesSearch(product: Product, search: string): boolean {

@@ -3,9 +3,11 @@ import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { throwError } from 'rxjs';
 
 import { MOCK_PROVIDERS } from '../../../../core/api/mock.providers.mock';
 import { provideI18n } from '../../../../core/i18n/provide-i18n';
+import { ProductApi } from '../../services/product.api';
 import { ProductListPageComponent } from './product-list-page.component';
 
 describe('ProductListPageComponent', () => {
@@ -86,6 +88,7 @@ describe('ProductListPageComponent', () => {
     ['a category without a group', '/products?category=other'],
     ['a search', '/products?q=zaku'],
     ['a status', '/products?status=in_stock'],
+    ['a price range', '/products?price=0-500000'],
   ])('opens no group and marks no entry for %s', async (_case, url) => {
     await openUrl(url);
 
@@ -106,93 +109,26 @@ describe('ProductListPageComponent', () => {
     expect(currentLinks()).toEqual(['Alter']);
   });
 
-  it('keeps a group opened by hand when only the search changes', async () => {
-    await openUrl('/products?q=zaku');
-    await toggleGroup('Figure');
-    await openUrl('/products?q=gundam');
-
-    expect(openGroups()).toEqual(['Figure']);
-  });
-
-  it('opens the new group when the filters move to another one', async () => {
-    await openUrl('/products?category=figure');
-    await toggleGroup('Gundam');
-    await openUrl('/products?category=action_figure');
-
-    expect(openGroups()).toEqual(['Action figure']);
-  });
-
+  // The filters are below the menu: a group that opens or closes moves them away.
   it.each([
-    ['/products?category=model_kit&series=gundam&grade=hg', '/products'],
-    ['/products', '/products?category=model_kit&series=gundam&grade=hg'],
-  ])('opens Gundam again when going from %s to %s', async (from, to) => {
+    ['/products', '/products?status=in_stock', 'Gundam'],
+    ['/products?status=in_stock', '/products', undefined],
+    ['/products?category=figure', '/products', 'Figure'],
+    ['/products', '/products?category=figure', 'Gundam'],
+    ['/products', '/products?q=zaku', 'Gundam'],
+  ])('leaves the groups alone when going from %s to %s', async (from, to, group) => {
     await openUrl(from);
-    await toggleGroup('Figure');
     await openUrl(to);
 
-    expect(openGroups()).toEqual(['Gundam']);
+    expect(openGroups()).toEqual(group ? [group] : []);
   });
 
-  it.each([
-    ['/products', 'Figure'],
-    ['/products?category=figure', 'Gundam'],
-  ])('keeps a group opened by hand when searching from %s', async (from, group) => {
-    await openUrl(from);
-    await toggleGroup(group);
-    await openUrl('/products?q=zaku');
-
-    expect(openGroups()).toEqual([group]);
-  });
-
-  it('keeps the first group open when it was reopened by hand', async () => {
-    await openUrl('/products');
-    await toggleGroup('Gundam');
-    await toggleGroup('Gundam');
-    await openUrl('/products?q=zaku');
-
-    expect(openGroups()).toEqual(['Gundam']);
-  });
-
-  it('closes a group it opened itself when searching', async () => {
-    await openUrl('/products');
-    await openUrl('/products?q=zaku');
-
-    expect(openGroups()).toEqual([]);
-  });
-
-  it('opens the current group again when moving to another entry in it', async () => {
-    await openUrl('/products?category=figure');
-    await toggleGroup('Gundam');
-    await openUrl('/products?category=figure&brand=alter');
-
-    expect(openGroups()).toEqual(['Figure']);
-  });
-
-  it('keeps a group opened by hand when only the status or sort changes', async () => {
-    await openUrl('/products?category=figure&brand=alter&brand=megahouse');
-    await toggleGroup('Gundam');
-    await openUrl(
-      '/products?category=figure&brand=alter&brand=megahouse&status=in_stock&sort=price',
-    );
-
-    expect(openGroups()).toEqual(['Gundam']);
-  });
-
-  it('keeps a group opened by hand when the status is added and cleared', async () => {
+  it('keeps a group opened by hand when the filters change', async () => {
     await openUrl('/products');
     await toggleGroup('Figure');
-    await openUrl('/products?status=in_stock');
-    await openUrl('/products');
+    await openUrl('/products?category=model_kit&series=gundam&grade=hg');
 
     expect(openGroups()).toEqual(['Figure']);
-  });
-
-  it('opens the first group again when a search is cleared', async () => {
-    await openUrl('/products?q=zaku');
-    await toggleGroup('Figure');
-    await openUrl('/products');
-
-    expect(openGroups()).toEqual(['Gundam']);
   });
 
   const stable = () => harness.fixture.whenStable();
@@ -215,16 +151,104 @@ describe('ProductListPageComponent', () => {
     expect(page.querySelector('app-pagination [aria-current=page]')?.textContent).toBe('3');
   });
 
-  it('adds and removes filter values in the URL and goes back to page 1', async () => {
+  it('applies the chosen filters together and goes back to page 1', async () => {
     await openUrl('/products?sort=price_asc&page=2');
 
     await clickButton('RG');
     await clickButton('HG');
+    expect(url()).toBe('/products?sort=price_asc&page=2');
+    await clickButton('Áp dụng');
     expect(url()).toBe('/products?sort=price_asc&grade=rg&grade=hg');
     expect(count()).toBe('7 sản phẩm');
 
     await clickButton('RG');
+    await clickButton('Áp dụng');
     expect(url()).toBe('/products?sort=price_asc&grade=hg');
+  });
+
+  const pressed = () =>
+    [...page.querySelectorAll('.filter-panel__option[aria-pressed=true]')].map((option) =>
+      option.textContent?.trim(),
+    );
+
+  it('keeps the choices that are not applied when the sort changes', async () => {
+    await openUrl('/products?brand=bandai&brand=alter');
+    await clickButton('MG');
+    await openUrl('/products?brand=bandai&brand=alter&sort=price_asc');
+
+    expect(pressed()).toEqual(['MG', 'Alter', 'Bandai']);
+  });
+
+  it('removes only the filter of the chip from the choices', async () => {
+    await openUrl('/products?grade=hg');
+    await clickButton('Bandai');
+    page.querySelector<HTMLButtonElement>('[aria-label="Bỏ lọc HG"]')!.click();
+    await stable();
+
+    expect(url()).toBe('/products');
+    expect(pressed()).toEqual(['Bandai']);
+  });
+
+  it.each([
+    ['Xóa bộ lọc', () => clickButton('Xóa bộ lọc'), []],
+    [
+      'a catalog entry',
+      async () => {
+        [...sidebar.querySelectorAll('a')]
+          .find((link) => link.querySelector('.catalog-menu__label')?.textContent === 'RG')!
+          .click();
+        await stable();
+      },
+      ['Mô hình lắp ráp', 'RG', 'Gundam'],
+    ],
+  ])('forgets the choices after %s', async (_name, act, expected) => {
+    await openUrl('/products?category=model_kit&series=gundam&grade=hg');
+    await clickButton('Bandai');
+    await act();
+
+    expect(pressed()).toEqual(expected);
+  });
+
+  it('shows the price filter above the products without the filter options', async () => {
+    vi.spyOn(TestBed.inject(ProductApi), 'getFilterOptions').mockReturnValue(
+      throwError(() => new Error('offline')),
+    );
+    await openUrl('/products?price=0-500000');
+
+    expect(page.querySelector('.active-filters__chip')?.textContent).toContain('500.000');
+    expect(page.querySelector('app-price-slider')).toBeNull();
+  });
+
+  it('keeps the other price limit exactly when one handle moves', async () => {
+    await openUrl('/products?price=450000-480000');
+    const from = page.querySelector<HTMLInputElement>('app-price-slider input')!;
+    from.value = '200000';
+    from.dispatchEvent(new Event('input'));
+    await stable();
+    await clickButton('Áp dụng');
+
+    expect(url()).toBe('/products?price=200000-480000');
+  });
+
+  it('filters by price with the slider once applied', async () => {
+    await openUrl('/products');
+    const [from, to] = page.querySelectorAll<HTMLInputElement>('app-price-slider input');
+    const drag = async (handle: HTMLInputElement, value: number) => {
+      handle.value = String(value);
+      handle.dispatchEvent(new Event('input'));
+      await stable();
+    };
+
+    await drag(to, 2_000_000);
+    await drag(from, 3_000_000);
+    // The handles cannot pass each other.
+    expect(from.value).toBe('1900000');
+    await drag(from, 500_000);
+    expect(url()).toBe('/products');
+
+    await clickButton('Áp dụng');
+    expect(url()).toBe('/products?price=500000-2000000');
+    expect(page.querySelector('.active-filters__chip')?.textContent).toContain('2.000.000');
   });
 
   it('clears the filters but keeps the search and the sort', async () => {
@@ -265,7 +289,7 @@ describe('ProductListPageComponent', () => {
       [...page.querySelectorAll('.filter-panel__group')].at(-1)!.querySelectorAll('[aria-pressed]');
 
     await openUrl('/products?series=sh-figuarts');
-    expect(openFilters()).toEqual(['Tình trạng', 'Loại sản phẩm', 'Dòng sản phẩm']);
+    expect(openFilters()).toEqual(['Tình trạng', 'Loại sản phẩm', 'Khoảng giá', 'Dòng sản phẩm']);
     // Six options, and the selected one that comes last.
     expect(series()).toHaveLength(7);
 
@@ -275,7 +299,7 @@ describe('ProductListPageComponent', () => {
 
     // Removing the last value keeps the group open.
     [...series()].at(-1)!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    await stable();
+    await clickButton('Áp dụng');
     expect(url()).toBe('/products');
     expect(openFilters()).toContain('Dòng sản phẩm');
   });

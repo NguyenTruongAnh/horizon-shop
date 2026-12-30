@@ -89,15 +89,24 @@
       "heading": "Filters",
       "status": "Availability",
       "category": "Product type",
+      "price": "Price",
       "grade": "Grade",
       "brand": "Brand",
       "series": "Series",
       "clear": "Clear filters",
-      "showResults": "Show products ({{count}})",
+      "apply": "Apply",
       "active": "Active filters",
       "remove": "Remove filter {{name}}",
       "more": "Show more",
       "less": "Show less"
+    },
+    "price": {
+      "any": "Any price",
+      "from": "From {{from}}",
+      "to": "Up to {{to}}",
+      "between": "{{from}} – {{to}}",
+      "lowest": "Lowest price",
+      "highest": "Highest price"
     },
     "sort": {
       "label": "Sort by",

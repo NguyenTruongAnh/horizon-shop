@@ -85,18 +85,23 @@ Vietnamese text shown below; the code uses translation keys.
   replaces the current ones.
 - An entry ("All products" included) is marked as current only when the list
   shows exactly what it links to: no search, status or extra filter value.
-- The menu opens the group that contains the current filters. Without any search
-  or filter it opens the first group; when no group matches, none.
-  A group opened or closed by hand stays so when only the status, sort or page
-  changes, and while no group matches (a search, for example). Any other move,
-  even within the same group, resets it.
+- On arrival the menu opens the group that contains the current filters, or the first
+  group without any search or filter; when no group matches, none. After that only the
+  visitor opens or closes a group: the filters below the menu must not move while they
+  are being used.
 - Header search opens /products?q=... and keeps showing the search text.
 - Home banner: one static image and a link to /products.
 - /contact: the three contact channels.
 
 ## Filters
-- category, brand, series, grade, status. Each accepts several values: any value within
-  one filter, all filters combined.
+- category, brand, series, grade, status, price. Each but the price accepts several
+  values: any value within one filter, all filters combined.
+- Price is a slider with two handles, in steps of 100,000 VND, both ends included. The
+  right end of the rail means no upper limit; it follows the most expensive product.
+- Choices in the filter panel apply together with the "Apply" button, so choosing several
+  costs one request. Removing a filter above the products applies at once
+  and keeps the other choices that are not applied yet; "Clear filters" and a catalog entry
+  drop them.
 - Changing the search, a filter or the sort goes back to page 1.
 - Ignore unknown or invalid query param values.
 - The selected filters are listed above the products; each can be removed there.
