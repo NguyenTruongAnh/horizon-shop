@@ -53,7 +53,13 @@ src/
   (e.g. home uses ProductCardComponent and ProductApi from product).
   No deep imports, no cycles.
 
-## Done means
+## While building
+- Only make the change; the owner looks at it in the browser. No screenshots, browser
+  checks, tests, lint or build.
+- Run the full checks below when the owner asks for them, once the feature is finished.
+  Until then, say that the change is unchecked.
+
+## Done means (full check, when the owner asks)
 - npm run lint, npm run format:check, npm test and npm run build pass.
 - No hard-coded UI text; new keys exist in vi.json and en.json.
 - Checked at 360px, 768px, 1280px: no horizontal scroll, no broken layout.

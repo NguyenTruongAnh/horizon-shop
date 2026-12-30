@@ -12,8 +12,9 @@ description: Builds a new page, feature or component in the Horizon Angular fron
    two rules conflict.
 4. Build in this order: model, mock data, api/service, components, route,
    translation keys (vi and en), tests.
-5. Verify in FE/: npm run lint, npm test, npm run build.
-6. Check 360px, 768px and 1280px, keyboard use, loading, empty and error states.
+5. Tell the owner where to look. Do not take screenshots or run checks yourself.
+6. Only when the owner asks for the full check: npm run lint, npm test and npm run
+   build in FE/; 360px, 768px and 1280px, keyboard use, loading, empty and error states.
 7. Update the docs when a rule or business behavior changed.
 8. Commit only when the owner asks, following docs/git.md.
 9. Report what was done, what was verified and what was not.

@@ -50,6 +50,9 @@ remaining steps are in docs/FE/plan.md.
   list, longer names on cards, a Facebook icon. The catalog menu no longer opens or
   closes by itself while filtering. Decided not to do for now: looser search, trust
   information, pre-order date and deposit.
+- New way of working: while building, only the change is made; all checks run when the
+  owner asks. /review-ui asks which pages to look at.
+- Merged feat/home-contact into main.
 
 Next: step 10 of docs/FE/plan.md (core/auth). Waiting for the owner: the
 real phone, Zalo and Facebook links (core/config/contact.config.ts).

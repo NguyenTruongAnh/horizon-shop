@@ -1,7 +1,7 @@
 ---
 name: review-ui
-description: Reviews the finished Horizon UI in a real browser, first as a customer, then as a senior web designer, and proposes ranked fixes without changing code. Started only by the owner with /review-ui.
-argument-hint: "[user | designer] [page, e.g. products]"
+description: Reviews the Horizon UI (the pages the owner picks, or all) in a real browser, first as a customer, then as a senior web designer, and proposes ranked fixes without changing code. Started only by the owner with /review-ui.
+argument-hint: "[user | designer] [page, e.g. products | all]"
 disable-model-invocation: true
 ---
 
@@ -11,7 +11,16 @@ Request: $ARGUMENTS
 
 - user or designer: play only that role. Neither given: both, user first.
 - Page or path: review that screen and the steps right before and after it.
-  Nothing given: review every screen that is built.
+- "all": review every screen that is built, without asking.
+- No page given: ask which pages before anything else, before reading docs or taking
+  screenshots. Use AskUserQuestion with several choices allowed:
+  - First the screens changed on this branch (git status, git diff --stat main), marked as
+    being built now; then the other built screens, grouped to fit; and "All pages".
+  - The owner names pages: review only those.
+  - The owner answers "all", or answers without naming a page: review every screen.
+  - No answer yet: wait, do not start.
+- Start by naming the scope in one line. Problems outside it: at most one line at the
+  end, without looking for them.
 
 Review only. Do not edit code or docs, install, or commit. Fixes start after the
 owner picks them.
@@ -35,13 +44,13 @@ without a new reason.
   target that something covers, so a mouse cannot reach it. Check in the
   screenshot that the click opened what you expected.
 - Open every screenshot. Judge only what you saw; never review from the code alone.
-- Cover the states, not only the happy path: loading (?q=mock:slow), error
+- Cover the states that the reviewed part has, not only the happy path: loading (?q=mock:slow), error
   (?q=mock:500), empty (?q=khongcogi), sold out, long names, broken image, one and
   many images, English.
 
 ## 3. Role: customer
 Someone who likes model kits, on a phone, in a hurry, who has never seen the site.
-Try these tasks and write down each hesitation, wrong turn and extra tap:
+Try the tasks that touch the reviewed part and write down each hesitation, wrong turn and extra tap:
 1. What does this shop sell, and can I trust it?
 2. Find a kit of a known grade within a budget.
 3. Search for a character by name, in lowercase and without accents.
@@ -82,7 +91,7 @@ minutes. No file names or CSS terms unless they help the owner decide.
    - Should fix: slows them down or breaks the harmony
    - Polish: nice to have
 4. Order of work: small batches, and why in that order.
-5. What was not checked. No real visitors were tested; say so.
+5. What was not checked, and the scope. No real visitors were tested; say so.
 
 Rules:
 - Only report what you can point to in a screenshot or repeat in the browser.
