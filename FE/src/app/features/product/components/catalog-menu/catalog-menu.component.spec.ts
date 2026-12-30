@@ -3,15 +3,15 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { provideI18n } from '../../../../core/i18n/provide-i18n';
-import { CatalogFilters } from '../../models/catalog.model';
+import { NO_FILTERS, ProductFilters } from '../../models/product-filters.model';
 import { CatalogMenuComponent } from './catalog-menu.component';
 
 describe('CatalogMenuComponent', () => {
   let fixture: ComponentFixture<CatalogMenuComponent>;
   let element: HTMLElement;
 
-  async function show(filters: CatalogFilters): Promise<void> {
-    fixture.componentRef.setInput('filters', filters);
+  async function show(filters: Partial<ProductFilters>): Promise<void> {
+    fixture.componentRef.setInput('filters', { ...NO_FILTERS, ...filters });
     await fixture.whenStable();
   }
 
@@ -39,7 +39,7 @@ describe('CatalogMenuComponent', () => {
   });
 
   it('opens the group and marks the entry of the current filters', async () => {
-    await show({ category: 'model_kit', brand: 'kotobukiya', series: 'megami-device' });
+    await show({ category: ['model_kit'], brand: ['kotobukiya'], series: ['megami-device'] });
 
     expect(openGroups()).toEqual(['Kotobukiya']);
     expect(currentLinks()).toEqual(['Megami Device']);

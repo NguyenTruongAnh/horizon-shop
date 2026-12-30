@@ -80,6 +80,13 @@ Vietnamese text shown below; the code uses translation keys.
   - Action figure: by series (S.H.Figuarts, figma, ...)
 - The catalog menu is curated in one config file. An entry sets the filters and
   replaces the current ones.
+- An entry ("All products" included) is marked as current only when the list
+  shows exactly what it links to: no search, status or extra filter value.
+- The menu opens the group that contains the current filters. Without any search
+  or filter it opens the first group; when no group matches, none.
+  A group opened or closed by hand stays so when only the status, sort or page
+  changes, and while no group matches (a search, for example). Any other move,
+  even within the same group, resets it.
 - Header search opens /products?q=...
 - Home banner: one static image and a link to /products.
 - /contact: the three contact channels.
