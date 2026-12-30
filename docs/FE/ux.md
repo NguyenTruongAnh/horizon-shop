@@ -5,15 +5,22 @@
 |---|---|---|
 | < 640px | 2 columns | 1 column: images, then info |
 | 640-1023px | 3 columns | 1 column |
-| >= 1024px | 4 columns | 2 columns |
+| 1024-1279px | 3 columns (beside the sidebar) | 2 columns |
+| >= 1280px | 4 columns | 2 columns |
 - Header < 640px: logo mark only (links home, aria-label "Horizon"), search, menu.
-- Filters open in a drawer on mobile.
+- Product list: from 1024px the catalog menu and the filters are in the left
+  column; below, each opens in a drawer. A filter applies at once and keeps the
+  scroll position; changing the page goes to the top.
+- Filter groups fold: availability and product type start open, the others open by
+  hand or when they have a selected value. Lists over 6 options have "Show more".
+- A drawer keeps its actions in a footer that does not scroll (drawerFooter).
 - Detail page on mobile: sticky buy button, respect safe areas.
 
 ## Loading
+- Skeletons at once; after 500ms also the loading indicator (style.md).
 - Skeletons match the size and layout of the real content.
 - Keep old results while filtering; never flash white.
-- Empty state has "clear filters"; error state has "retry".
+- Empty state has "show all products"; error state has "retry".
 - prefers-reduced-motion: no skeleton animation.
 
 ## Images (one shared product-image component)
@@ -23,10 +30,12 @@
 - NgOptimizedImage with fill and sizes; main image high priority, others lazy.
   It creates several sizes only with an image loader: add one when the backend
   or a CDN can resize images.
-- Broken image: fallback in the same frame.
+- Broken or missing image: fallback in the same frame.
 
 ## Accessibility
-- Alt text, keyboard support, status always has a text label.
+- Alt text, keyboard support, pre_order and sold_out always have a
+  text label. On cards in_stock is the default and has none; the detail page
+  shows a label for every status.
 - WCAG 2.2 AA: contrast 4.5:1 for text, visible focus, touch targets 44px.
 - Dialog and drawer trap focus, close on Esc, return focus on close.
 

@@ -49,6 +49,15 @@ svg {
   outline-offset: 2px;
 }
 
+// See core/routing/page-transition.ts.
+.is-same-page {
+  &::view-transition-group(*),
+  &::view-transition-old(*),
+  &::view-transition-new(*) {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

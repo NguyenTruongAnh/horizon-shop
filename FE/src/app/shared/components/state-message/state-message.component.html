@@ -1,0 +1,6 @@
+<ng-content select="[icon]" />
+<h2 class="state-message__heading">{{ heading() }}</h2>
+@if (message(); as text) {
+  <p class="state-message__text">{{ text }}</p>
+}
+<ng-content />

@@ -1,5 +1,6 @@
 $tablet: 640px;
 $desktop: 1024px;
+$wide: 1280px;
 
 @mixin from-tablet {
   @media (min-width: $tablet) {
@@ -9,6 +10,12 @@ $desktop: 1024px;
 
 @mixin from-desktop {
   @media (min-width: $desktop) {
+    @content;
+  }
+}
+
+@mixin from-wide {
+  @media (min-width: $wide) {
     @content;
   }
 }
@@ -125,5 +132,34 @@ $desktop: 1024px;
       background: var(--color-cut);
       transform: scaleX(0.4);
     }
+  }
+}
+
+// Number of selected values, beside a label.
+@mixin count {
+  min-width: 24px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+// A secondary action that looks like a link.
+@mixin text-button {
+  min-height: var(--control-height);
+  padding-inline: var(--space-8);
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  @include hover {
+    color: var(--color-primary-hover);
   }
 }

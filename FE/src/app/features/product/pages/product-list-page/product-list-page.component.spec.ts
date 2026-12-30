@@ -1,19 +1,23 @@
+import { provideHttpClient } from '@angular/common/http';
 import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
+import { MOCK_PROVIDERS } from '../../../../core/api/mock.providers.mock';
 import { provideI18n } from '../../../../core/i18n/provide-i18n';
 import { ProductListPageComponent } from './product-list-page.component';
 
-describe('ProductListPageComponent catalog menu', () => {
+describe('ProductListPageComponent', () => {
   let harness: RouterTestingHarness;
+  let page: HTMLElement;
   let sidebar: HTMLElement;
 
   async function openUrl(url: string): Promise<void> {
     await harness.navigateByUrl(url);
     await harness.fixture.whenStable();
-    sidebar = harness.routeNativeElement!.querySelector<HTMLElement>('.product-list__sidebar')!;
+    page = harness.routeNativeElement!;
+    sidebar = page.querySelector<HTMLElement>('app-catalog-menu')!;
   }
 
   beforeEach(async () => {
@@ -24,6 +28,8 @@ describe('ProductListPageComponent catalog menu', () => {
           [{ path: 'products', component: ProductListPageComponent }],
           withComponentInputBinding(),
         ),
+        provideHttpClient(),
+        MOCK_PROVIDERS,
         provideI18n(),
       ],
     });
@@ -187,5 +193,152 @@ describe('ProductListPageComponent catalog menu', () => {
     await openUrl('/products');
 
     expect(openGroups()).toEqual(['Gundam']);
+  });
+
+  const stable = () => harness.fixture.whenStable();
+  const cardNames = () =>
+    [...page.querySelectorAll('.product-card__name')].map((name) => name.textContent?.trim());
+  const count = () => page.querySelector('[role=status]')?.textContent?.trim();
+  const url = () => TestBed.inject(Router).url;
+
+  async function clickButton(text: string): Promise<void> {
+    const buttons = [...page.querySelectorAll('button')];
+    buttons.find((button) => button.textContent?.trim() === text)!.click();
+    await stable();
+  }
+
+  it('lists a page of products with the total and the page links', async () => {
+    await openUrl('/products?page=3');
+
+    expect(cardNames()).toHaveLength(6);
+    expect(count()).toBe('30 sản phẩm');
+    expect(page.querySelector('app-pagination [aria-current=page]')?.textContent).toBe('3');
+  });
+
+  it('adds and removes filter values in the URL and goes back to page 1', async () => {
+    await openUrl('/products?sort=price_asc&page=2');
+
+    await clickButton('RG');
+    await clickButton('HG');
+    expect(url()).toBe('/products?sort=price_asc&grade=rg&grade=hg');
+    expect(count()).toBe('7 sản phẩm');
+
+    await clickButton('RG');
+    expect(url()).toBe('/products?sort=price_asc&grade=hg');
+  });
+
+  it('clears the filters but keeps the search and the sort', async () => {
+    await openUrl('/products?q=gundam&grade=hg&brand=bandai&sort=price_desc');
+
+    await clickButton('Xóa bộ lọc');
+
+    expect(url()).toBe('/products?q=gundam&sort=price_desc');
+  });
+
+  it('shows the active filters above the products and removes one', async () => {
+    await openUrl('/products?grade=hg&status=in_stock');
+    const chips = () =>
+      [...page.querySelectorAll('.active-filters__chip')].map((chip) => chip.textContent?.trim());
+    expect(chips()).toEqual(['Còn hàng', 'HG']);
+
+    page.querySelector<HTMLButtonElement>('[aria-label="Bỏ lọc HG"]')!.click();
+    await stable();
+
+    expect(url()).toBe('/products?status=in_stock');
+    expect(chips()).toEqual(['Còn hàng']);
+  });
+
+  it('ignores filter values that do not exist', async () => {
+    await openUrl('/products?brand=khongco&grade=xx');
+
+    expect(count()).toBe('30 sản phẩm');
+    expect(page.querySelector('app-active-filters')).toBeNull();
+    expect(currentLinks()).toEqual(['Tất cả sản phẩm']);
+  });
+
+  it('opens the long filter groups on demand, or when they have a selected value', async () => {
+    const openFilters = () =>
+      [...page.querySelectorAll('.filter-panel__toggle[aria-expanded=true]')].map((toggle) =>
+        toggle.firstElementChild?.textContent?.trim(),
+      );
+    const series = () =>
+      [...page.querySelectorAll('.filter-panel__group')].at(-1)!.querySelectorAll('[aria-pressed]');
+
+    await openUrl('/products?series=sh-figuarts');
+    expect(openFilters()).toEqual(['Tình trạng', 'Loại sản phẩm', 'Dòng sản phẩm']);
+    // Six options, and the selected one that comes last.
+    expect(series()).toHaveLength(7);
+
+    page.querySelectorAll<HTMLButtonElement>('.filter-panel__more')[1].click();
+    await stable();
+    expect(series()).toHaveLength(11);
+
+    // Removing the last value keeps the group open.
+    [...series()].at(-1)!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await stable();
+    expect(url()).toBe('/products');
+    expect(openFilters()).toContain('Dòng sản phẩm');
+  });
+
+  it('sorts, and leaves the default sort out of the URL', async () => {
+    await openUrl('/products?category=model_kit');
+    const select = page.querySelector('select')!;
+
+    select.value = 'price_desc';
+    select.dispatchEvent(new Event('change'));
+    await stable();
+    expect(url()).toBe('/products?category=model_kit&sort=price_desc');
+    expect(cardNames()[0]).toBe('PG 1/60 Unicorn Gundam');
+
+    select.value = 'newest';
+    select.dispatchEvent(new Event('change'));
+    await stable();
+    expect(url()).toBe('/products?category=model_kit');
+  });
+
+  it('offers to show everything when nothing matches', async () => {
+    await openUrl('/products?q=khongcogi&grade=hg');
+    expect(page.querySelector('app-state-message')?.textContent).toContain('Không tìm thấy');
+
+    page.querySelector<HTMLButtonElement>('app-state-message button')!.click();
+    await stable();
+
+    expect(url()).toBe('/products');
+    expect(cardNames()).toHaveLength(12);
+  });
+
+  it('offers a retry when loading fails', async () => {
+    await openUrl('/products?q=mock:500');
+
+    const message = page.querySelector('app-state-message')!;
+    expect(message.textContent).toContain('Không tải được dữ liệu');
+    expect(message.querySelector('button')?.textContent?.trim()).toBe('Thử lại');
+  });
+
+  it('keeps the products on screen while the next ones load', async () => {
+    await openUrl('/products');
+    const navigation = harness.navigateByUrl('/products?grade=hg');
+    await vi.waitFor(() => expect(page.querySelector('[aria-busy=true]')).not.toBeNull());
+    expect(page.querySelector('app-loading-indicator')).not.toBeNull();
+
+    expect(cardNames()).toHaveLength(12);
+
+    await navigation;
+    await stable();
+    expect(cardNames()).toHaveLength(4);
+    expect(page.querySelector('app-loading-indicator')).toBeNull();
+  });
+
+  it('opens the contact dialog with the product', async () => {
+    await openUrl('/products?q=danboard');
+
+    page.querySelector<HTMLButtonElement>('.product-card__button')!.click();
+    await stable();
+
+    const dialog = document.querySelector('[role=dialog]')!;
+    expect(dialog.textContent).toContain('Revoltech Danboard');
+    dialog.querySelector<HTMLButtonElement>('.contact-dialog__close')!.click();
+    await stable();
+    expect(document.querySelector('[role=dialog]')).toBeNull();
   });
 });

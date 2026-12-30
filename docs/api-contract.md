@@ -10,7 +10,15 @@ Product fields and their meaning: docs/business.md.
 - Product query: q, category, brand, series, grade, status, sort, page, pageSize
   Several values repeat the key: brand=bandai&brand=kotobukiya. brand and series
   use slugs; grade is lowercase (hg).
-- Filter options (brands and series) come from the API, not from code.
+- Unknown filter values are ignored, not an error: brand=nope alone returns every
+  product. filter-options lists every value the API knows, also those without
+  products now, so the frontend can tell which ones are ignored.
+- sort: newest (default), price_asc, price_desc.
+- A page past the end returns the last page; the page field says which one.
+- Endpoints: GET /products -> PagedResult<Product>;
+  GET /products/filter-options -> { brands, series, grades }, where brands and
+  series are { slug, name }[] sorted by name and grades are names (HG).
+- Filter options (brands, series and grades) come from the API, not from code.
 - ProductImage includes width and height.
 - The API runs on its own server: it must allow the frontend origin with CORS,
   and never use * together with cookies.

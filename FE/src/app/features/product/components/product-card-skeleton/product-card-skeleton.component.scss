@@ -1,0 +1,54 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  padding: 10px 6px 6px 10px;
+  background: var(--color-surface);
+}
+
+.card-skeleton__image {
+  margin-top: 18px;
+  aspect-ratio: 4 / 5;
+
+  @include from-tablet {
+    margin-top: 22px;
+  }
+}
+
+.card-skeleton__info {
+  // A grid keeps the margins from collapsing.
+  display: grid;
+  padding: var(--space-8);
+
+  @include from-tablet {
+    padding: var(--space-12);
+  }
+}
+
+// Heights and margins add up to the lines of the real card.
+.card-skeleton__brand {
+  width: 50%;
+  height: 14px;
+  margin-block: 2px;
+}
+
+.card-skeleton__name {
+  height: 2.45rem;
+  margin-block: var(--space-4) var(--space-8);
+
+  @include from-tablet {
+    height: 2.8rem;
+  }
+}
+
+.card-skeleton__price {
+  width: 70%;
+  height: 22px;
+  margin-block: 4px;
+}
+
+.card-skeleton__button {
+  height: var(--control-height);
+  margin-top: var(--space-8);
+  border-radius: var(--radius-sm);
+}

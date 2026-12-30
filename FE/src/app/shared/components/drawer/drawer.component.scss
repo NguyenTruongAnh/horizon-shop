@@ -1,19 +1,27 @@
 @use 'mixins' as *;
 
 .drawer {
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  overflow-y: auto;
-  padding: var(--space-16);
-  padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--color-surface);
   animation: drawer-in var(--duration-slow) ease-out;
 }
 
 .drawer__header {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--space-16);
+  padding: var(--space-16) var(--space-16) var(--space-8);
+}
+
+.drawer__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-8) var(--space-16) var(--space-16);
 }
 
 .drawer__heading {

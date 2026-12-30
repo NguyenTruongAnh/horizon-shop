@@ -1,22 +1,151 @@
 <div class="page product-list">
   <aside class="product-list__sidebar">
-    <nav [attr.aria-label]="'product.catalog.heading' | transloco">
-      <app-catalog-menu [filters]="filters()" />
+    <nav aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading" class="product-list__panel-heading">
+        {{ 'product.catalog.heading' | transloco }}
+      </h2>
+      <app-catalog-menu class="product-list__catalog" [filters]="filters()" />
     </nav>
+    <section aria-labelledby="filter-heading">
+      <h2 id="filter-heading" class="product-list__panel-heading">
+        {{ 'product.filter.heading' | transloco }}
+      </h2>
+      <app-filter-panel
+        class="product-list__filters"
+        [filters]="filters()"
+        [options]="filterOptions()"
+        (filterChange)="changeFilter($event)"
+      />
+    </section>
   </aside>
 
   <section class="product-list__content">
-    <h1>{{ 'product.meta.listTitle' | transloco }}</h1>
-    <button
-      type="button"
-      class="product-list__catalog-button"
-      aria-haspopup="dialog"
-      (click)="catalog.open()"
-    >
-      <svg lucideLayoutGrid aria-hidden="true"></svg>
-      {{ 'product.catalog.heading' | transloco }}
-    </button>
-    <p>{{ 'common.messages.comingSoon' | transloco }}</p>
+    <div class="product-list__top">
+      <div class="product-list__heading">
+        <h1>{{ 'product.meta.listTitle' | transloco }}</h1>
+        <p class="product-list__count" role="status">
+          @if (products.isLoading()) {
+            {{ 'product.list.loading' | transloco }}
+          } @else if (!products.error()) {
+            {{ 'product.list.count' | transloco: { count: result()?.totalCount } }}
+          }
+        </p>
+      </div>
+
+      <div class="product-list__toolbar">
+        <button
+          type="button"
+          class="product-list__drawer-button"
+          aria-haspopup="dialog"
+          (click)="catalog.open()"
+        >
+          <svg lucideLayoutGrid aria-hidden="true"></svg>
+          {{ 'product.catalog.heading' | transloco }}
+        </button>
+        <button
+          type="button"
+          class="product-list__drawer-button"
+          aria-haspopup="dialog"
+          (click)="filterDrawer.open()"
+        >
+          <svg lucideSlidersHorizontal aria-hidden="true"></svg>
+          {{ 'product.filter.heading' | transloco }}
+          @if (filterCount() > 0) {
+            <span class="product-list__filter-count">{{ filterCount() }}</span>
+          }
+        </button>
+        <label class="product-list__sort">
+          <span>{{ 'product.sort.label' | transloco }}</span>
+          <select
+            class="product-list__sort-select"
+            #sortSelect
+            (change)="changeSort(sortSelect.value)"
+          >
+            @for (option of sortOptions; track option.value) {
+              <option [value]="option.value" [selected]="option.value === currentSort()">
+                {{ option.labelKey | transloco }}
+              </option>
+            }
+          </select>
+          <svg lucideChevronDown class="product-list__sort-icon" aria-hidden="true"></svg>
+        </label>
+      </div>
+    </div>
+
+    @if (q(); as text) {
+      <p class="product-list__search">
+        <span>{{ 'product.list.searchResult' | transloco: { text } }}</span>
+        <button
+          type="button"
+          class="product-list__clear-search"
+          [attr.aria-label]="'product.list.clearSearch' | transloco"
+          (click)="clearSearch()"
+        >
+          <svg lucideX aria-hidden="true"></svg>
+        </button>
+      </p>
+    }
+
+    @if (filterCount() > 0) {
+      <app-active-filters
+        [filters]="filters()"
+        [options]="filterOptions()"
+        (filterChange)="changeFilter($event)"
+        (cleared)="clearFilters()"
+      />
+    }
+
+    <div class="product-list__results">
+      @if (products.isLoading()) {
+        <div class="product-list__loading">
+          <app-loading-indicator
+            class="product-list__loading-indicator"
+            [label]="'product.list.loading' | transloco"
+          />
+        </div>
+      }
+      @if (products.error()) {
+        <app-state-message [heading]="'common.errors.loadFailed' | transloco">
+          <svg lucideTriangleAlert icon aria-hidden="true"></svg>
+          <button type="button" class="product-list__state-button" (click)="products.reload()">
+            {{ 'common.actions.retry' | transloco }}
+          </button>
+        </app-state-message>
+      } @else if (result(); as list) {
+        @if (list.items.length > 0) {
+          <ul class="product-list__grid" [attr.aria-busy]="products.isLoading()">
+            @for (product of list.items; track product.id) {
+              <li class="product-list__item">
+                <app-product-card
+                  [product]="product"
+                  [priority]="$index < priorityImages"
+                  (contact)="openContact($event)"
+                />
+              </li>
+            }
+          </ul>
+          @if (pageCount() > 1) {
+            <app-pagination [page]="list.page" [pageCount]="pageCount()" />
+          }
+        } @else {
+          <app-state-message
+            [heading]="'product.list.emptyTitle' | transloco"
+            [message]="'product.list.emptyMessage' | transloco"
+          >
+            <svg lucideSearchX icon aria-hidden="true"></svg>
+            <button type="button" class="product-list__state-button" (click)="showAll()">
+              {{ 'product.list.showAll' | transloco }}
+            </button>
+          </app-state-message>
+        }
+      } @else {
+        <div class="product-list__grid">
+          @for (item of skeletons; track item) {
+            <app-product-card-skeleton />
+          }
+        </div>
+      }
+    </div>
   </section>
 </div>
 
@@ -24,4 +153,22 @@
   <nav [attr.aria-label]="'product.catalog.heading' | transloco">
     <app-catalog-menu [filters]="filters()" (navigated)="catalog.close()" />
   </nav>
+</app-drawer>
+
+<app-drawer #filterDrawer [heading]="'product.filter.heading' | transloco">
+  <app-filter-panel
+    [filters]="filters()"
+    [options]="filterOptions()"
+    (filterChange)="changeFilter($event)"
+  />
+  <div drawerFooter class="product-list__drawer-footer">
+    @if (filterCount() > 0) {
+      <button type="button" class="product-list__clear-filters" (click)="clearFilters()">
+        {{ 'product.filter.clear' | transloco }}
+      </button>
+    }
+    <button type="button" class="product-list__show-results" (click)="filterDrawer.close()">
+      {{ 'product.filter.showResults' | transloco: { count: result()?.totalCount ?? 0 } }}
+    </button>
+  </div>
 </app-drawer>

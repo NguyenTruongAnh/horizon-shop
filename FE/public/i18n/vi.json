@@ -45,7 +45,8 @@
     "actions": {
       "buyNow": "Liên hệ mua",
       "preOrder": "Đặt trước ngay",
-      "askRestock": "Hỏi khi có hàng"
+      "askRestock": "Hỏi khi có hàng",
+      "forProduct": "{{action}}: {{name}}"
     },
     "status": {
       "inStock": "Còn hàng",
@@ -65,6 +66,47 @@
       "figure": "Figure",
       "actionFigure": "Action figure",
       "allShort": "Tất cả"
+    },
+    "filter": {
+      "heading": "Bộ lọc",
+      "status": "Tình trạng",
+      "category": "Loại sản phẩm",
+      "grade": "Grade",
+      "brand": "Hãng",
+      "series": "Dòng sản phẩm",
+      "clear": "Xóa bộ lọc",
+      "showResults": "Xem {{count}} sản phẩm",
+      "active": "Đang lọc",
+      "remove": "Bỏ lọc {{name}}",
+      "more": "Xem thêm",
+      "less": "Thu gọn"
+    },
+    "sort": {
+      "label": "Sắp xếp",
+      "newest": "Mới nhất",
+      "priceAsc": "Giá thấp đến cao",
+      "priceDesc": "Giá cao đến thấp"
+    },
+    "category": {
+      "modelKit": "Mô hình lắp ráp",
+      "figure": "Figure",
+      "actionFigure": "Action figure",
+      "other": "Khác"
+    },
+    "list": {
+      "count": "{{count}} sản phẩm",
+      "loading": "Đang tải sản phẩm...",
+      "searchResult": "Kết quả tìm kiếm cho “{{text}}”",
+      "clearSearch": "Xóa từ khóa tìm kiếm",
+      "emptyTitle": "Không tìm thấy sản phẩm nào",
+      "emptyMessage": "Hãy thử từ khóa khác hoặc bỏ bớt bộ lọc.",
+      "showAll": "Xem tất cả sản phẩm"
+    },
+    "pagination": {
+      "label": "Phân trang",
+      "page": "Trang {{page}}",
+      "previous": "Trang trước",
+      "next": "Trang sau"
     }
   },
   "contact": {
@@ -73,6 +115,8 @@
     "facebook": "Nhắn qua Facebook",
     "phone": "Gọi điện",
     "copyLink": "Sao chép link sản phẩm",
+    "copied": "Đã sao chép link",
+    "copyFailed": "Không sao chép được link",
     "meta": {
       "title": "Liên hệ",
       "description": "Liên hệ Horizon qua Zalo, Facebook hoặc điện thoại."

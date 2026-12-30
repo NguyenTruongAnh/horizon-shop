@@ -10,7 +10,6 @@
   --color-primary-hover: #1e40af;
   --color-primary-active: #1e3a8a;
   --color-primary-soft: #dce7ff;
-  --color-price: #d92d20;
   --color-preorder: #ffc400;
   --color-preorder-hover: #e6ae00;
   --color-preorder-active: #cc9a00;
@@ -30,7 +29,7 @@
   // Runner design language, see docs/FE/style.md.
   --color-rail: #98a2b3;
   --color-rail-on-dark: #475467;
-  --color-cut: var(--color-price);
+  --color-cut: #d92d20;
   --rail-width: 4px;
   --color-focus: var(--color-primary);
   --color-focus-on-dark: #3b82f6;

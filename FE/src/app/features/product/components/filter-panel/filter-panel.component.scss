@@ -1,0 +1,79 @@
+@use 'mixins' as *;
+
+:host {
+  display: grid;
+}
+
+.filter-panel__group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter-panel__legend {
+  width: 100%;
+  padding: 0;
+}
+
+.filter-panel__toggle {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+
+  @include hover {
+    color: var(--color-primary);
+  }
+}
+
+.filter-panel__count {
+  @include count;
+}
+
+.filter-panel__chevron {
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  transition: transform var(--duration-fast) ease-out;
+
+  [aria-expanded='true'] > & {
+    transform: rotate(180deg);
+  }
+}
+
+.filter-panel__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding-block: var(--space-4) var(--space-12);
+}
+
+.filter-panel__option {
+  @include part;
+
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  padding: var(--space-4) var(--space-12);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    @include part-selected;
+  }
+}
+
+.filter-panel__more {
+  @include text-button;
+}

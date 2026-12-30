@@ -2,8 +2,8 @@
 
 :host {
   display: block;
-  border: var(--rail-width) solid var(--color-rail);
-  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-rail);
+  border-radius: var(--catalog-menu-radius, var(--radius-sm));
   background: var(--color-surface);
 }
 
@@ -15,7 +15,7 @@
 
 .catalog-menu__group {
   padding: var(--space-8) var(--space-12);
-  border-top: var(--rail-width) solid var(--color-rail);
+  border-top: 2px solid var(--color-rail);
 }
 
 .catalog-menu__all {
@@ -64,7 +64,7 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-surface-dark);
   color: var(--color-on-dark);
   font-size: var(--font-size-md);

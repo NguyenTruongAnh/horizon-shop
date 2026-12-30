@@ -11,8 +11,8 @@
 | mock | yes | yes; for e2e and performance checks |
 | production | yes | no |
 - core/api/mock.providers.ts exports an empty list. The development and mock
-  configurations swap it for the mock version with fileReplacements in
-  angular.json, so mock code (interceptor, data, mock user) never reaches a
+  configurations swap it for mock.providers.mock.ts with fileReplacements in
+  angular.json, so mock code (backend, data, mock user) never reaches a
   production build. Do not choose mocks with a runtime flag.
 
 ## ApiService (core/api/api.service.ts)
@@ -29,9 +29,11 @@ All return Observable<T>.
 ## Interceptors (functional, registered in app.config.ts, this order)
 1. auth: attach credentials, only to endpoints that need login.
 2. error: central handling.
-3. mock: comes from mock.providers.ts; returns mock responses on both the server
-   and the browser.
-- All three ignore requests that do not go to apiUrl.
+- Both ignore requests that do not go to apiUrl. They come with core/auth (step 10
+  of plan.md): until then nothing needs a session, /forbidden or a toast.
+- Mock data is not an interceptor: MockBackend replaces the network behind every
+  interceptor, on the server and in the browser. Angular's transfer cache is the
+  last interceptor, so a mock interceptor would bypass it.
 - Public endpoints (products) are sent without credentials: Angular does not
   put credentialed requests in the transfer cache, so the browser would fetch
   the same data twice.
@@ -50,7 +52,13 @@ All return Observable<T>.
 
 ## Mock data
 - Data in features/<name>/mocks/. Same models and URLs as the real API.
-- Add a small delay; allow forcing errors (401, 500) for testing.
+- Each feature lists its MockRoute items; mock.providers.mock.ts registers them.
+- Responses take 300ms. A param value mock:<status> forces an error:
+  /products?q=mock:500. The value mock:slow makes an answer take 4 seconds.
+- Photos: npm run mock:images downloads them to FE/mock-images/ (ignored by git,
+  served at /mock by the development and mock builds only). Sources and authors:
+  features/product/mocks/product-images.json. Without them cards show the
+  fallback.
 - Switching to the real backend must only change the environment files and the
   fileReplacements entry.
 - Response shapes are provisional until the backend contract exists.
@@ -62,6 +70,7 @@ All return Observable<T>.
 ## Requests
 - Api classes return Observables. Pages read them with rxResource, which cancels
   stale requests and exposes loading and error as signals (stable since v22;
-  checked with SSR, transfer cache and HTTP 404).
+  checked with SSR, transfer cache and HTTP 404). Give each one an id, unique in
+  the app: it carries the server's data into hydration, without a loading flash.
 - Search: debounce 300ms.
 - Avoid repeating the same request on server and client (HTTP transfer cache).

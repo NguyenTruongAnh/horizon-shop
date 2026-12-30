@@ -1,0 +1,56 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  justify-content: center;
+}
+
+// Horizontal runner: one rail behind the parts.
+.pagination {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  justify-content: center;
+  margin: 0;
+  padding: 0 var(--space-12);
+  list-style: none;
+
+  &::before {
+    position: absolute;
+    top: calc(50% - var(--rail-width) / 2);
+    right: 0;
+    left: 0;
+    height: var(--rail-width);
+    border-radius: 2px;
+    background: var(--color-rail);
+    content: '';
+  }
+}
+
+.pagination__link,
+.pagination__gap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: var(--control-height);
+  height: var(--control-height);
+}
+
+.pagination__link {
+  @include part;
+
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-decoration: none;
+
+  &[aria-current='page'] {
+    @include part-selected;
+  }
+}
+
+.pagination__gap {
+  min-width: 28px;
+  background: var(--color-bg);
+}

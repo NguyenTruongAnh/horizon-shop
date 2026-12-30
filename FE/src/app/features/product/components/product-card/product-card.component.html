@@ -1,0 +1,43 @@
+@let item = product();
+@let action = status().actionKey | transloco;
+<article [class]="'product-card product-card--' + status().modifier">
+  <div class="product-card__media">
+    <app-product-image
+      class="product-card__image"
+      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+      [src]="item.images[0]?.url ?? ''"
+      [alt]="item.images[0]?.alt ?? item.name"
+      [priority]="priority()"
+    />
+    <span class="product-card__plate">
+      <span class="product-card__line">{{ plate().text ?? (plate().labelKey | transloco) }}</span>
+      @if (plate().gradeName; as gradeName) {
+        &ngsp;<span class="product-card__grade-name">{{ gradeName }}</span>
+      }
+    </span>
+    @if (status().hasCardBadge) {
+      <span class="product-card__badge">{{ status().labelKey | transloco }}</span>
+    }
+  </div>
+  <div class="product-card__info">
+    <p class="product-card__meta">
+      <span class="product-card__brand">{{ item.brand.name }}</span>
+      @if (item.scale) {
+        <span class="product-card__scale">{{ item.scale }}</span>
+      }
+    </p>
+    <h2 class="product-card__name">
+      <a class="product-card__link" [routerLink]="['/products', item.slug]">{{ item.name }}</a>
+    </h2>
+    <p class="product-card__price">{{ item.price | price: language() }}</p>
+    <button
+      type="button"
+      class="product-card__button"
+      aria-haspopup="dialog"
+      [attr.aria-label]="'product.actions.forProduct' | transloco: { action, name: item.name }"
+      (click)="contact.emit(item)"
+    >
+      {{ action }}
+    </button>
+  </div>
+</article>

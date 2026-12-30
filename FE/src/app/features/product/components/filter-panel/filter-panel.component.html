@@ -1,0 +1,43 @@
+@for (group of groups(); track group.key) {
+  @let isOpen = isGroupOpen(group.key);
+  @let selectedCount = filters()[group.key].length;
+  <fieldset class="filter-panel__group">
+    <legend class="filter-panel__legend">
+      <button
+        type="button"
+        class="filter-panel__toggle"
+        [attr.aria-expanded]="isOpen"
+        (click)="toggleGroup(group.key)"
+      >
+        <span>{{ group.labelKey | transloco }}</span>
+        @if (selectedCount > 0) {
+          <span class="filter-panel__count">{{ selectedCount }}</span>
+        }
+        <svg lucideChevronDown class="filter-panel__chevron" aria-hidden="true"></svg>
+      </button>
+    </legend>
+    <div class="filter-panel__options" [hidden]="!isOpen">
+      @for (option of visibleOptions(group); track option.value) {
+        <button
+          type="button"
+          class="filter-panel__option"
+          [attr.aria-pressed]="isSelected(group.key, option.value)"
+          (click)="toggle(group.key, option.value)"
+        >
+          {{ option.labelKey ? (option.labelKey | transloco) : option.name }}
+        </button>
+      }
+      @if (group.options.length > shortListSize) {
+        @let isLong = longLists().has(group.key);
+        <button
+          type="button"
+          class="filter-panel__more"
+          [attr.aria-expanded]="isLong"
+          (click)="toggleLongList(group.key)"
+        >
+          {{ (isLong ? 'product.filter.less' : 'product.filter.more') | transloco }}
+        </button>
+      }
+    </div>
+  </fieldset>
+}

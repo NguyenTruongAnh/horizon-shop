@@ -1,0 +1,75 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  overflow-y: auto;
+  max-height: inherit;
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  animation: contact-dialog-in var(--duration-slow) ease-out;
+}
+
+.contact-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.contact-dialog__heading {
+  font-size: var(--font-size-lg);
+}
+
+.contact-dialog__close {
+  @include icon-button;
+
+  margin-right: calc(-1 * var(--space-12));
+}
+
+.contact-dialog__product {
+  margin-block: var(--space-4) var(--space-16);
+  color: var(--color-text-muted);
+}
+
+.contact-dialog__channels {
+  @include runner-list;
+}
+
+.contact-dialog__channel {
+  @include runner-list-part;
+
+  gap: var(--space-12);
+  font-weight: var(--font-weight-bold);
+}
+
+.contact-dialog__copy {
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: center;
+  min-height: var(--control-height);
+  margin-top: var(--space-16);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+
+  @include hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.contact-dialog__status {
+  min-height: 1.5em;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+@keyframes contact-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

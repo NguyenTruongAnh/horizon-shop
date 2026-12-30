@@ -1,0 +1,47 @@
+<nav [attr.aria-label]="'product.pagination.label' | transloco">
+  <ul class="pagination">
+    @if (page() > 1) {
+      <li>
+        <a
+          class="pagination__link"
+          rel="prev"
+          [routerLink]="[]"
+          [queryParams]="toParams(page() - 1)"
+          queryParamsHandling="merge"
+          [attr.aria-label]="'product.pagination.previous' | transloco"
+          ><svg lucideChevronLeft aria-hidden="true"></svg
+        ></a>
+      </li>
+    }
+    @for (item of pages(); track $index) {
+      @if (item === null) {
+        <li class="pagination__gap" aria-hidden="true">…</li>
+      } @else {
+        <li>
+          <a
+            class="pagination__link"
+            [routerLink]="[]"
+            [queryParams]="toParams(item)"
+            queryParamsHandling="merge"
+            [attr.aria-label]="'product.pagination.page' | transloco: { page: item }"
+            [attr.aria-current]="item === page() ? 'page' : null"
+            >{{ item }}</a
+          >
+        </li>
+      }
+    }
+    @if (page() < pageCount()) {
+      <li>
+        <a
+          class="pagination__link"
+          rel="next"
+          [routerLink]="[]"
+          [queryParams]="toParams(page() + 1)"
+          queryParamsHandling="merge"
+          [attr.aria-label]="'product.pagination.next' | transloco"
+          ><svg lucideChevronRight aria-hidden="true"></svg
+        ></a>
+      </li>
+    }
+  </ul>
+</nav>

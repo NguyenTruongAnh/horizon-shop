@@ -20,10 +20,12 @@ of a kit. New UI must reuse these pieces before inventing a new look.
 - Codes, tags, rails and gates are decoration: aria-hidden or pseudo-elements.
   Meaning always comes from text and aria attributes.
 - Keep it calm: one runner per area, gates only where something can be selected.
-  Text blocks and prices stay plain. No glow, gradients, shadows or slanted shapes.
+  Text blocks and prices stay plain. No glow, gradients or shadows.
+  Slanted shapes belong to product cards and the tabs of side panels.
 
 How to apply it to the next screens:
-- Product list: cards are parts in a grid, without gates. Filters are parts;
+- Product list: cards are not runners: many of them side by side look cluttered
+  (see Product card). Filters are parts;
   active filters are selected parts. The filter drawer uses runner-list.
 - Pagination: a horizontal runner like the header menu; the current page is the
   selected part.
@@ -45,7 +47,6 @@ Tokens live in src/styles/_tokens.scss. Components use variables, never hex code
   --color-primary-hover: #1E40AF;
   --color-primary-active: #1E3A8A;
   --color-primary-soft: #DCE7FF;
-  --color-price: #D92D20;
   --color-preorder: #FFC400;
   --color-preorder-hover: #E6AE00;
   --color-preorder-active: #CC9A00;
@@ -77,7 +78,9 @@ Tokens live in src/styles/_tokens.scss. Components use variables, never hex code
 ## Header and menus
 - Header: surface-dark, 80px high from 1024px, 64px below. The menu is a
   horizontal runner: parts between two rails.
-- Mobile menu and catalog menu: runner-list. The catalog menu is a rail frame
+- Side panels (catalog, filters): 2px rail border, 4px radius, and a dark slanted
+  tab with the title on top, to match the product cards.
+- Mobile menu and catalog menu: runner-list. The catalog menu is a panel
   with one compartment per group (A, B, C...) and part codes on its items.
 
 ## Logo (public/brand/)
@@ -94,19 +97,40 @@ Tokens live in src/styles/_tokens.scss. Components use variables, never hex code
 | in_stock | stock-bg / stock-text | primary, white text |
 | pre_order | preorder, text color | preorder, text color |
 | sold_out | soldout-bg / soldout-text | surface, outline border |
+- Solid buttons are for the one main action of a page or dialog. Cards repeat, so
+  theirs are outlined in the frame color and fill on hover: the photos come first.
+- Red (--color-cut) marks a selection or a cut, never a price: prices use the text
+  color. Keep red free for discounts.
 - Min height 44px. Hover inside @media (hover: hover).
 - :focus-visible: 2px primary outline, 2px offset (cards: see below).
 
 ## Product card
-- A part (2px border, 8px radius). Border color by status: in_stock primary,
-  pre_order preorder, sold_out soldout-frame.
-- Order: status badge and grade/scale, 4:5 image, brand in caps,
-  name (max 2 lines), price, button (8px radius).
-- Button focus: white ring drawn inward on the primary button, text color on the
-  preorder and outline buttons (a primary ring is invisible on a primary button).
+- An open, asymmetric frame: a heavy 10px bracket at the top left and a light 3px
+  bracket at the bottom right, with slanted ends. The other sides stay open, so a
+  full page of cards does not feel boxed in. No rails or gates.
+- The frame shows the status, never the grade, in the color of the button:
+  in_stock primary, pre_order preorder, sold_out soldout-frame.
+- Plate on the image, grown out of the heavy bracket: only the product line, that
+  is the grade with its full name in two small lines (config/product-grade.ts),
+  else the series or the category. Never the scale: it has a fixed
+  place, to the right of the brand. The image starts lower, so most of the plate
+  sits above it and hides no faces.
+- Badge at the bottom right of the 4:5 image, for pre_order only; in_stock has
+  none (hasCardBadge in config/product-status.ts).
+- Order: image, brand in caps and scale, name (max 2 lines), price, button.
+- Button focus: a ring drawn inward in the color of its text.
 - The product name is a link stretched over the card; the buy button sits above
   it as a sibling. Never nest a button inside a link.
-- Hover: lift 4px, image scale 1.04; off with prefers-reduced-motion.
+- Hover closes the frame: both brackets grow around the card; image scale 1.04.
+  With prefers-reduced-motion the frame closes at once and the image stays still.
+- sold_out must be clear without color: its badge becomes a large dark stamp,
+  tilted across the middle of the image, and the image is gray and faded.
+- The skeleton (product-card-skeleton) has the same size as the card.
+
+## Loading indicator (shared/components/loading-indicator)
+- A small runner whose four parts fill in one by one, the last in red. It appears
+  after 500ms of loading, over the skeletons or the previous products.
+- With prefers-reduced-motion it does not move; the label says it is loading.
 
 ## Typography (self-hosted, with Vietnamese glyphs)
 - Body: "Be Vietnam Pro", system-ui. Headings: "Saira", sans-serif.
@@ -118,5 +142,5 @@ Tokens live in src/styles/_tokens.scss. Components use variables, never hex code
 - --color-focus: primary; --color-focus-on-dark inside dark areas.
 - Spacing: 4, 8, 12, 16, 24, 32, 48px.
 - Radius: 4, 8, 12px.
-- Breakpoints: 640px, 1024px, defined once as SCSS mixins.
+- Breakpoints: 640px, 1024px, 1280px, defined once as SCSS mixins.
 - z-index: named tokens for header, drawer, dialog, toast.

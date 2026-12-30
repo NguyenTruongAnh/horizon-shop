@@ -11,6 +11,8 @@
         <svg lucideX aria-hidden="true"></svg>
       </button>
     </div>
-    <ng-content />
+    <div class="drawer__body"><ng-content /></div>
+    <!-- Stays in sight below the scrolling body. -->
+    <ng-content select="[drawerFooter]" />
   </div>
 </ng-template>

@@ -36,6 +36,20 @@ describe('HeaderComponent', () => {
     expect(search('   ')).toHaveBeenCalledWith(['/products'], { queryParams: {} });
   });
 
+  it('shows the search of the URL and empties it when the search is cleared', async () => {
+    const input = element.querySelector<HTMLInputElement>('input[name=q]')!;
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: 'products', children: [] }]);
+
+    await router.navigateByUrl('/products?q=zaku');
+    await fixture.whenStable();
+    expect(input.value).toBe('zaku');
+
+    await router.navigateByUrl('/products');
+    await fixture.whenStable();
+    expect(input.value).toBe('');
+  });
+
   it('opens the menu and closes it after choosing a link', async () => {
     element.querySelector<HTMLButtonElement>('[aria-haspopup=dialog]')!.click();
     await fixture.whenStable();

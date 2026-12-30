@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: var(--color-outline-active);
+  animation: skeleton-pulse 1.2s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes skeleton-pulse {
+  to {
+    opacity: 0.5;
+  }
+}

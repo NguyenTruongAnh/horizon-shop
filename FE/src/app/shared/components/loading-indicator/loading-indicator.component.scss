@@ -1,0 +1,106 @@
+:host {
+  display: grid;
+  gap: var(--space-12);
+  justify-items: center;
+  width: max-content;
+  padding: var(--space-16) var(--space-24);
+  border: var(--rail-width) solid var(--color-surface-dark);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  opacity: 0;
+  animation: loading-indicator-in var(--duration-slow) ease-out 500ms forwards;
+}
+
+// The frame and, behind the parts, the rails that hold them.
+.loading-indicator__runner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 24px);
+  gap: 10px;
+  padding: 10px;
+  border: var(--rail-width) solid var(--color-rail);
+  border-radius: var(--radius-md);
+
+  &::before,
+  &::after {
+    position: absolute;
+    background: var(--color-rail);
+    content: '';
+  }
+
+  &::before {
+    inset: 0 calc(50% - 2px);
+  }
+
+  &::after {
+    inset: calc(50% - 2px) 0;
+  }
+}
+
+.loading-indicator__part {
+  position: relative;
+  z-index: 1;
+  height: 24px;
+  border: 2px solid var(--color-rail);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+
+  &::after {
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: var(--color-primary);
+    content: '';
+    animation: loading-indicator-fill 1.6s ease-out infinite both;
+  }
+
+  // Clockwise: the last two are in reverse order in the grid.
+  &:nth-child(2)::after {
+    animation-delay: 200ms;
+  }
+
+  &:nth-child(4)::after {
+    animation-delay: 400ms;
+  }
+
+  &:nth-child(3)::after {
+    background: var(--color-cut);
+    animation-delay: 600ms;
+  }
+}
+
+.loading-indicator__label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-indicator__part::after {
+    animation: none;
+  }
+}
+
+@keyframes loading-indicator-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loading-indicator-fill {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  15%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+
+  85%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

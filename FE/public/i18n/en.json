@@ -45,7 +45,8 @@
     "actions": {
       "buyNow": "Contact to buy",
       "preOrder": "Pre-order now",
-      "askRestock": "Ask about restock"
+      "askRestock": "Ask about restock",
+      "forProduct": "{{action}}: {{name}}"
     },
     "status": {
       "inStock": "In stock",
@@ -65,6 +66,47 @@
       "figure": "Figures",
       "actionFigure": "Action figures",
       "allShort": "All"
+    },
+    "filter": {
+      "heading": "Filters",
+      "status": "Availability",
+      "category": "Product type",
+      "grade": "Grade",
+      "brand": "Brand",
+      "series": "Series",
+      "clear": "Clear filters",
+      "showResults": "Show products ({{count}})",
+      "active": "Active filters",
+      "remove": "Remove filter {{name}}",
+      "more": "Show more",
+      "less": "Show less"
+    },
+    "sort": {
+      "label": "Sort by",
+      "newest": "Newest",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
+    },
+    "category": {
+      "modelKit": "Model kits",
+      "figure": "Figures",
+      "actionFigure": "Action figures",
+      "other": "Other"
+    },
+    "list": {
+      "count": "Products: {{count}}",
+      "loading": "Loading products...",
+      "searchResult": "Search results for “{{text}}”",
+      "clearSearch": "Clear search",
+      "emptyTitle": "No products found",
+      "emptyMessage": "Try another search or remove some filters.",
+      "showAll": "Show all products"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "page": "Page {{page}}",
+      "previous": "Previous page",
+      "next": "Next page"
     }
   },
   "contact": {
@@ -73,6 +115,8 @@
     "facebook": "Message on Facebook",
     "phone": "Call us",
     "copyLink": "Copy product link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy the link",
     "meta": {
       "title": "Contact",
       "description": "Contact Horizon by Zalo, Facebook or phone."

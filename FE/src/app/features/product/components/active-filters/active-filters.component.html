@@ -1,0 +1,21 @@
+<ul class="active-filters" [attr.aria-label]="'product.filter.active' | transloco">
+  @for (chip of chips(); track chip.key + chip.option.value) {
+    @let name = chip.option.labelKey ? (chip.option.labelKey | transloco) : chip.option.name;
+    <li>
+      <button
+        type="button"
+        class="active-filters__chip"
+        [attr.aria-label]="'product.filter.remove' | transloco: { name }"
+        (click)="remove(chip)"
+      >
+        {{ name }}
+        <svg lucideX class="active-filters__icon" aria-hidden="true"></svg>
+      </button>
+    </li>
+  }
+  <li>
+    <button type="button" class="active-filters__clear" (click)="cleared.emit()">
+      {{ 'product.filter.clear' | transloco }}
+    </button>
+  </li>
+</ul>

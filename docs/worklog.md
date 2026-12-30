@@ -12,8 +12,20 @@ remaining steps are in docs/FE/plan.md.
 - Wrote these menu rules in docs/business.md.
 - Added tests for the product list page.
 - Started this work log.
+- Step 4: API service and 30 mock products with real names and photos.
+- Step 5 and 6: product image, loading, empty and error states, product card and
+  contact dialog.
+- Step 7: product list page with search, filters, sort and pagination.
+- Product cards with an open, asymmetric frame colored by status, and a branded
+  loading indicator for slow loads.
+- Design review, part 1 (product list): folding filters, active filters above the
+  products, quieter cards (outlined button, dark price, badge only for
+  exceptions), side panels that match the cards, search text kept in the header,
+  unknown filter values ignored. Next parts: detail page and contact dialog, then
+  home, contact page, footer and 404.
 
-Next: step 4 of docs/FE/plan.md (ApiService, interceptors, mock data).
+Next: step 8 of docs/FE/plan.md (product detail page). Waiting for the owner: the
+real phone, Zalo and Facebook links (features/contact/config/contact.config.ts).
 
 ## 2026-12-29
 - Wrote the project docs: business rules, frontend rules, git rules, API

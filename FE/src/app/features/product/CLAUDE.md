@@ -25,5 +25,6 @@ truth for types. ProductStatus and ProductCategory are unions of the API values.
 - The page turns query params into ProductFilters (models/), where each filter
   is a list. Read filters from there, not from the raw params.
 
-Search, filters (drawer on mobile), sort, grid of cards, pagination.
-State lives in query params.
+- Status texts and looks: config/product-status.ts only.
+- Search, filters (drawer below 1024px), sort, grid of cards, pagination.
+- State lives in query params.

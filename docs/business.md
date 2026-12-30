@@ -62,7 +62,7 @@ Vietnamese text shown below; the code uses translation keys.
 - Page size 12. Sort: newest (default), price ascending, price descending.
 - Home: 8 newest; up to 8 featured.
 - Search matches product name, brand and series; ignores case and Vietnamese
-  accents.
+  accents. Every word must match.
 - Related products: same series first, then same category; exclude the current
   product; at most 4. Hide the block when empty.
 
@@ -87,7 +87,7 @@ Vietnamese text shown below; the code uses translation keys.
   A group opened or closed by hand stays so when only the status, sort or page
   changes, and while no group matches (a search, for example). Any other move,
   even within the same group, resets it.
-- Header search opens /products?q=...
+- Header search opens /products?q=... and keeps showing the search text.
 - Home banner: one static image and a link to /products.
 - /contact: the three contact channels.
 
@@ -96,9 +96,14 @@ Vietnamese text shown below; the code uses translation keys.
   one filter, all filters combined.
 - Changing the search, a filter or the sort goes back to page 1.
 - Ignore unknown or invalid query param values.
+- The selected filters are listed above the products; each can be removed there.
+- "Clear filters" keeps the search and the sort; in the empty state it clears
+  everything.
 
 ## Mock data
 - 30 products covering every status and category, at least 3 brands and 4 series,
   missing series/grade/scale/description, long names, and one broken image.
 - Images are 4:5, plus a few with other ratios to test cropping.
-- Images are generated placeholders in FE/public/mock/.
+- Product names are real; prices, stock and dates are made up.
+- Images are photos from the web, for local use only: they are not ours, so they
+  stay out of git and of production (docs/FE/api.md, Mock data).

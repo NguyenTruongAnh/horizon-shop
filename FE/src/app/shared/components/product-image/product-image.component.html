@@ -1,0 +1,17 @@
+@if (isBroken()) {
+  <span class="product-image__fallback" role="img" [attr.aria-label]="alt()">
+    <svg lucideImageOff aria-hidden="true"></svg>
+  </span>
+} @else {
+  @for (item of [image()]; track item.src) {
+    <img
+      class="product-image__image"
+      fill
+      [ngSrc]="item.src"
+      [alt]="alt()"
+      [sizes]="sizes()"
+      [priority]="item.priority"
+      (error)="isBroken.set(true)"
+    />
+  }
+}

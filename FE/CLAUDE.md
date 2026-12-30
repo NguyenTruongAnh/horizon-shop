@@ -6,6 +6,7 @@ Paths to docs are from the repo root.
 ## Commands (run in FE/)
 - npm start | npm run build | npm test | npm run lint | npm run format:check
 - npm run build:mock, then npm run serve:ssr: optimized build on port 4000
+- npm run mock:images: product photos for local development, once after cloning
 - npm run e2e (added in step 11 of docs/FE/plan.md)
 - Install with npm ci. Node version: .nvmrc.
 

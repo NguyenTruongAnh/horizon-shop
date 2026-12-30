@@ -11,11 +11,12 @@ Commit only when the owner asks (docs/git.md).
 3. (done) Layout (header, footer), routing, 404. Still to add with their pages:
    /products/:slug (step 8), /login and /forbidden (step 10), canonical URL and
    Open Graph tags (step 8).
-4. core: ApiService, interceptors, mock data.
-5. shared: product-image, skeleton, empty and error states.
-6. Product card and contact dialog.
-7. Product list page.
+4. (done) core: ApiService, mock data. The auth and error interceptors moved to
+   step 10, which brings what they need.
+5. (done) shared: product-image, skeleton, empty and error states.
+6. (done) Product card and contact dialog.
+7. (done) Product list page. Card links lead to 404 until step 8.
 8. Product detail page.
 9. Home and contact pages.
-10. core/auth: guards and permission directive.
+10. core/auth: guards, permission directive, auth and error interceptors.
 11. Playwright flows, accessibility and performance check on the mock build.

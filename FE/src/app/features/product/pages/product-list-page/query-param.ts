@@ -21,3 +21,9 @@ export function toKnownValues<T extends string>(
     return knownValues.filter((known) => values.includes(known));
   };
 }
+
+/** A page number from 1; anything else is the first page. */
+export function toPage(param: QueryParam): number {
+  const page = Number(toSingleValue(param));
+  return Number.isInteger(page) && page >= 1 ? page : 1;
+}
