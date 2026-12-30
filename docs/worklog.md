@@ -28,6 +28,8 @@ remaining steps are in docs/FE/plan.md.
   with gallery, zoom, specs, description and related products; canonical URL, share
   tags and structured data; HTTP 404 for unknown products; contact dialog with
   image, price and phone number; "view products" on the 404 page.
+- Added the review-ui skill: /review-ui looks at the running site as a customer and
+  as a web designer, and proposes fixes. It never starts by itself.
 - Design review of the detail page, all 12 points fixed: the dialog and the image say
   clearly when a product is sold out, name first on phones, larger image and even
   columns on desktop, description in two columns, small related cards on tablets,

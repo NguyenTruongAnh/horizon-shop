@@ -10,6 +10,9 @@
 | docs/BE/ | ASP.NET Core Web API | working on the backend |
 | docs/DB/ | Database | working on the schema or data |
 
+Skills of Claude Code live in .claude/skills/: add-feature builds a screen; review-ui
+reviews the finished UI, only when the owner types /review-ui.
+
 ## Rules
 - A rule lives in one file only; other files link to it.
 - A rule that concerns two or more parts stays in docs/, not in a subfolder.
