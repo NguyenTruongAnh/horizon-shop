@@ -7,6 +7,7 @@ import {
   inject,
   input,
   linkedSignal,
+  output,
   untracked,
 } from '@angular/core';
 import { LucideImageOff } from '@lucide/angular';
@@ -24,6 +25,8 @@ export class ProductImageComponent {
   /** The width it is shown at, as in the sizes attribute of an image. */
   readonly sizes = input.required<string>();
   readonly priority = input(false);
+  /** The image could not load. */
+  readonly broken = output<void>();
 
   /** NgOptimizedImage cannot change after creation: a new src creates a new image. */
   protected readonly image = computed(() => ({
@@ -38,8 +41,13 @@ export class ProductImageComponent {
     afterNextRender(() => {
       const image = host.querySelector('img');
       if (image?.complete && image.naturalWidth === 0 && image.currentSrc) {
-        this.isBroken.set(true);
+        this.markBroken();
       }
     });
+  }
+
+  protected markBroken(): void {
+    this.isBroken.set(true);
+    this.broken.emit();
   }
 }

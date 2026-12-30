@@ -1,0 +1,108 @@
+// The open, asymmetric frame of products, in the color of their status.
+// See "Product card" in docs/FE/style.md.
+@use 'mixins' as *;
+
+// Colors for the modifier classes of config/product-status.ts:
+// .block { @include status-colors; } gives .block--in-stock and so on.
+// --accent is the text of an outlined button; --fill is its hover color.
+@mixin status-colors {
+  &--in-stock {
+    --frame: var(--color-primary);
+    --on-frame: var(--color-on-primary);
+    --accent: var(--color-primary);
+    --fill: var(--color-primary);
+    --fill-hover: var(--color-primary-hover);
+    --fill-active: var(--color-primary-active);
+    --badge-bg: var(--color-stock-bg);
+    --badge-text: var(--color-stock-text);
+  }
+
+  &--pre-order {
+    --frame: var(--color-preorder);
+    --on-frame: var(--color-text);
+    --accent: var(--color-text);
+    --fill: var(--color-preorder);
+    --fill-hover: var(--color-preorder-hover);
+    --fill-active: var(--color-preorder-active);
+    --badge-bg: var(--color-preorder);
+    --badge-text: var(--color-text);
+  }
+
+  &--sold-out {
+    --frame: var(--color-soldout-frame);
+    --on-frame: var(--color-text);
+    --accent: var(--color-text);
+    --fill: var(--color-outline-hover);
+    --fill-hover: var(--color-outline-active);
+    --fill-active: var(--color-outline-active);
+    --badge-bg: var(--color-soldout-bg);
+    --badge-text: var(--color-soldout-text);
+  }
+}
+
+// A heavy bracket at the top left, a light one at the bottom right.
+@mixin status-frame {
+  --bracket: 10px;
+
+  position: relative;
+  padding: var(--bracket) 6px 6px var(--bracket);
+  background: var(--color-surface);
+
+  &::before,
+  &::after {
+    position: absolute;
+    content: '';
+    // Their boxes cover the corners of the photo and its buttons.
+    pointer-events: none;
+  }
+
+  &::before {
+    top: 0;
+    left: 0;
+    width: 52%;
+    height: 58%;
+    background: var(--frame);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      calc(100% - var(--bracket)) var(--bracket),
+      var(--bracket) var(--bracket),
+      var(--bracket) calc(100% - var(--bracket)),
+      0 100%
+    );
+  }
+
+  &::after {
+    right: 0;
+    bottom: 0;
+    width: 30%;
+    height: 22%;
+    border: solid var(--frame);
+    border-width: 0 3px 3px 0;
+  }
+}
+
+// Sold out, across the photo: it must not depend on color alone.
+@mixin status-stamp {
+  padding: var(--space-4) var(--space-12);
+  border: 2px solid var(--color-on-dark);
+  outline: 4px solid var(--color-surface-dark);
+  background: var(--color-surface-dark);
+  color: var(--color-on-dark);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// Holds the photo and its plate. The space above the photo takes most of the
+// plate, so it covers no faces.
+@mixin status-frame-media {
+  position: relative;
+  padding-top: 18px;
+
+  @include from-tablet {
+    padding-top: 22px;
+  }
+}

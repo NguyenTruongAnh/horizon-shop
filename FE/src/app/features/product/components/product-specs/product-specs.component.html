@@ -1,0 +1,20 @@
+<section aria-labelledby="specs-heading">
+  <h2 id="specs-heading" class="product-specs__tab">
+    {{ 'product.detail.specs' | transloco }}
+  </h2>
+  <dl class="product-specs__list">
+    @for (spec of specs(); track spec.labelKey) {
+      @let value = spec.valueKey ? (spec.valueKey | transloco) : spec.value;
+      <div class="product-specs__item">
+        <dt>{{ spec.labelKey | transloco }}</dt>
+        <dd>
+          @if (spec.queryParams; as queryParams) {
+            <a routerLink="/products" [queryParams]="queryParams">{{ value }}</a>
+          } @else {
+            {{ value }}
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+</section>

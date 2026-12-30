@@ -3,13 +3,16 @@ Business rules: docs/business.md (from repo root).
 
 ## Detail page, top to bottom
 1. Breadcrumb
-2. Gallery | badge, name, brand/grade/scale, price, buy button, copy link, specs
+2. Gallery | badge, name (above the gallery on phones), price, buy button, copy link, specs (brand, series, grade,
+   scale, category; each links to the filtered list, except the scale)
 3. Description (full width)
 4. Related products
+5. Link to all products, so the page never ends without a next step
 
 ## Description
 - Markdown: render as described in docs/FE/libraries.md (sanitized by Angular).
-- Collapse when long, with "Xem thêm"; keep the content in the HTML.
+- Collapse when long (render-markdown.ts), with "Xem thêm"; keep the content in the
+  HTML. Headings start at h3, below the section title.
 - Hide the block when empty.
 
 ## SEO

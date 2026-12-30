@@ -1,0 +1,22 @@
+<div class="page product-detail-skeleton">
+  <p class="product-detail-skeleton__text" role="status">
+    {{ 'product.detail.loading' | transloco }}
+  </p>
+  <div class="product-detail-skeleton__main">
+    <div class="product-detail-skeleton__heading">
+      <app-skeleton class="product-detail-skeleton__badge" />
+      <app-skeleton class="product-detail-skeleton__name" />
+    </div>
+    <div class="product-detail-skeleton__gallery">
+      <app-skeleton class="product-detail-skeleton__image" />
+      <app-loading-indicator
+        class="product-detail-skeleton__indicator"
+        [label]="'product.detail.loading' | transloco"
+      />
+    </div>
+    <div class="product-detail-skeleton__info">
+      <app-skeleton class="product-detail-skeleton__price" />
+      <app-skeleton class="product-detail-skeleton__specs" />
+    </div>
+  </div>
+</div>

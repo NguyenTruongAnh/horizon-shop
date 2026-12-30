@@ -11,13 +11,18 @@ Product fields and their meaning: docs/business.md.
   Several values repeat the key: brand=bandai&brand=kotobukiya. brand and series
   use slugs; grade is lowercase (hg).
 - Unknown filter values are ignored, not an error: brand=nope alone returns every
-  product. filter-options lists every value the API knows, also those without
+  product. /product-filters lists every value the API knows, also those without
   products now, so the frontend can tell which ones are ignored.
 - sort: newest (default), price_asc, price_desc.
 - A page past the end returns the last page; the page field says which one.
 - Endpoints: GET /products -> PagedResult<Product>;
-  GET /products/filter-options -> { brands, series, grades }, where brands and
+  GET /product-filters -> { brands, series, grades }, where brands and
   series are { slug, name }[] sorted by name and grades are names (HG).
+- Nothing but a slug follows /products/, so no product can have the address of
+  another endpoint.
+- GET /products/{slug} -> Product, or 404.
+- GET /products/{slug}/related -> Product[], at most 4, in the order of business.md
+  (Listing); 404 for an unknown slug.
 - Filter options (brands, series and grades) come from the API, not from code.
 - ProductImage includes width and height.
 - The API runs on its own server: it must allow the frontend origin with CORS,

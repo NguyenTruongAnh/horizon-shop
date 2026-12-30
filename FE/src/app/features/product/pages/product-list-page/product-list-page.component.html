@@ -119,7 +119,7 @@
                 <app-product-card
                   [product]="product"
                   [priority]="$index < priorityImages"
-                  (contact)="openContact($event)"
+                  (contact)="contact.open($event)"
                 />
               </li>
             }

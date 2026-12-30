@@ -1,4 +1,5 @@
 import { NamedSlug, Product, ProductImage } from '../models/product.model';
+import { DESCRIPTIONS } from './descriptions';
 import sources from './product-images.json';
 
 const BANDAI = { slug: 'bandai', name: 'Bandai' };
@@ -275,7 +276,8 @@ export const PRODUCTS: readonly Product[] = MOCK_PRODUCTS.map((product, index) =
   isFeatured: false,
   ...product,
   id: String(index + 1),
-  images: [findImage(product.slug, product.name)],
+  description: DESCRIPTIONS[product.slug],
+  images: findImages(product.slug, product.name),
 }));
 
 function gundam(
@@ -325,9 +327,19 @@ function toDate(day: string): string {
   return `${day}T00:00:00Z`;
 }
 
-/** Photos are downloaded by tools/download-mock-images.mjs. */
-function findImage(slug: string, alt: string): ProductImage {
-  const sizes: Record<string, { width: number; height: number } | undefined> = sources;
-  const { width, height } = sizes[slug] ?? { width: 1200, height: 1500 };
-  return { url: `/mock/${slug}.jpg`, alt, width, height };
+type ImageSizes = Record<string, { width: number; height: number } | undefined>;
+
+/** Photos are downloaded by tools/download-mock-images.mjs: slug, slug-2, slug-3... */
+function findImages(slug: string, alt: string): readonly ProductImage[] {
+  const sizes: ImageSizes = sources;
+  const images = [toImage(slug, alt, sizes)];
+  for (let number = 2; sizes[`${slug}-${number}`]; number++) {
+    images.push(toImage(`${slug}-${number}`, `${alt} (${number})`, sizes));
+  }
+  return images;
+}
+
+function toImage(file: string, alt: string, sizes: ImageSizes): ProductImage {
+  const { width, height } = sizes[file] ?? { width: 1200, height: 1500 };
+  return { url: `/mock/${file}.jpg`, alt, width, height };
 }

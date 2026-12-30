@@ -1,5 +1,6 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, catchError, of, throwError } from 'rxjs';
 
 import { ApiService } from '../../../core/api/api.service';
 import { PagedResult } from '../../../core/api/paged-result.model';
@@ -14,7 +15,24 @@ export class ProductApi {
     return this.api.get('/products', { ...query, pageSize: PAGE_SIZE });
   }
 
-  getFilterOptions(): Observable<ProductFilterOptions> {
-    return this.api.get('/products/filter-options');
+  /** Null when no product has this slug. */
+  getProduct(slug: string): Observable<Product | null> {
+    return this.api
+      .get<Product>(`/products/${encodeURIComponent(slug)}`)
+      .pipe(
+        catchError((error: unknown) => (isNotFound(error) ? of(null) : throwError(() => error))),
+      );
   }
+
+  getRelatedProducts(slug: string): Observable<readonly Product[]> {
+    return this.api.get(`/products/${encodeURIComponent(slug)}/related`);
+  }
+
+  getFilterOptions(): Observable<ProductFilterOptions> {
+    return this.api.get('/product-filters');
+  }
+}
+
+function isNotFound(error: unknown): boolean {
+  return error instanceof HttpErrorResponse && error.status === 404;
 }

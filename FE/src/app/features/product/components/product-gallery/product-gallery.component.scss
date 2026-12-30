@@ -1,0 +1,168 @@
+@use 'mixins' as *;
+@use 'status-frame' as *;
+
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+
+  // The thumbnails move beside the image, so both fit on a laptop screen.
+  @include from-desktop {
+    grid-template-columns: var(--gallery-image-width) auto;
+    align-items: start;
+    justify-content: start;
+  }
+}
+
+.product-gallery__frame {
+  @include status-colors;
+  @include status-frame;
+}
+
+.product-gallery__media {
+  @include status-frame-media;
+}
+
+// Swiping is plain scrolling, so it also works before the page is interactive.
+.product-gallery__slides {
+  display: flex;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+.product-gallery__slide {
+  flex: none;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.product-gallery__zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  // Drawn over the photo: the scrolling list would cut an outer ring.
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      border: 3px solid var(--color-focus);
+      box-shadow: inset 0 0 0 2px var(--color-surface);
+      content: '';
+    }
+  }
+}
+
+.product-gallery__zoom-icon {
+  position: absolute;
+  right: var(--space-8);
+  bottom: var(--space-8);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-dark);
+  color: var(--color-on-dark);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.product-gallery__stamp {
+  @include status-stamp;
+
+  position: absolute;
+  top: var(--space-48);
+  right: var(--space-16);
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+.product-gallery__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-dark);
+  color: var(--color-on-dark);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-primary);
+  }
+
+  // Visible on the dark button and on any photo.
+  &:focus-visible {
+    outline-color: var(--color-on-dark);
+    outline-offset: -4px;
+  }
+}
+
+.product-gallery__arrow--previous {
+  left: var(--space-8);
+}
+
+.product-gallery__arrow--next {
+  right: var(--space-8);
+}
+
+.product-gallery__thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include from-desktop {
+    flex-direction: column;
+  }
+}
+
+.product-gallery__thumbnail {
+  display: block;
+  // Five fit in one row on a phone.
+  width: 56px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--color-rail);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+
+  @include hover {
+    border-color: var(--color-primary);
+  }
+
+  &[aria-current='true'] {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+  }
+}

@@ -3,7 +3,7 @@ import { HttpParams } from '@angular/common/http';
 import { CATALOG_MENU } from '../config/catalog-menu';
 import { NO_FILTERS, keepKnownFilters } from '../models/product-filters.model';
 import { PRODUCT_CATEGORIES, PRODUCT_STATUSES } from '../models/product.model';
-import { listFilterOptions, searchProducts } from './product-search';
+import { findRelatedProducts, listFilterOptions, searchProducts } from './product-search';
 import { PRODUCTS } from './products';
 
 describe('product mock data', () => {
@@ -70,6 +70,21 @@ describe('product mock data', () => {
 
     expect(page).toBe(3);
     expect(items).toHaveLength(6);
+  });
+
+  it('relates products of the same series first, then of the same category', () => {
+    const related = (slug: string) =>
+      findRelatedProducts(PRODUCTS, slug)?.map((product) => product.slug);
+
+    // The only other MAFEX first, then the newest action figures.
+    expect(related('mafex-batman')).toEqual([
+      'mafex-amazing-spider-man-2',
+      'figma-link',
+      'sh-figuarts-super-saiyan-trunks',
+      'revoltech-danboard',
+    ]);
+    expect(related('gundam-decal-sheet')).toEqual([]);
+    expect(related('khong-co')).toBeUndefined();
   });
 
   it('lists each filter option once', () => {

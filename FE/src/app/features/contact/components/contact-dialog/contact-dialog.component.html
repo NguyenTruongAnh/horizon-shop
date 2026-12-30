@@ -1,5 +1,5 @@
 <div class="contact-dialog__header">
-  <h2 class="contact-dialog__heading" [id]="headingId">{{ 'contact.title' | transloco }}</h2>
+  <h2 class="contact-dialog__heading" [id]="headingId">{{ data.headingKey | transloco }}</h2>
   <button
     type="button"
     class="contact-dialog__close"
@@ -9,34 +9,30 @@
     <svg lucideX aria-hidden="true"></svg>
   </button>
 </div>
-<p class="contact-dialog__product">{{ data.productName }}</p>
+<div class="contact-dialog__product">
+  <app-product-image class="contact-dialog__image" sizes="20vw" alt="" [src]="data.imageUrl" />
+  <div>
+    <p [class]="'contact-dialog__status contact-dialog__status--' + data.statusModifier">
+      {{ data.statusKey | transloco }}
+    </p>
+    <p class="contact-dialog__name">{{ data.productName }}</p>
+    <p class="contact-dialog__price">{{ data.price }}</p>
+  </div>
+</div>
+<a class="contact-dialog__main" [href]="contact.zaloUrl" target="_blank" rel="noopener">
+  <svg lucideMessageCircle aria-hidden="true"></svg>{{ 'contact.zalo' | transloco }}
+</a>
 <ul class="contact-dialog__channels">
   <li>
-    <a class="contact-dialog__channel" [href]="contact.zaloUrl" target="_blank" rel="noopener">
-      <svg lucideMessageCircle aria-hidden="true"></svg>{{ 'contact.zalo' | transloco }}
+    <a class="contact-dialog__channel" [href]="'tel:' + contact.phone">
+      <svg lucidePhone aria-hidden="true"></svg>
+      {{ 'contact.phone' | transloco: { phone: contact.phoneLabel } }}
     </a>
   </li>
   <li>
     <a class="contact-dialog__channel" [href]="contact.facebookUrl" target="_blank" rel="noopener">
-      <svg lucideThumbsUp aria-hidden="true"></svg>{{ 'contact.facebook' | transloco }}
-    </a>
-  </li>
-  <li>
-    <a class="contact-dialog__channel" [href]="'tel:' + contact.phone">
-      <svg lucidePhone aria-hidden="true"></svg>{{ 'contact.phone' | transloco }}
+      <svg lucideSend aria-hidden="true"></svg>{{ 'contact.facebook' | transloco }}
     </a>
   </li>
 </ul>
-<button type="button" class="contact-dialog__copy" (click)="copyLink()">
-  <svg lucideCopy aria-hidden="true"></svg>{{ 'contact.copyLink' | transloco }}
-</button>
-<p class="contact-dialog__status" role="status">
-  @switch (copyState()) {
-    @case ('copied') {
-      {{ 'contact.copied' | transloco }}
-    }
-    @case ('failed') {
-      {{ 'contact.copyFailed' | transloco }}
-    }
-  }
-</p>
+<app-copy-link class="contact-dialog__copy" [path]="data.productPath" />

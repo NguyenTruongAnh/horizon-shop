@@ -1,0 +1,13 @@
+<button type="button" class="copy-link__button" (click)="copy()">
+  <svg lucideCopy aria-hidden="true"></svg>{{ 'common.actions.copyLink' | transloco }}
+</button>
+<span class="copy-link__status" role="status">
+  @switch (state()) {
+    @case ('copied') {
+      {{ 'common.messages.linkCopied' | transloco }}
+    }
+    @case ('failed') {
+      {{ 'common.errors.copyFailed' | transloco }}
+    }
+  }
+</span>

@@ -1,5 +1,5 @@
 import { MockRoute } from '../../../core/api/mock-backend';
-import { listFilterOptions, searchProducts } from './product-search';
+import { findRelatedProducts, listFilterOptions, searchProducts } from './product-search';
 import { PRODUCTS } from './products';
 
 export const PRODUCT_MOCK_ROUTES: readonly MockRoute[] = [
@@ -10,7 +10,17 @@ export const PRODUCT_MOCK_ROUTES: readonly MockRoute[] = [
   },
   {
     method: 'GET',
-    path: '/products/filter-options',
+    path: '/product-filters',
     respond: () => listFilterOptions(PRODUCTS),
+  },
+  {
+    method: 'GET',
+    path: '/products/:slug',
+    respond: (_params, { slug }) => PRODUCTS.find((product) => product.slug === slug),
+  },
+  {
+    method: 'GET',
+    path: '/products/:slug/related',
+    respond: (_params, { slug }) => findRelatedProducts(PRODUCTS, slug),
   },
 ];

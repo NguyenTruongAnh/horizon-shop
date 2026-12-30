@@ -3,4 +3,5 @@ import { Environment } from './environment.model';
 export const environment: Environment = {
   production: true,
   apiUrl: 'http://localhost:5000/api',
+  siteUrl: 'http://localhost:4000',
 };

@@ -9,6 +9,12 @@ the browser (CSR). The app runs locally for now; hosting is undecided.
 | /login, /forbidden and protected routes | Client |
 | ** (404) | Server, status 404 |
 
+- Each page (core/seo): PageMetaStrategy sets the tags from the route title and
+  data.descriptionKey. A page that needs its data first, such as a product, sets
+  data.hasOwnMeta on its route and calls PageMetaService. Absolute URLs use
+  environment.siteUrl.
+- Canonical URLs leave out the query params. No og:image outside product pages
+  yet: it needs a PNG or JPG.
 - Each page: title, meta description, canonical URL, Open Graph tags.
   Share images are PNG or JPG, never SVG.
 - Product pages: JSON-LD Product with price (VND) and availability

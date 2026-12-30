@@ -44,7 +44,7 @@ describe('ProductCardComponent', () => {
   ])('shows the %s on the corner plate', async (_case, changes, expected) => {
     const { element } = await show(changes);
 
-    expect(element.querySelector('.product-card__plate')?.textContent?.trim()).toBe(expected);
+    expect(element.querySelector('app-product-plate')?.textContent?.trim()).toBe(expected);
   });
 
   it('shows the scale beside the brand, only when there is one', async () => {

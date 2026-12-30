@@ -3,8 +3,8 @@
 ## Responsive (mobile first)
 | Width | Product grid | Detail page |
 |---|---|---|
-| < 640px | 2 columns | 1 column: images, then info |
-| 640-1023px | 3 columns | 1 column |
+| < 640px | 2 columns | 1 column: status and name, images, info |
+| 640-1023px | 3 columns | 2 columns: images, info |
 | 1024-1279px | 3 columns (beside the sidebar) | 2 columns |
 | >= 1280px | 4 columns | 2 columns |
 - Header < 640px: logo mark only (links home, aria-label "Horizon"), search, menu.
@@ -14,7 +14,11 @@
 - Filter groups fold: availability and product type start open, the others open by
   hand or when they have a selected value. Lists over 6 options have "Show more".
 - A drawer keeps its actions in a footer that does not scroll (drawerFooter).
-- Detail page on mobile: sticky buy button, respect safe areas.
+- Detail page below 640px: the price and the buy button stick to the bottom, above
+  the safe area, and stop before the footer. The price is not repeated above.
+- Detail page from 1024px: the image column always keeps room for the thumbnails, so
+  the text does not move when the product arrives.
+- Related products: 2 columns on phones, 4 small cards in a row from about 730px.
 
 ## Loading
 - Skeletons at once; after 500ms also the loading indicator (style.md).
@@ -30,7 +34,7 @@
 - NgOptimizedImage with fill and sizes; main image high priority, others lazy.
   It creates several sizes only with an image loader: add one when the backend
   or a CDN can resize images.
-- Broken or missing image: fallback in the same frame.
+- Broken or missing image: fallback in the same frame, without zoom.
 
 ## Accessibility
 - Alt text, keyboard support, pre_order and sold_out always have a

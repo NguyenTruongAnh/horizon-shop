@@ -1,0 +1,91 @@
+@let images = product().images;
+<div
+  [class]="'product-gallery__frame product-gallery__frame--' + statuses[product().status].modifier"
+>
+  <div class="product-gallery__media">
+    @if (images.length > 0) {
+      <ul
+        #slides
+        class="product-gallery__slides"
+        (scroll)="followScroll(slides)"
+        (scrollend)="finishScroll(slides)"
+        (pointerdown)="stopWaiting()"
+        (wheel)="stopWaiting()"
+      >
+        @for (image of images; track image.url) {
+          @let isBroken = brokenUrls().has(image.url);
+          <li class="product-gallery__slide">
+            <button
+              type="button"
+              class="product-gallery__zoom"
+              [attr.aria-label]="
+                isBroken ? image.alt : ('product.gallery.zoom' | transloco: { number: $index + 1 })
+              "
+              [attr.tabindex]="$index === currentIndex() ? null : -1"
+              [disabled]="isBroken"
+              (click)="zoom.open($index)"
+            >
+              <app-product-image
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
+                [src]="image.url"
+                [alt]="image.alt"
+                [priority]="$first"
+                (broken)="markBroken(image.url)"
+              />
+              @if (!isBroken) {
+                <span class="product-gallery__zoom-icon">
+                  <svg lucideZoomIn aria-hidden="true"></svg>
+                </span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+      @if (images.length > 1) {
+        <button
+          type="button"
+          class="product-gallery__arrow product-gallery__arrow--previous"
+          [attr.aria-label]="'common.imageViewer.previous' | transloco"
+          (click)="move(-1)"
+        >
+          <svg lucideChevronLeft aria-hidden="true"></svg>
+        </button>
+        <button
+          type="button"
+          class="product-gallery__arrow product-gallery__arrow--next"
+          [attr.aria-label]="'common.imageViewer.next' | transloco"
+          (click)="move(1)"
+        >
+          <svg lucideChevronRight aria-hidden="true"></svg>
+        </button>
+      }
+    } @else {
+      <app-product-image sizes="50vw" src="" [alt]="product().name" />
+    }
+    <app-product-plate [product]="product()" />
+    @if (product().status === 'sold_out') {
+      <!-- The page already says it in words. -->
+      <span class="product-gallery__stamp" aria-hidden="true">
+        {{ statuses.sold_out.labelKey | transloco }}
+      </span>
+    }
+  </div>
+</div>
+@if (images.length > 1) {
+  <ul class="product-gallery__thumbnails">
+    @for (image of images; track image.url) {
+      <li>
+        <button
+          type="button"
+          class="product-gallery__thumbnail"
+          [attr.aria-label]="'product.gallery.show' | transloco: { number: $index + 1 }"
+          [attr.aria-current]="$index === currentIndex() ? 'true' : null"
+          (click)="show($index)"
+        >
+          <app-product-image sizes="10vw" alt="" [src]="image.url" />
+        </button>
+      </li>
+    }
+  </ul>
+}
+<app-image-zoom #zoom [images]="images" (indexChange)="show($event)" />

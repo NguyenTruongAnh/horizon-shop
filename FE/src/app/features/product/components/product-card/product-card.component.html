@@ -9,12 +9,7 @@
       [alt]="item.images[0]?.alt ?? item.name"
       [priority]="priority()"
     />
-    <span class="product-card__plate">
-      <span class="product-card__line">{{ plate().text ?? (plate().labelKey | transloco) }}</span>
-      @if (plate().gradeName; as gradeName) {
-        &ngsp;<span class="product-card__grade-name">{{ gradeName }}</span>
-      }
-    </span>
+    <app-product-plate [product]="item" />
     @if (status().hasCardBadge) {
       <span class="product-card__badge">{{ status().labelKey | transloco }}</span>
     }

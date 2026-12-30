@@ -230,5 +230,93 @@
     "page": "https://commons.wikimedia.org/wiki/File:Gunpla_decal_sheet.jpg",
     "creator": "Wikimedia Commons",
     "license": "CC BY-SA 4.0"
+  },
+  "full-mechanics-gundam-aerial-2": {
+    "width": 819,
+    "height": 1024,
+    "url": "https://live.staticflickr.com/65535/53274905994_c24d309309_b.jpg",
+    "page": "https://www.flickr.com/photos/44555362@N00/53274905994/",
+    "creator": "the-red-comet",
+    "license": "unknown"
+  },
+  "full-mechanics-gundam-aerial-3": {
+    "width": 1024,
+    "height": 819,
+    "url": "https://live.staticflickr.com/65535/53275017075_6326d129bf_b.jpg",
+    "page": "https://www.flickr.com/photos/44555362@N00/53275017075/",
+    "creator": "the-red-comet",
+    "license": "unknown"
+  },
+  "full-mechanics-gundam-aerial-4": {
+    "width": 819,
+    "height": 1024,
+    "url": "https://live.staticflickr.com/65535/53274905834_1da7390720_b.jpg",
+    "page": "https://www.flickr.com/photos/44555362@N00/53274905834/",
+    "creator": "the-red-comet",
+    "license": "unknown"
+  },
+  "full-mechanics-gundam-aerial-5": {
+    "width": 1024,
+    "height": 819,
+    "url": "https://live.staticflickr.com/65535/53274906009_58bdff1625_b.jpg",
+    "page": "https://www.flickr.com/photos/44555362@N00/53274906009/",
+    "creator": "the-red-comet",
+    "license": "unknown"
+  },
+  "figma-link-2": {
+    "width": 1024,
+    "height": 683,
+    "url": "https://live.staticflickr.com/65535/55226479483_63801b0286_b.jpg",
+    "page": "https://www.flickr.com/photos/204568337@N08/55226479483/",
+    "creator": "Hyrule Lover",
+    "license": "unknown"
+  },
+  "figma-link-3": {
+    "width": 1024,
+    "height": 683,
+    "url": "https://live.staticflickr.com/65535/55226721225_ac295832da_b.jpg",
+    "page": "https://www.flickr.com/photos/204568337@N08/55226721225/",
+    "creator": "Hyrule Lover",
+    "license": "unknown"
+  },
+  "figma-link-4": {
+    "width": 1024,
+    "height": 683,
+    "url": "https://live.staticflickr.com/65535/55226721250_c988bf1c8d_b.jpg",
+    "page": "https://www.flickr.com/photos/204568337@N08/55226721250/",
+    "creator": "Hyrule Lover",
+    "license": "unknown"
+  },
+  "figma-link-5": {
+    "width": 1024,
+    "height": 683,
+    "url": "https://live.staticflickr.com/65535/55680570283_6aa1f04e35_b.jpg",
+    "page": "https://www.flickr.com/photos/204568337@N08/55680570283/",
+    "creator": "Hyrule Lover",
+    "license": "unknown"
+  },
+  "hexa-gear-agnirage-2": {
+    "width": 1024,
+    "height": 683,
+    "url": "https://live.staticflickr.com/65535/50091504091_89c38dbbf9_b.jpg",
+    "page": "https://www.flickr.com/photos/lillyshia/50091504091/",
+    "creator": "lillyshia",
+    "license": "unknown"
+  },
+  "revoltech-danboard-2": {
+    "width": 1024,
+    "height": 683,
+    "url": "https://live.staticflickr.com/65535/55429513475_fbccd53cf0_b.jpg",
+    "page": "https://www.flickr.com/photos/204690003@N03/55429513475/",
+    "creator": "JPine32",
+    "license": "unknown"
+  },
+  "revoltech-danboard-3": {
+    "width": 1024,
+    "height": 683,
+    "url": "https://live.staticflickr.com/65535/55428149682_91cfbf6816_b.jpg",
+    "page": "https://www.flickr.com/photos/204690003@N03/55428149682/",
+    "creator": "JPine32",
+    "license": "unknown"
   }
 }

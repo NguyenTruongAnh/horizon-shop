@@ -1,0 +1,31 @@
+@use 'photoswipe/dist/photoswipe.css';
+
+.pswp {
+  --pswp-bg: var(--color-surface-dark);
+
+  z-index: var(--z-dialog);
+}
+
+// Dark buttons, like the ones of the gallery: visible on white photos too.
+.pswp .pswp__button--arrow {
+  width: var(--control-height);
+  height: var(--control-height);
+  margin: calc(var(--control-height) / -2) var(--space-8) 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-dark);
+  opacity: 1;
+
+  .pswp__icn {
+    top: 0;
+    right: auto;
+    // The library draws the arrow left of the middle, and mirrors it for next.
+    left: 7px;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+
+  &.pswp__button--arrow--next .pswp__icn {
+    left: -7px;
+  }
+}

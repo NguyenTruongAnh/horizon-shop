@@ -1,0 +1,27 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-12);
+  align-items: center;
+}
+
+.copy-link__button {
+  @include text-button;
+
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: center;
+  padding-inline: 0;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.copy-link__status {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

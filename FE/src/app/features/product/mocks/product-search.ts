@@ -28,6 +28,26 @@ export function searchProducts(
   };
 }
 
+const MAX_RELATED = 4;
+
+/** Same series first, then same category, newest first; undefined for an unknown slug. */
+export function findRelatedProducts(
+  products: readonly Product[],
+  slug: string,
+): readonly Product[] | undefined {
+  const current = products.find((product) => product.slug === slug);
+  if (!current) {
+    return undefined;
+  }
+  const others = sortProducts(products, null).filter((product) => product !== current);
+  const isSameSeries = (product: Product) =>
+    current.series !== undefined && product.series?.slug === current.series.slug;
+  const sameCategory = others.filter(
+    (product) => product.category === current.category && !isSameSeries(product),
+  );
+  return [...others.filter(isSameSeries), ...sameCategory].slice(0, MAX_RELATED);
+}
+
 export function listFilterOptions(products: readonly Product[]): ProductFilterOptions {
   const grades = products.flatMap((product) => product.grade ?? []);
   return {

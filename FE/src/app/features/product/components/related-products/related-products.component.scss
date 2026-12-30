@@ -1,0 +1,35 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.related-products {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.related-products__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // Up to four small cards in a row, also when there are fewer: they must not
+  // compete with the product above.
+  @include from-tablet {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+
+  @include from-desktop {
+    gap: var(--space-16);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.related-products__grid-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}

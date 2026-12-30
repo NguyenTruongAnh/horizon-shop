@@ -1,0 +1,39 @@
+@use 'mixins' as *;
+
+:host {
+  position: absolute;
+  // Overlaps the bracket, so no gap shows between them.
+  top: -1px;
+  left: -1px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  max-width: 100%;
+  padding: 0 var(--space-24) var(--space-4) var(--space-4);
+  background: var(--frame);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--space-16)) 100%, 0 100%);
+  color: var(--on-frame);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: 800;
+
+  @include from-tablet {
+    font-size: var(--font-size-lg);
+  }
+}
+
+.product-plate__line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Two short lines beside the code, like the grade logo on a kit box.
+.product-plate__grade-name {
+  flex: none;
+  width: min-content;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}

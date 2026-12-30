@@ -15,7 +15,6 @@ import { PagedResult } from '../../../../core/api/paged-result.model';
 import { DrawerComponent } from '../../../../shared/components/drawer/drawer.component';
 import { LoadingIndicatorComponent } from '../../../../shared/components/loading-indicator/loading-indicator.component';
 import { StateMessageComponent } from '../../../../shared/components/state-message/state-message.component';
-import { ContactDialogService } from '../../../contact/public-api';
 import { ActiveFiltersComponent } from '../../components/active-filters/active-filters.component';
 import { CatalogMenuComponent } from '../../components/catalog-menu/catalog-menu.component';
 import {
@@ -45,6 +44,7 @@ import {
   ProductCategory,
   ProductStatus,
 } from '../../models/product.model';
+import { ProductContactService } from '../../services/product-contact.service';
 import { ProductApi } from '../../services/product.api';
 import { QueryParam, toKnownValues, toPage, toSingleValue, toValues } from './query-param';
 
@@ -90,7 +90,7 @@ export class ProductListPageComponent {
   readonly page = input(1, { transform: toPage });
 
   private readonly productApi = inject(ProductApi);
-  private readonly contactDialog = inject(ContactDialogService);
+  protected readonly contact = inject(ProductContactService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -170,13 +170,6 @@ export class ProductListPageComponent {
 
   protected changeSort(sort: string): void {
     this.updateQuery({ sort: sort === DEFAULT_SORT ? null : sort });
-  }
-
-  protected openContact(product: Product): void {
-    this.contactDialog.open({
-      productName: product.name,
-      productPath: `/products/${product.slug}`,
-    });
   }
 
   /** Every change goes back to the first page and keeps the scroll position. */

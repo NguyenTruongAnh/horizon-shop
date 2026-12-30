@@ -29,8 +29,14 @@ How to apply it to the next screens:
   active filters are selected parts. The filter drawer uses runner-list.
 - Pagination: a horizontal runner like the header menu; the current page is the
   selected part.
-- Product detail: the main image sits in a 4px rail frame; thumbnails are parts
-  on a runner, the current one selected. Specs are a table split by rails.
+- Product detail: the main image sits in the status frame of the product cards
+  (src/styles/_status-frame.scss), with previous and next buttons on it when there
+  are several, and thumbnails with a primary border on the current one: below the
+  image, or beside it from 1024px. A sold-out product has the stamp of the cards at
+  the top right of the image, which keeps its colors so it can be studied, and a
+  muted price. Specs and description are panels with a slanted tab (mixins panel
+  and panel-tab); a longer description uses two columns from 1024px. One solid buy
+  button in the status color, as wide as the specs.
 - Dialogs and drawers: surface panel, heading in Saira, actions as parts.
 - Section titles (home): a tag-like dark square before the title is allowed; do
   not number sections.

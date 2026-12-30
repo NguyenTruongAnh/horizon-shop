@@ -1,4 +1,5 @@
 @use 'mixins' as *;
+@use 'status-frame' as *;
 
 :host {
   display: block;
@@ -27,44 +28,70 @@
 }
 
 .contact-dialog__product {
-  margin-block: var(--space-4) var(--space-16);
-  color: var(--color-text-muted);
-}
-
-.contact-dialog__channels {
-  @include runner-list;
-}
-
-.contact-dialog__channel {
-  @include runner-list-part;
-
+  display: flex;
   gap: var(--space-12);
-  font-weight: var(--font-weight-bold);
+  align-items: center;
+  margin-block: var(--space-8) var(--space-16);
 }
 
-.contact-dialog__copy {
-  display: inline-flex;
-  gap: var(--space-8);
-  align-items: center;
-  min-height: var(--control-height);
-  margin-top: var(--space-16);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-primary);
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-
-  @include hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
+.contact-dialog__image {
+  flex: none;
+  width: 64px;
+  border-radius: var(--radius-sm);
 }
 
 .contact-dialog__status {
-  min-height: 1.5em;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  @include status-colors;
+
+  width: fit-content;
+  padding-inline: var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.contact-dialog__name {
+  overflow-wrap: anywhere;
+}
+
+.contact-dialog__price {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.contact-dialog__main {
+  @include primary-button;
+
+  width: 100%;
+}
+
+.contact-dialog__channels {
+  display: grid;
+  gap: var(--space-8);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-dialog__channel {
+  @include part;
+
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  padding-inline: var(--space-12);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.contact-dialog__copy {
+  margin-top: var(--space-12);
 }
 
 @keyframes contact-dialog-in {

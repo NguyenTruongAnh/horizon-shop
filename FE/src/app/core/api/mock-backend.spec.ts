@@ -11,6 +11,11 @@ describe('ApiService with MockBackend', () => {
   beforeEach(() => {
     const routes: MockRoute[] = [
       { method: 'GET', path: '/echo', respond: (params) => params.toString() },
+      {
+        method: 'GET',
+        path: '/items/:id',
+        respond: (_params, { id }) => (id === 'a b' ? id : undefined),
+      },
     ];
     TestBed.configureTestingModule({
       providers: [
@@ -31,6 +36,14 @@ describe('ApiService with MockBackend', () => {
   it('answers 404 for an unknown path or method', async () => {
     await expect(firstValueFrom(api.get('/missing'))).rejects.toMatchObject({ status: 404 });
     await expect(firstValueFrom(api.post('/echo', {}))).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('passes the path params, and answers 404 when there is no answer', async () => {
+    expect(await firstValueFrom(api.get('/items/a%20b'))).toBe('a b');
+    await expect(firstValueFrom(api.get('/items/c'))).rejects.toMatchObject({ status: 404 });
+    await expect(firstValueFrom(api.get('/items/mock:500'))).rejects.toMatchObject({
+      status: 500,
+    });
   });
 
   it('forces an error with a mock:<status> param', async () => {

@@ -5,7 +5,7 @@ Use these everywhere. Ask before adding anything else.
 |---|---|---|
 | Dialog, drawer, overlay, focus trap, virtual scroll | Angular CDK | MIT |
 | Accessible menu, listbox, tabs, combobox | Angular Aria | MIT |
-| Image carousel on product detail | Swiper | MIT |
+| Image carousel, when CSS scroll snap is not enough | Swiper (not installed) | MIT |
 | Image zoom / lightbox | PhotoSwipe | MIT |
 | Icons | Lucide: @lucide/angular (lucide-angular is deprecated) | ISC |
 | Translations | Transloco (i18n.md) | MIT |
@@ -22,7 +22,9 @@ Use these everywhere. Ask before adding anything else.
   Never use bypassSecurityTrustHtml.
 - Wrap each third-party widget in one component in shared/, so features never
   import the library directly. Icons are the exception: import them one by one.
-- Lazy load Swiper and PhotoSwipe with @defer; browser only (SSR safe).
+- PhotoSwipe loads with import() on the first zoom; browser only (SSR safe).
+- The gallery of the detail page swipes with CSS scroll snap, without a library:
+  it works before hydration and costs no download.
 
 ## Motion
 - CSS transitions plus animate.enter / animate.leave. Do not use

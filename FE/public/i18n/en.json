@@ -7,7 +7,10 @@
       "viewMore": "View more",
       "close": "Close",
       "skipToContent": "Skip to main content",
-      "backHome": "Back to home"
+      "backHome": "Back to home",
+      "copyLink": "Copy link",
+      "viewLess": "Show less",
+      "viewProducts": "View products"
     },
     "validation": {
       "required": "This field is required"
@@ -15,7 +18,8 @@
     "errors": {
       "loadFailed": "Could not load data",
       "notFoundTitle": "Page not found",
-      "notFoundMessage": "The page you are looking for does not exist or has moved."
+      "notFoundMessage": "The page you are looking for does not exist or has moved.",
+      "copyFailed": "Could not copy the link"
     },
     "nav": {
       "menu": "Menu",
@@ -38,7 +42,15 @@
       "tagline": "Model kits, figures and action figures."
     },
     "messages": {
-      "comingSoon": "This page is under construction."
+      "comingSoon": "This page is under construction.",
+      "linkCopied": "Link copied"
+    },
+    "imageViewer": {
+      "close": "Close",
+      "zoom": "Zoom",
+      "previous": "Previous image",
+      "next": "Next image",
+      "failed": "Could not load the image"
     }
   },
   "product": {
@@ -53,9 +65,15 @@
       "preOrder": "Pre-order",
       "soldOut": "Sold out"
     },
+    "contactHeading": {
+      "inStock": "Contact to buy",
+      "preOrder": "Contact to pre-order",
+      "soldOut": "Ask about restock"
+    },
     "meta": {
       "listTitle": "Products",
-      "listDescription": "Browse model kits, figures and action figures at Horizon."
+      "listDescription": "Browse model kits, figures and action figures at Horizon.",
+      "detailDescription": "{{name}} by {{brand}}. Price {{price}}. {{status}} at Horizon."
     },
     "catalog": {
       "all": "All {{name}}",
@@ -107,16 +125,24 @@
       "page": "Page {{page}}",
       "previous": "Previous page",
       "next": "Next page"
+    },
+    "detail": {
+      "breadcrumb": "Breadcrumb",
+      "loading": "Loading product...",
+      "specs": "Specifications",
+      "scale": "Scale",
+      "description": "Description",
+      "related": "Related products"
+    },
+    "gallery": {
+      "show": "Show image {{number}}",
+      "zoom": "Zoom image {{number}}"
     }
   },
   "contact": {
-    "title": "Contact to buy",
     "zalo": "Chat on Zalo",
     "facebook": "Message on Facebook",
-    "phone": "Call us",
-    "copyLink": "Copy product link",
-    "copied": "Link copied",
-    "copyFailed": "Could not copy the link",
+    "phone": "Call {{phone}}",
     "meta": {
       "title": "Contact",
       "description": "Contact Horizon by Zalo, Facebook or phone."

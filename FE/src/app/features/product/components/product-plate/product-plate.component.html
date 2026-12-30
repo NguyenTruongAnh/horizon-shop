@@ -1,0 +1,4 @@
+<span class="product-plate__line">{{ plate().text ?? (plate().labelKey | transloco) }}</span>
+@if (plate().gradeName; as gradeName) {
+  &ngsp;<span class="product-plate__grade-name">{{ gradeName }}</span>
+}

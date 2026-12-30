@@ -1,0 +1,94 @@
+@if (product(); as item) {
+  <article [class]="'product-detail product-detail--' + status()!.modifier">
+    <div class="page product-detail__page">
+      <nav [attr.aria-label]="'product.detail.breadcrumb' | transloco">
+        <ol class="product-detail__breadcrumb">
+          <li>
+            <a routerLink="/">{{ 'common.nav.home' | transloco }}</a>
+          </li>
+          <li>
+            <svg lucideChevronRight aria-hidden="true"></svg>
+            <a routerLink="/products">{{ 'common.nav.products' | transloco }}</a>
+          </li>
+          <li>
+            <svg lucideChevronRight aria-hidden="true"></svg>
+            <a routerLink="/products" [queryParams]="{ category: item.category }">{{
+              categoryLabels[item.category] | transloco
+            }}</a>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="product-detail__main">
+        <div class="product-detail__heading">
+          <p class="product-detail__badge">{{ status()!.labelKey | transloco }}</p>
+          <h1 class="product-detail__name">{{ item.name }}</h1>
+        </div>
+
+        <!-- A new product gets a new gallery, back at the first image. -->
+        @for (current of [item]; track current.id) {
+          <app-product-gallery class="product-detail__gallery" [product]="current" />
+        }
+
+        <div class="product-detail__info">
+          <p class="product-detail__price product-detail__price--inline">
+            {{ item.price | price: language() }}
+          </p>
+          <button
+            type="button"
+            class="product-detail__buy product-detail__buy--inline"
+            aria-haspopup="dialog"
+            (click)="contact.open(item)"
+          >
+            {{ status()!.actionKey | transloco }}
+          </button>
+          <app-copy-link [path]="'/products/' + item.slug" />
+
+          <app-product-specs class="product-detail__specs" [product]="item" />
+        </div>
+      </div>
+
+      @if (item.description; as description) {
+        <section aria-labelledby="description-heading">
+          <h2 id="description-heading" class="product-detail__tab">
+            {{ 'product.detail.description' | transloco }}
+          </h2>
+          <app-product-description class="product-detail__description" [markdown]="description" />
+        </section>
+      }
+
+      @if (related().length > 0) {
+        <app-related-products [products]="related()" (contact)="contact.open($event)" />
+      }
+      <a class="product-detail__all" routerLink="/products">
+        {{ 'product.list.showAll' | transloco }}
+      </a>
+    </div>
+
+    <!-- On phones, in place of the button beside the price. -->
+    <div class="product-detail__buy-bar">
+      <p class="product-detail__price">{{ item.price | price: language() }}</p>
+      <button
+        type="button"
+        class="product-detail__buy"
+        aria-haspopup="dialog"
+        (click)="contact.open(item)"
+      >
+        {{ status()!.actionKey | transloco }}
+      </button>
+    </div>
+  </article>
+} @else if (product() === null) {
+  <app-not-found />
+} @else if (hasFailed()) {
+  <div class="page">
+    <app-state-message [heading]="'common.errors.loadFailed' | transloco">
+      <svg lucideTriangleAlert icon aria-hidden="true"></svg>
+      <button type="button" class="product-detail__retry" (click)="retry()">
+        {{ 'common.actions.retry' | transloco }}
+      </button>
+    </app-state-message>
+  </div>
+} @else {
+  <app-product-detail-skeleton />
+}

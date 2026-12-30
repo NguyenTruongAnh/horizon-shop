@@ -23,8 +23,25 @@ remaining steps are in docs/FE/plan.md.
   exceptions), side panels that match the cards, search text kept in the header,
   unknown filter values ignored. Next parts: detail page and contact dialog, then
   home, contact page, footer and 404.
+- Pushed everything above to main.
+- Step 8 and design review, part 2, on feat/product-detail: product detail page
+  with gallery, zoom, specs, description and related products; canonical URL, share
+  tags and structured data; HTTP 404 for unknown products; contact dialog with
+  image, price and phone number; "view products" on the 404 page.
+- Design review of the detail page, all 12 points fixed: the dialog and the image say
+  clearly when a product is sold out, name first on phones, larger image and even
+  columns on desktop, description in two columns, small related cards on tablets,
+  visible keyboard focus, no zoom on broken images.
+- Code review of the product feature, all 8 points fixed: the zoom view never stays
+  open on another page, the marked thumbnail always matches the image, a failed load
+  has its own page title and a retry that shows progress and reloads the related
+  products, related cards keep their size on tablets. The filter options moved to
+  GET /product-filters, so they cannot clash with a product address.
+- Split the related products and the loading skeleton out of the detail page, which was
+  close to the 8 kB CSS limit.
+- Merged feat/product-detail into main.
 
-Next: step 8 of docs/FE/plan.md (product detail page). Waiting for the owner: the
+Next: step 9 of docs/FE/plan.md (home and contact pages, footer). Waiting for the owner: the
 real phone, Zalo and Facebook links (features/contact/config/contact.config.ts).
 
 ## 2026-12-29

@@ -64,12 +64,15 @@ Vietnamese text shown below; the code uses translation keys.
 - Search matches product name, brand and series; ignores case and Vietnamese
   accents. Every word must match.
 - Related products: same series first, then same category; exclude the current
-  product; at most 4. Hide the block when empty.
+  product; at most 4, newest first. Hide the block when empty.
 
 ## Contact
 - Zalo (https://zalo.me/<phone>), Facebook (page or Messenger link), phone (tel:).
 - Values live in one config file, never in components. TODO: real values.
-- The dialog shows the product name and a "copy link" action.
+- The dialog heading follows the status: contact to buy, contact to pre-order, or ask
+  about restock.
+- The dialog shows the image, status, name and price of the product, the phone number and a
+  "copy link" action. Zalo is the main button.
 
 ## Navigation and home
 - Header menu: Home, Products, Contact. No brand or series shortcuts there.

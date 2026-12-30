@@ -54,10 +54,11 @@ All return Observable<T>.
 - Data in features/<name>/mocks/. Same models and URLs as the real API.
 - Each feature lists its MockRoute items; mock.providers.mock.ts registers them.
 - Responses take 300ms. A param value mock:<status> forces an error:
-  /products?q=mock:500. The value mock:slow makes an answer take 4 seconds.
+  /products?q=mock:500; so does a path segment: /products/mock:500. The value mock:slow makes an answer take 4 seconds.
 - Photos: npm run mock:images downloads them to FE/mock-images/ (ignored by git,
   served at /mock by the development and mock builds only). Sources and authors:
-  features/product/mocks/product-images.json. Without them cards show the
+  features/product/mocks/product-images.json (slug, slug-2, slug-3... for more
+  photos of one product). Without them cards show the
   fallback.
 - Switching to the real backend must only change the environment files and the
   fileReplacements entry.

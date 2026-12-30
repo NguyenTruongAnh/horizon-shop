@@ -11,7 +11,7 @@
       [alt]="alt()"
       [sizes]="sizes()"
       [priority]="item.priority"
-      (error)="isBroken.set(true)"
+      (error)="markBroken()"
     />
   }
 }

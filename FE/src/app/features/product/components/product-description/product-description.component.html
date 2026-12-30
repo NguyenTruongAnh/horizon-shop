@@ -1,0 +1,16 @@
+<div class="product-description__columns">
+  <div class="product-description__text" [innerHTML]="content().introHtml"></div>
+  @if (content().restHtml; as restHtml) {
+    <div class="product-description__text" [hidden]="!isExpanded()" [innerHTML]="restHtml"></div>
+  }
+</div>
+@if (content().restHtml) {
+  <button
+    type="button"
+    class="product-description__toggle"
+    [attr.aria-expanded]="isExpanded()"
+    (click)="toggle()"
+  >
+    {{ (isExpanded() ? 'common.actions.viewLess' : 'common.actions.viewMore') | transloco }}
+  </button>
+}

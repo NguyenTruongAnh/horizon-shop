@@ -9,4 +9,12 @@ export const PRODUCT_ROUTES: Routes = [
     title: 'product.meta.listTitle',
     data: { descriptionKey: 'product.meta.listDescription' },
   },
+  {
+    path: ':slug',
+    loadComponent: () =>
+      import('./pages/product-detail-page/product-detail-page.component').then(
+        (m) => m.ProductDetailPageComponent,
+      ),
+    data: { hasOwnMeta: true },
+  },
 ];
