@@ -53,9 +53,14 @@ remaining steps are in docs/FE/plan.md.
 - New way of working: while building, only the change is made; all checks run when the
   owner asks. /review-ui asks which pages to look at.
 - Merged feat/home-contact into main.
+- Step 9b, on feat/guide: guide page (kinds of products, Gundam grades, scales, common
+  words) and manufacturers page (/brands), linked from the guide and the footer. After a
+  review by the owner both became interactive: try-out demos, a size comparison and a shelf
+  of boxes. Merged into main; tests, lint and
+  build pass, not looked at in a browser by Claude.
 
-Next: step 10 of docs/FE/plan.md (core/auth). Waiting for the owner: the
-real phone, Zalo and Facebook links (core/config/contact.config.ts).
+Next: browser check of step 9b (phone, tablet, English). Steps 10 and 11 are on hold, by the owner's choice.
+Waiting for the owner: the real phone, Zalo and Facebook links (core/config/contact.config.ts).
 
 ## 2026-12-29
 - Wrote the project docs: business rules, frontend rules, git rules, API

@@ -47,6 +47,13 @@ How to apply it to the next screens:
   once per page and keep its lines faint. Never put a dark band in a page: the sticky
   header disappears into it. Each list has one line that says what is in it and a
   link to all products.
+- Guide page: our own drawings in the colors of the banner;
+  explain by letting visitors try (build, pose, resize), with short, playful text.
+  The size comparison lies on the cutting mat.
+- Long information pages: light slanted bands (slanted-band mixin) and plain sections take
+  turns, each section with its own layout.
+- Manufacturers page: boxes on a shelf, one per brand; the chosen box turns its front, with
+  the newest product of the brand.
 - Contact page: one plain card per channel; only the Zalo button is solid.
 
 Tokens live in src/styles/_tokens.scss. Components use variables, never hex codes.

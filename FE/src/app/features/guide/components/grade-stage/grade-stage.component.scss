@@ -1,0 +1,144 @@
+@use 'mixins' as *;
+@use 'cutting-mat' as *;
+
+:host {
+  // Pixels for one centimeter of the drawing.
+  --cm: 9px;
+
+  display: grid;
+  gap: var(--space-24);
+
+  @include from-tablet {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  @include from-desktop {
+    --cm: 12px;
+
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-48);
+  }
+}
+
+// A fixed height with room for the largest grade and its bounce, so the mat never grows.
+.grade-stage__mat {
+  @include cutting-mat;
+
+  display: flex;
+  gap: var(--space-16);
+  align-items: flex-end;
+  justify-content: center;
+  height: calc(33 * var(--cm) + 116px);
+
+  @include from-desktop {
+    gap: var(--space-48);
+  }
+}
+
+.grade-stage__item {
+  display: grid;
+  justify-items: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+// As wide as the largest robot, so the can stays where it is.
+.grade-stage__item--robot {
+  width: calc(18 * var(--cm));
+}
+
+.grade-stage__shape {
+  width: auto;
+  height: calc(var(--height-cm) * var(--cm));
+  margin-bottom: var(--space-8);
+}
+
+.grade-stage__robot {
+  fill: var(--color-primary);
+  transition: height 450ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.grade-stage__robot--unknown {
+  opacity: 0.4;
+}
+
+.grade-stage__can {
+  fill: var(--color-cut);
+}
+
+.grade-stage__can-rim {
+  fill: var(--color-rail);
+}
+
+.grade-stage__can-label {
+  fill: var(--color-surface);
+}
+
+.grade-stage__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-bottom: var(--space-24);
+}
+
+.grade-stage__choice {
+  @include part;
+
+  min-width: 52px;
+  min-height: 52px;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    @include part-selected;
+  }
+}
+
+.grade-stage__title {
+  font-size: var(--font-size-2xl);
+}
+
+.grade-stage__name {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.grade-stage__level {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  margin-block: var(--space-8);
+}
+
+.grade-stage__steps {
+  display: flex;
+  gap: 2px;
+}
+
+.grade-stage__step {
+  width: 16px;
+  height: 8px;
+  background: var(--color-border);
+  transform: skewX(-20deg);
+}
+
+.grade-stage__step--on {
+  background: var(--color-primary);
+}
+
+// Three lines, so the link stays in place.
+.grade-stage__text {
+  min-height: 3lh;
+}
+
+.grade-stage__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+}

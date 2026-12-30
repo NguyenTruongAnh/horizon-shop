@@ -27,7 +27,9 @@
       "footer": "Footer menu",
       "home": "Home",
       "products": "Products",
-      "contact": "Contact"
+      "guide": "Guide",
+      "contact": "Contact",
+      "brands": "Manufacturers"
     },
     "search": {
       "label": "Search products",
@@ -186,6 +188,227 @@
       "featuredText": "Picked by Horizon.",
       "loading": "Loading products...",
       "showAll": "Show all products"
+    }
+  },
+  "guide": {
+    "meta": {
+      "title": "Model guide",
+      "description": "How model kits, figures and action figures differ, and what HG, RG, MG, PG, SD and scales mean."
+    },
+    "page": {
+      "intro": "New to the hobby? This page helps you tell the types apart, read the specs and choose your first one.",
+      "contents": "On this page",
+      "brands": "Meet the manufacturers"
+    },
+    "types": {
+      "heading": "What is in the box?",
+      "intro": "The three look alike on a shelf, but they are nothing alike to own. Try each one.",
+      "modelKit": {
+        "name": "Model kit",
+        "claim": "In the box: a pile of plastic parts",
+        "link": "View model kits"
+      },
+      "figure": {
+        "name": "Figure",
+        "claim": "In the box: finished, standing still",
+        "link": "View figures"
+      },
+      "actionFigure": {
+        "name": "Action figure",
+        "claim": "In the box: ready to pose",
+        "link": "View action figures"
+      }
+    },
+    "demo": {
+      "kit": {
+        "start": "Cut out each part and follow the manual. Building is the fun.",
+        "remaining": "{{count}} parts to go. Not ready to play yet.",
+        "done": "Done! You built it. Now it can pose, depending on the kit.",
+        "build": "Start building",
+        "next": "Keep building",
+        "restart": "Take it apart"
+      },
+      "figure": {
+        "start": "Painted, with its base. All you do is look.",
+        "first": "It does not move.",
+        "second": "Still not moving. This pose is fixed.",
+        "last": "Just enjoy the view. This is its best pose.",
+        "pose": "Try another pose"
+      },
+      "pose": {
+        "start": "Built and painted. The red dots are joints.",
+        "swing": "Swing!",
+        "charge": "Charge!",
+        "cheer": "Victory!",
+        "guard": "On guard!",
+        "change": "Change pose"
+      }
+    },
+    "grades": {
+      "heading": "How big is a Gundam?",
+      "intro": "The two letters on the box tell you the size and difficulty. Choose a grade and compare it with a drink can. 1/144 means 144 times smaller than the real thing: the smaller the number, the bigger the model.",
+      "choose": "Choose a Gundam grade",
+      "can": "Drink can",
+      "height": "about {{cm}} cm",
+      "anyHeight": "size varies",
+      "noScale": "no fixed scale",
+      "link": "View {{grade}} kits",
+      "figures": "Figures work the same way: a character 1.6 m tall is about 20 cm at 1/8 scale.",
+      "hg": {
+        "title": "Start right here",
+        "text": "The widest choice, quick to build, easy to learn on. Most snap together without glue."
+      },
+      "rg": {
+        "title": "Small but intricate",
+        "text": "The same size as HG with far more detail. The parts are tiny, so be patient."
+      },
+      "mg": {
+        "title": "With bones inside",
+        "text": "Larger than HG, usually with an inner frame. Takes longer, but the parts are easy to hold."
+      },
+      "pg": {
+        "title": "The final boss",
+        "text": "The largest and most detailed. Best once you have practice and plenty of time."
+      },
+      "sd": {
+        "title": "Big head, short legs",
+        "text": "A playful look. Most build quickly and take little space."
+      },
+      "more": "There are many more lines: EG for complete beginners, Full Mechanics and RE/100 at 1/100, MGSD with SD looks and an inner frame like MG, and Mega Size, larger than PG at 1/48."
+    },
+    "level": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "more": {
+      "heading": "There is much more out there",
+      "intro": "The three above are just the most common at Horizon. Here are a few of the many other kinds.",
+      "scaleModel": {
+        "name": "Scale model",
+        "text": "Cars, planes, ships and tanks shrunk from the real thing. Usually needs glue and paint."
+      },
+      "garageKit": {
+        "name": "Garage kit",
+        "text": "A small-run kit, usually in resin. You sand, assemble and paint everything yourself."
+      },
+      "prizeFigure": {
+        "name": "Prize figure",
+        "text": "Made as prizes for crane games in Japan. Usually cheaper than scale figures."
+      },
+      "dieCast": {
+        "name": "Die-cast",
+        "text": "Models with cast metal parts, heavy in the hand. Common for cars and robots."
+      },
+      "artToy": {
+        "name": "Art toy",
+        "text": "Toys designed by artists, collected for their design more than for a character."
+      },
+      "gashapon": {
+        "name": "Gashapon",
+        "text": "Small items in a capsule from a machine. You never know which one you get."
+      }
+    },
+    "terms": {
+      "heading": "Common words",
+      "intro": "Words you will see on boxes, in manuals and on product pages.",
+      "runner": {
+        "name": "Runner",
+        "text": "The plastic frame that holds the parts. Each frame has a letter and each part a number, so you can find them with the manual."
+      },
+      "nipper": {
+        "name": "Nipper",
+        "text": "Flat cutters that remove parts from the runner. The first tool to get."
+      },
+      "gate": {
+        "name": "Gate",
+        "text": "The small piece that joins a part to the runner. Cutting often leaves a mark, which you can trim or sand flat."
+      },
+      "snapFit": {
+        "name": "Snap-fit",
+        "text": "Parts that press together and hold without glue."
+      },
+      "decal": {
+        "name": "Decal",
+        "text": "Small markings and logos to put on the model. Some are dry stickers, others are applied with water."
+      },
+      "panelLine": {
+        "name": "Panel lining",
+        "text": "Inking the grooves on the surface so details stand out. Optional."
+      },
+      "pvc": {
+        "name": "PVC, ABS",
+        "text": "Two plastics often used for figures. Keep them away from sunlight and heat, which can fade or bend them."
+      },
+      "preOrder": {
+        "name": "Pre-order",
+        "text": "Ordering before the item arrives. Ask Horizon about the arrival time before you order."
+      }
+    }
+  },
+  "brands": {
+    "meta": {
+      "title": "The manufacturers",
+      "description": "Bandai, Kotobukiya, Good Smile Company, Alter, MegaHouse, Max Factory, Medicom Toy and Kaiyodo: what each one makes and its best-known lines."
+    },
+    "page": {
+      "intro": "The eight boxes on the shelf are Japanese makers with products at Horizon. Pull one out to see what they make. They are only a small part of the hobby.",
+      "guide": "Not sure how model kits, figures and action figures differ? Read the guide",
+      "lines": "Known for",
+      "alsoMakes": "Also makes",
+      "products": "See {{ brand }} products",
+      "choose": "Choose a manufacturer"
+    },
+    "modelKits": {
+      "heading": "Model kits"
+    },
+    "figures": {
+      "heading": "Static figures"
+    },
+    "actionFigures": {
+      "heading": "Action figures"
+    },
+    "bandai": {
+      "summary": "The maker of Gunpla, the Gundam model kits. Its model kits and collector figures come from Bandai Spirits, a company of the Bandai Namco Group.",
+      "alsoMakes": "Action figures and robots under the Tamashii Nations label, and Banpresto prize figures."
+    },
+    "kotobukiya": {
+      "summary": "Makes model kits of robots and of armored girls. Many of its lines share 3 mm joints, so they can swap weapons and accessories.",
+      "alsoMakes": "Static figures, such as the ARTFX J line of anime characters."
+    },
+    "goodSmile": {
+      "summary": "Known for Nendoroid, palm-sized figures with big heads and moving joints. It also makes scale figures and POP UP PARADE, a line at affordable prices.",
+      "alsoMakes": "MODEROID robot model kits."
+    },
+    "alter": {
+      "summary": "Specializes in high-end painted figures, mostly of female characters. Male characters have their own line, ALTAiR.",
+      "alsoMakes": "ALMECHA models of mechanical characters, small trading figures and plush toys."
+    },
+    "megahouse": {
+      "summary": "Known for Portrait.Of.Pirates, a line of One Piece figures with a great many characters and versions.",
+      "alsoMakes": "Variable Action Heroes action figures, and toys such as the Rubik's Cube and Othello."
+    },
+    "maxFactory": {
+      "summary": "Started out making garage kits and is now best known for figma, its line of jointed action figures.",
+      "alsoMakes": "Scale figures and PLAMAX model kits."
+    },
+    "medicomToy": {
+      "summary": "Makes MAFEX, action figures that aim for both an accurate shape and a wide range of movement. It also created the BE@RBRICK bear.",
+      "alsoMakes": "Art toys and retro-style soft vinyl figures."
+    },
+    "kaiyodo": {
+      "summary": "A sculpting specialist whose figures range from anime characters to animals and dinosaurs. Its Revoltech line uses its own Revolver Joint.",
+      "alsoMakes": "Capsule toys, garage kits and museum displays."
+    },
+    "more": {
+      "heading": "Many more makers out there",
+      "intro": "A few names you will meet in the hobby. Horizon does not carry them yet.",
+      "tamiya": "Japan. Tank, car and motorcycle kits, plus tools and paint.",
+      "hasegawa": "Japan. Aircraft, car and ship kits.",
+      "aoshima": "Japan. Cars, ships and machines from anime.",
+      "hotToys": "Hong Kong. Very lifelike 1/6 film characters.",
+      "threezero": "Hong Kong. Characters and robots with joints, Transformers among them.",
+      "trumpeter": "China. Military vehicle, ship and aircraft kits."
     }
   }
 }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="#101828" stroke-width="4">
+    <!-- Base -->
+    <path fill="#101828" d="M96 174v8c0 14 128 14 128 0v-8z"/>
+    <ellipse cx="160" cy="174" rx="64" ry="10" fill="#3b82f6"/>
+    <!-- Hair behind -->
+    <path fill="#7cc4ff" d="M134 44c0-38 52-38 52 0l8 48h-68z"/>
+    <!-- Legs -->
+    <path fill="#fff" d="M145 124h12v50h-12zM163 124h12v50h-12z"/>
+    <path fill="#101828" d="M145 152h12v22h-12zM163 152h12v22h-12z"/>
+    <!-- Arms and body -->
+    <path fill="#fff" d="M147 72 120 96l8 10 22-16zM173 72l28-22 8 10-32 30z"/>
+    <path fill="#fff" d="M146 68h28l4 28h-36z"/>
+    <path fill="#1d4ed8" d="M142 94h36l18 38h-72z"/>
+    <path fill="#d92d20" d="m160 76-10-6v12zM160 76l10-6v12z"/>
+    <!-- Face -->
+    <circle cx="160" cy="45" r="19" fill="#fff"/>
+    <path fill="#7cc4ff" d="M140 46c-2-34 42-34 40 0l-9-12-11 8-11-8z"/>
+    <path d="M153 50v3M167 50v3"/>
+  </g>
+</svg>

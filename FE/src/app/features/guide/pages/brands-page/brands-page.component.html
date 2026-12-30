@@ -1,0 +1,22 @@
+<div class="page brands-page">
+  <div class="brands-page__intro">
+    <h1>{{ 'brands.meta.title' | transloco }}</h1>
+    <p>{{ 'brands.page.intro' | transloco }}</p>
+    <a class="brands-page__guide" routerLink="/guide">{{ 'brands.page.guide' | transloco }}</a>
+  </div>
+
+  <app-brand-shelf />
+
+  <section class="brands-page__more" aria-labelledby="more-brands">
+    <h2 class="brands-page__heading" id="more-brands">{{ 'brands.more.heading' | transloco }}</h2>
+    <p>{{ 'brands.more.intro' | transloco }}</p>
+    <dl class="brands-page__others">
+      @for (brand of otherBrands; track brand.name) {
+        <div>
+          <dt class="brands-page__other-name">{{ brand.name }}</dt>
+          <dd class="brands-page__other-text">{{ brand.textKey | transloco }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+</div>

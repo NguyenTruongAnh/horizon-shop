@@ -1,0 +1,57 @@
+<div class="brand-shelf__shelves" role="group" [attr.aria-label]="'brands.page.choose' | transloco">
+  @for (shelf of shelves; track $index) {
+    <div class="brand-shelf__shelf">
+      @for (brand of shelf; track brand.slug) {
+        <button
+          type="button"
+          [class]="'brand-shelf__box brand-shelf__box--' + brand.boxColor"
+          [style.--box-height]="brand.boxHeight"
+          [attr.aria-label]="brand.name"
+          [attr.aria-pressed]="brand === selected()"
+          (click)="selected.set(brand)"
+        >
+          @if (brand === selected()) {
+            <span class="brand-shelf__front">
+              @if (imageUrl() && !isImageBroken()) {
+                <app-product-image
+                  class="brand-shelf__image"
+                  alt=""
+                  sizes="(min-width: 640px) 30vw, 60vw"
+                  [src]="imageUrl()"
+                  (broken)="isImageBroken.set(true)"
+                />
+              }
+              <span class="brand-shelf__plate">{{ brand.name }}</span>
+            </span>
+          } @else {
+            <span class="brand-shelf__spine">{{ brand.name }}</span>
+          }
+        </button>
+      }
+    </div>
+  }
+</div>
+
+<!-- Every brand is in the page, so search engines can read it. -->
+<div aria-live="polite">
+  @for (brand of brands; track brand.slug) {
+    <article [hidden]="brand !== selected()">
+      <p class="brand-shelf__kind">{{ brand.kindKey | transloco }}</p>
+      <h2 class="brand-shelf__name">{{ brand.name }}</h2>
+      <p class="brand-shelf__summary">{{ brand.summaryKey | transloco }}</p>
+      <dl class="brand-shelf__facts">
+        <div>
+          <dt>{{ 'brands.page.lines' | transloco }}</dt>
+          <dd>{{ brand.lines.join(', ') }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'brands.page.alsoMakes' | transloco }}</dt>
+          <dd>{{ brand.alsoMakesKey | transloco }}</dd>
+        </div>
+      </dl>
+      <a class="brand-shelf__link" routerLink="/products" [queryParams]="{ brand: brand.slug }">{{
+        'brands.page.products' | transloco: { brand: brand.name }
+      }}</a>
+    </article>
+  }
+</div>

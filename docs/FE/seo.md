@@ -4,7 +4,7 @@ the browser (CSR). The app runs locally for now; hosting is undecided.
 
 | Route | RenderMode |
 |---|---|
-| /contact | Prerender (content rarely changes) |
+| /contact, /guide, /brands | Prerender (content rarely changes) |
 | /, /products, /products/:slug | Server (prices and stock must be current) |
 | /login, /forbidden and protected routes | Client |
 | ** (404) | Server, status 404 |

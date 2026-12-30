@@ -215,3 +215,49 @@ $wide: 1280px;
     background: var(--color-primary-active);
   }
 }
+
+// A light band across the window behind a section, with slanted edges like a product plate.
+// Keep it light: the dark sticky header disappears into a dark band.
+@mixin slanted-band {
+  --band-slant: 16px;
+
+  position: relative;
+  isolation: isolate;
+  padding-block: calc(var(--space-48) + var(--band-slant));
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--color-primary-soft);
+    // Paints the sides without making the page scroll sideways.
+    box-shadow: 0 0 0 100vmax var(--color-primary-soft);
+    clip-path: polygon(
+      calc(50% - 50vw) 0,
+      calc(50% + 50vw) var(--band-slant),
+      calc(50% + 50vw) 100%,
+      calc(50% - 50vw) calc(100% - var(--band-slant))
+    );
+    content: '';
+  }
+
+  @include from-desktop {
+    --band-slant: 48px;
+  }
+}
+
+// A section title with a dark slanted tag before it.
+@mixin section-heading {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+
+  &::before {
+    flex: none;
+    width: 16px;
+    height: 24px;
+    background: currentcolor;
+    clip-path: polygon(0 0, 50% 0, 100% 100%, 0 100%);
+    content: '';
+  }
+}

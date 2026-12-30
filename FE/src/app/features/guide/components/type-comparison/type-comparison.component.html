@@ -1,0 +1,26 @@
+<ul class="type-comparison">
+  @for (type of types; track type.id) {
+    <li class="type-comparison__type">
+      <ng-template #title>
+        <div>
+          <h3 class="type-comparison__name">{{ type.nameKey | transloco }}</h3>
+          <p class="type-comparison__claim">{{ type.claimKey | transloco }}</p>
+        </div>
+      </ng-template>
+      @switch (type.id) {
+        @case ('modelKit') {
+          <app-kit-demo><ng-container [ngTemplateOutlet]="title" /></app-kit-demo>
+        }
+        @case ('figure') {
+          <app-figure-demo><ng-container [ngTemplateOutlet]="title" /></app-figure-demo>
+        }
+        @case ('actionFigure') {
+          <app-pose-demo><ng-container [ngTemplateOutlet]="title" /></app-pose-demo>
+        }
+      }
+      <a class="type-comparison__link" routerLink="/products" [queryParams]="type.filters">{{
+        type.linkKey | transloco
+      }}</a>
+    </li>
+  }
+</ul>

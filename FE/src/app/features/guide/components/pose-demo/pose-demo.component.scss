@@ -1,0 +1,54 @@
+@use '../type-demo' as *;
+
+@include type-demo;
+
+.pose-demo__joint {
+  transition: transform 500ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+// Raised limbs and the sword leave the drawing area in some poses.
+.type-demo__drawing {
+  overflow: visible;
+}
+
+.pose-demo__body {
+  stroke: var(--color-text);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 100px 120px;
+}
+
+// A limb is a light line on a wider dark one.
+.pose-demo__limb-edge {
+  stroke-width: 20;
+}
+
+.pose-demo__limb {
+  stroke: var(--color-surface);
+  stroke-width: 13;
+}
+
+.pose-demo__light {
+  fill: var(--color-surface);
+}
+
+.pose-demo__chest {
+  fill: var(--color-focus-on-dark);
+}
+
+.pose-demo__visor {
+  fill: var(--color-text);
+}
+
+.pose-demo__end {
+  fill: var(--color-text-muted);
+}
+
+.pose-demo__pin {
+  fill: var(--color-cut);
+}
+
+.pose-demo__sword {
+  fill: var(--color-primary-soft);
+}

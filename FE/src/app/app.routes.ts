@@ -13,6 +13,14 @@ export const routes: Routes = [
     loadChildren: () => import('./features/product/product.routes').then((m) => m.PRODUCT_ROUTES),
   },
   {
+    path: 'guide',
+    loadChildren: () => import('./features/guide/guide.routes').then((m) => m.GUIDE_ROUTES),
+  },
+  {
+    path: 'brands',
+    loadChildren: () => import('./features/guide/brands.routes').then((m) => m.BRANDS_ROUTES),
+  },
+  {
     path: 'contact',
     loadChildren: () => import('./features/contact/contact.routes').then((m) => m.CONTACT_ROUTES),
   },

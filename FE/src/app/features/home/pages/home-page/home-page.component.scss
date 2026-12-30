@@ -1,37 +1,5 @@
+@use 'cutting-mat' as *;
 @use 'mixins' as *;
-
-// Lines across the whole area, one every $step.
-@function mat-lines($angle, $color, $width, $step) {
-  @return repeating-linear-gradient($angle, $color 0 $width, transparent $width $step);
-}
-
-// The mat a modeler works on: a grid, with rulers along the top and left edges.
-@mixin cutting-mat {
-  --mat-start: 16px;
-  --mat-ruler: color-mix(in srgb, var(--color-primary) 65%, transparent);
-  --mat-line: color-mix(in srgb, var(--color-primary) 16%, transparent);
-  --mat-line-fine: color-mix(in srgb, var(--color-primary) 6%, transparent);
-
-  padding: var(--space-32) var(--space-8) var(--space-16) var(--mat-start);
-  border: 3px solid var(--color-primary);
-  border-radius: var(--radius-lg);
-  background:
-    mat-lines(90deg, var(--mat-ruler), 2px, 20px) var(--mat-start) 0 / 100% 6px no-repeat,
-    mat-lines(90deg, var(--mat-ruler), 2px, 100px) var(--mat-start) 0 / 100% 12px no-repeat,
-    mat-lines(180deg, var(--mat-ruler), 2px, 20px) 0 var(--mat-start) / 6px 100% no-repeat,
-    mat-lines(180deg, var(--mat-ruler), 2px, 100px) 0 var(--mat-start) / 12px 100% no-repeat,
-    mat-lines(90deg, var(--mat-line), 1px, 100px) var(--mat-start) 0,
-    mat-lines(180deg, var(--mat-line), 1px, 100px) 0 var(--mat-start),
-    mat-lines(90deg, var(--mat-line-fine), 1px, 20px) var(--mat-start) 0,
-    mat-lines(180deg, var(--mat-line-fine), 1px, 20px) 0 var(--mat-start),
-    var(--color-primary-soft);
-
-  @include from-tablet {
-    --mat-start: 32px;
-
-    padding: var(--space-32) var(--space-16) var(--space-24) var(--mat-start);
-  }
-}
 
 .home-page {
   position: relative;
@@ -81,19 +49,8 @@
   }
 }
 
-// A dark tag before the title.
 .home-page__heading {
-  display: flex;
-  gap: var(--space-12);
-  align-items: center;
-
-  &::before {
-    width: 16px;
-    height: 24px;
-    background: currentcolor;
-    clip-path: polygon(0 0, 50% 0, 100% 100%, 0 100%);
-    content: '';
-  }
+  @include section-heading;
 }
 
 .home-page__text {

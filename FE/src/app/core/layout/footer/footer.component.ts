@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LucideMessageCircle, LucidePhone } from '@lucide/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 
@@ -13,6 +14,7 @@ import { FacebookIconComponent } from '../../../shared/components/facebook-icon/
     LucideMessageCircle,
     LucidePhone,
     NavLinksComponent,
+    RouterLink,
     TranslocoPipe,
   ],
   templateUrl: './footer.component.html',

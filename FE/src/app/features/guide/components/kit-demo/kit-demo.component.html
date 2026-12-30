@@ -1,0 +1,45 @@
+<svg class="type-demo__drawing" viewBox="0 0 200 224" aria-hidden="true">
+  <g transform="translate(40 12) scale(2)">
+    <g
+      class="kit-demo__runner"
+      [class.kit-demo__runner--started]="builtCount() > 0"
+      [class.kit-demo__runner--empty]="remainingCount() === 0"
+    >
+      <path [attr.d]="runnerPath" />
+      @for (part of parts; track part.path) {
+        <path class="kit-demo__gate" [attr.d]="part.gatePath" />
+      }
+    </g>
+    @for (part of parts; track part.path) {
+      <path
+        class="kit-demo__part"
+        [attr.d]="part.path"
+        [style.fill]="part.fill"
+        [style.transform]="
+          $index < builtCount()
+            ? 'none'
+            : 'translate(' + part.offset.x + 'px, ' + part.offset.y + 'px)'
+        "
+      />
+    }
+  </g>
+</svg>
+<ng-content />
+<p class="type-demo__result" aria-live="polite">
+  @if (remainingCount() === 0) {
+    {{ 'guide.demo.kit.done' | transloco }}
+  } @else if (builtCount() > 0) {
+    {{ 'guide.demo.kit.remaining' | transloco: { count: remainingCount() } }}
+  } @else {
+    {{ 'guide.demo.kit.start' | transloco }}
+  }
+</p>
+<button class="type-demo__button" type="button" (click)="build()">
+  @if (remainingCount() === 0) {
+    {{ 'guide.demo.kit.restart' | transloco }}
+  } @else if (builtCount() > 0) {
+    {{ 'guide.demo.kit.next' | transloco }}
+  } @else {
+    {{ 'guide.demo.kit.build' | transloco }}
+  }
+</button>

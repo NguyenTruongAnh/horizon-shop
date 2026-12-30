@@ -1,0 +1,83 @@
+<div class="grade-stage__mat">
+  <div class="grade-stage__item">
+    <svg
+      class="grade-stage__shape"
+      viewBox="0 0 66 122"
+      aria-hidden="true"
+      [style.--height-cm]="canHeightCm"
+    >
+      <path class="grade-stage__can" d="M6 8h54l6 10v88l-6 12H6l-6-12V18z" />
+      <path class="grade-stage__can-rim" d="M8 2h50l2 6H6zM6 116h54l-3 6H9z" />
+      <path class="grade-stage__can-label" d="M0 48h66v26H0z" />
+    </svg>
+    <span>{{ 'guide.grades.can' | transloco }}</span>
+    <span>{{ 'guide.grades.height' | transloco: { cm: canHeightCm } }}</span>
+  </div>
+  <div class="grade-stage__item grade-stage__item--robot">
+    <svg
+      class="grade-stage__shape grade-stage__robot"
+      viewBox="0 0 60 100"
+      aria-hidden="true"
+      [class.grade-stage__robot--unknown]="!selected().heightCm"
+      [style.--height-cm]="selected().heightCm ?? defaultHeightCm"
+    >
+      <path
+        d="M30 9 19 0l11 5L41 0zM25 10h10v10H25zM16 22h28l-3 22H19zM5 20h10v14H5zM45 20h10v14H45zM6 36h8v22H6zM46 36h8v22h-8zM18 45h24l4 12H14zM15 59h12v32H15zM33 59h12v32H33zM11 92h17v8H11zM32 92h17v8H32z"
+      />
+    </svg>
+    <span>{{ selected().code }}</span>
+    <span>
+      @if (selected().heightCm; as heightCm) {
+        {{ 'guide.grades.height' | transloco: { cm: formatHeight(heightCm) } }}
+      } @else {
+        {{ 'guide.grades.anyHeight' | transloco }}
+      }
+    </span>
+  </div>
+</div>
+
+<div class="grade-stage__side">
+  <div
+    class="grade-stage__choices"
+    role="group"
+    [attr.aria-label]="'guide.grades.choose' | transloco"
+  >
+    @for (grade of grades; track grade.code) {
+      <button
+        class="grade-stage__choice"
+        type="button"
+        [attr.aria-pressed]="grade === selected()"
+        (click)="selected.set(grade)"
+      >
+        {{ grade.code }}
+      </button>
+    }
+  </div>
+  <!-- Every grade is in the page, so search engines can read it. -->
+  <div aria-live="polite">
+    @for (grade of grades; track grade.code) {
+      @let level = levels[grade.level];
+      <div [hidden]="grade !== selected()">
+        <h3 class="grade-stage__title">{{ grade.titleKey | transloco }}</h3>
+        <p class="grade-stage__name">
+          {{ grade.name }}, {{ grade.scale ?? ('guide.grades.noScale' | transloco) }}
+        </p>
+        <p class="grade-stage__level">
+          <span class="grade-stage__steps" aria-hidden="true">
+            @for (step of levelSteps; track step) {
+              <span
+                class="grade-stage__step"
+                [class.grade-stage__step--on]="step <= level.step"
+              ></span>
+            }
+          </span>
+          {{ level.labelKey | transloco }}
+        </p>
+        <p class="grade-stage__text">{{ grade.textKey | transloco }}</p>
+        <a class="grade-stage__link" routerLink="/products" [queryParams]="grade.filters">{{
+          'guide.grades.link' | transloco: { grade: grade.code }
+        }}</a>
+      </div>
+    }
+  </div>
+</div>

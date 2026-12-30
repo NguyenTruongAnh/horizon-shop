@@ -29,6 +29,13 @@ export class ProductApi {
     return this.getFirstProducts({ featured: true, sort: DEFAULT_SORT, pageSize: count });
   }
 
+  /** Null when the brand has no products. */
+  getNewestProductOfBrand(brandSlug: string): Observable<Product | null> {
+    return this.getFirstProducts({ brand: brandSlug, sort: DEFAULT_SORT, pageSize: 1 }).pipe(
+      map((products) => products[0] ?? null),
+    );
+  }
+
   /** Null when no product has this slug. */
   getProduct(slug: string): Observable<Product | null> {
     return this.api

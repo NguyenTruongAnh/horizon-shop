@@ -1,0 +1,37 @@
+@use '../type-demo' as *;
+
+@include type-demo;
+
+@mixin shake {
+  20%,
+  60% {
+    transform: rotate(-3deg);
+  }
+
+  40%,
+  80% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes shake-odd {
+  @include shake;
+}
+
+@keyframes shake-even {
+  @include shake;
+}
+
+// The drawing is wide with empty sides: fill the height and cut the sides.
+.figure-demo__image {
+  object-fit: cover;
+  transform-origin: 50% 90%;
+}
+
+.figure-demo__image--odd {
+  animation: shake-odd 500ms;
+}
+
+.figure-demo__image--even {
+  animation: shake-even 500ms;
+}

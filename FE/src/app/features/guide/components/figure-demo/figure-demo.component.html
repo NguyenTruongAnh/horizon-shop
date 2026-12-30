@@ -1,0 +1,15 @@
+<!-- Two equal animations take turns: changing the name restarts the shaking. -->
+<img
+  class="type-demo__drawing figure-demo__image"
+  alt=""
+  width="320"
+  height="200"
+  ngSrc="/images/guide-figure.svg"
+  [class.figure-demo__image--odd]="tryCount() % 2 === 1"
+  [class.figure-demo__image--even]="tryCount() > 0 && tryCount() % 2 === 0"
+/>
+<ng-content />
+<p class="type-demo__result" aria-live="polite">{{ resultKey() | transloco }}</p>
+<button class="type-demo__button" type="button" (click)="tryPose()">
+  {{ 'guide.demo.figure.pose' | transloco }}
+</button>

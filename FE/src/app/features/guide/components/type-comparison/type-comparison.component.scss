@@ -1,0 +1,38 @@
+@use 'mixins' as *;
+
+.type-comparison {
+  display: grid;
+  gap: var(--space-48) var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include from-tablet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+// The rows line up across the three types: four of the demo, then the link.
+.type-comparison__type {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-12);
+}
+
+.type-comparison__name {
+  font-size: var(--font-size-xl);
+}
+
+.type-comparison__claim {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.type-comparison__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  min-height: var(--control-height);
+}

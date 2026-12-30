@@ -27,7 +27,9 @@
       "footer": "Menu cuối trang",
       "home": "Trang chủ",
       "products": "Sản phẩm",
-      "contact": "Liên hệ"
+      "guide": "Cẩm nang",
+      "contact": "Liên hệ",
+      "brands": "Các hãng mô hình"
     },
     "search": {
       "label": "Tìm sản phẩm",
@@ -186,6 +188,227 @@
       "featuredText": "Những mẫu được Horizon chọn giới thiệu.",
       "loading": "Đang tải sản phẩm...",
       "showAll": "Xem tất cả sản phẩm"
+    }
+  },
+  "guide": {
+    "meta": {
+      "title": "Cẩm nang mô hình",
+      "description": "Mô hình lắp ráp, figure và action figure khác nhau thế nào, các dòng HG, RG, MG, PG, SD và tỉ lệ nghĩa là gì."
+    },
+    "page": {
+      "intro": "Mới tìm hiểu về mô hình? Trang này giúp bạn phân biệt các loại, đọc hiểu thông số và chọn mẫu đầu tiên.",
+      "contents": "Nội dung trang",
+      "brands": "Tìm hiểu các hãng mô hình"
+    },
+    "types": {
+      "heading": "Mở hộp ra, bạn có gì?",
+      "intro": "Ba loại trông giống nhau trên kệ, nhưng chơi khác hẳn. Bấm thử từng loại.",
+      "modelKit": {
+        "name": "Mô hình lắp ráp",
+        "claim": "Mở hộp: một đống mảnh nhựa",
+        "link": "Xem mô hình lắp ráp"
+      },
+      "figure": {
+        "name": "Figure",
+        "claim": "Mở hộp: đẹp sẵn, đứng yên",
+        "link": "Xem figure"
+      },
+      "actionFigure": {
+        "name": "Action figure",
+        "claim": "Mở hộp: tạo dáng được ngay",
+        "link": "Xem action figure"
+      }
+    },
+    "demo": {
+      "kit": {
+        "start": "Cắt từng mảnh, ráp theo sách. Lắp chính là phần vui.",
+        "remaining": "Còn {{count}} mảnh. Chưa chơi được đâu.",
+        "done": "Xong! Tự tay bạn lắp. Giờ mới tạo dáng, tùy mẫu.",
+        "build": "Bắt đầu lắp",
+        "next": "Lắp tiếp",
+        "restart": "Tháo ra lắp lại"
+      },
+      "figure": {
+        "start": "Đã sơn, đã có đế. Bạn chỉ cần ngắm.",
+        "first": "Không nhúc nhích.",
+        "second": "Vẫn đứng yên. Dáng này là cố định.",
+        "last": "Thôi, để ngắm nhé. Đẹp nhất là ở dáng này.",
+        "pose": "Thử đổi dáng"
+      },
+      "pose": {
+        "start": "Lắp sẵn, sơn sẵn. Chấm đỏ là khớp.",
+        "swing": "Vung kiếm!",
+        "charge": "Lao tới!",
+        "cheer": "Ăn mừng!",
+        "guard": "Thủ thế!",
+        "change": "Đổi dáng"
+      }
+    },
+    "grades": {
+      "heading": "Gundam to cỡ nào?",
+      "intro": "Hai chữ cái trên hộp cho biết cỡ và độ khó. Chọn một dòng, đặt thử cạnh lon nước. 1/144 là nhỏ hơn vật thật 144 lần: số càng nhỏ, mô hình càng to.",
+      "choose": "Chọn dòng Gundam",
+      "can": "Lon nước",
+      "height": "khoảng {{cm}} cm",
+      "anyHeight": "cỡ tùy mẫu",
+      "noScale": "không theo tỉ lệ",
+      "link": "Xem mẫu {{grade}}",
+      "figures": "Figure cũng tính như vậy: nhân vật cao 1,6 m ở tỉ lệ 1/8 còn khoảng 20 cm.",
+      "hg": {
+        "title": "Cứ bắt đầu từ đây",
+        "text": "Nhiều mẫu nhất, lắp nhanh, dễ quen tay. Phần lớn bấm khớp là xong, không cần keo."
+      },
+      "rg": {
+        "title": "Nhỏ mà cầu kỳ",
+        "text": "Bằng cỡ HG nhưng dày chi tiết hơn hẳn. Mảnh rất nhỏ, cần kiên nhẫn."
+      },
+      "mg": {
+        "title": "Có cả khung xương",
+        "text": "To hơn HG, thường có khung bên trong. Lắp lâu hơn nhưng mảnh to, dễ cầm."
+      },
+      "pg": {
+        "title": "Trùm cuối",
+        "text": "To nhất, chi tiết nhất. Hợp khi bạn đã quen tay và có nhiều thời gian."
+      },
+      "sd": {
+        "title": "Đầu to, chân ngắn",
+        "text": "Dáng ngộ nghĩnh, đa số lắp nhanh và gọn chỗ trưng bày."
+      },
+      "more": "Vẫn còn nhiều dòng khác: EG cho người mới tinh, Full Mechanics và RE/100 cỡ 1/100, MGSD dáng SD nhưng có khung xương như MG, hay Mega Size to hơn cả PG ở tỉ lệ 1/48."
+    },
+    "level": {
+      "easy": "Dễ",
+      "medium": "Vừa",
+      "hard": "Khó"
+    },
+    "more": {
+      "heading": "Thế giới này còn rộng lắm",
+      "intro": "Ba loại trên chỉ là phần hay gặp nhất tại Horizon. Ngoài kia còn nhiều kiểu khác, đây là vài ví dụ.",
+      "scaleModel": {
+        "name": "Mô hình tỉ lệ (scale model)",
+        "text": "Xe, máy bay, tàu, xe tăng thu nhỏ từ vật thật. Thường phải dán keo và tự sơn."
+      },
+      "garageKit": {
+        "name": "Garage kit",
+        "text": "Bộ kit số lượng ít, thường bằng resin. Tự mài, tự ghép, tự sơn từ đầu."
+      },
+      "prizeFigure": {
+        "name": "Prize figure",
+        "text": "Figure làm giải thưởng cho máy gắp ở Nhật. Giá thường mềm hơn figure theo tỉ lệ."
+      },
+      "dieCast": {
+        "name": "Die-cast",
+        "text": "Mô hình có phần kim loại đúc, cầm nặng tay. Hay gặp ở xe hơi và robot."
+      },
+      "artToy": {
+        "name": "Art toy",
+        "text": "Đồ chơi do nghệ sĩ thiết kế, sưu tầm vì kiểu dáng hơn là vì nhân vật."
+      },
+      "gashapon": {
+        "name": "Gashapon",
+        "text": "Món nhỏ trong viên nhựa, vặn máy là ra. Không biết trước sẽ trúng gì."
+      }
+    },
+    "terms": {
+      "heading": "Từ hay gặp",
+      "intro": "Những từ bạn sẽ thấy trên hộp, trong sách hướng dẫn hoặc trên trang sản phẩm.",
+      "runner": {
+        "name": "Runner",
+        "text": "Khung nhựa giữ các chi tiết. Mỗi khung có chữ cái, mỗi chi tiết có số để tìm theo sách hướng dẫn."
+      },
+      "nipper": {
+        "name": "Kìm cắt (nipper)",
+        "text": "Kìm lưỡi phẳng để cắt chi tiết khỏi runner. Đây là dụng cụ đầu tiên nên có."
+      },
+      "gate": {
+        "name": "Gate",
+        "text": "Mấu nhựa nhỏ nối chi tiết với runner. Cắt xong thường còn dấu, có thể gọt hoặc mài cho phẳng."
+      },
+      "snapFit": {
+        "name": "Lắp khớp (snap-fit)",
+        "text": "Các chi tiết bấm vào nhau là chắc, không cần keo."
+      },
+      "decal": {
+        "name": "Decal",
+        "text": "Miếng dán ký hiệu, logo nhỏ lên mô hình. Có loại dán khô và loại dán nước."
+      },
+      "panelLine": {
+        "name": "Kẻ line (panel line)",
+        "text": "Tô mực vào các rãnh trên bề mặt để chi tiết nổi rõ hơn. Không bắt buộc."
+      },
+      "pvc": {
+        "name": "PVC, ABS",
+        "text": "Hai loại nhựa thường dùng làm figure. Nên tránh nắng và nơi nóng để không phai màu, biến dạng."
+      },
+      "preOrder": {
+        "name": "Đặt trước (pre-order)",
+        "text": "Đặt mua khi hàng chưa về. Hãy hỏi Horizon về thời gian có hàng trước khi đặt."
+      }
+    }
+  },
+  "brands": {
+    "meta": {
+      "title": "Các hãng mô hình",
+      "description": "Bandai, Kotobukiya, Good Smile Company, Alter, MegaHouse, Max Factory, Medicom Toy và Kaiyodo: mỗi hãng làm gì và nổi tiếng với dòng nào."
+    },
+    "page": {
+      "intro": "Tám hộp trên kệ là tám hãng Nhật Bản có hàng tại Horizon. Rút một hộp ra xem hãng đó làm gì. Đây chỉ là một phần nhỏ của giới mô hình.",
+      "guide": "Chưa rõ model kit, figure và action figure khác nhau thế nào? Xem cẩm nang",
+      "lines": "Dòng nổi bật",
+      "alsoMakes": "Ngoài ra còn làm",
+      "products": "Xem sản phẩm của {{ brand }}",
+      "choose": "Chọn một hãng"
+    },
+    "modelKits": {
+      "heading": "Mô hình lắp ráp"
+    },
+    "figures": {
+      "heading": "Figure tĩnh"
+    },
+    "actionFigures": {
+      "heading": "Action figure"
+    },
+    "bandai": {
+      "summary": "Hãng của Gunpla, dòng mô hình lắp ráp Gundam. Mô hình lắp ráp và figure cho người sưu tầm do công ty Bandai Spirits thuộc tập đoàn Bandai Namco phụ trách.",
+      "alsoMakes": "Action figure và robot dưới nhãn Tamashii Nations, figure giải thưởng Banpresto."
+    },
+    "kotobukiya": {
+      "summary": "Làm mô hình lắp ráp robot và nhân vật nữ mặc giáp. Nhiều dòng dùng chung khớp nối 3 mm nên có thể đổi vũ khí, phụ kiện cho nhau.",
+      "alsoMakes": "Figure tĩnh, như dòng ARTFX J với các nhân vật anime."
+    },
+    "goodSmile": {
+      "summary": "Nổi tiếng với Nendoroid, dòng figure đầu to vừa lòng bàn tay, có khớp cử động. Hãng cũng làm figure theo tỉ lệ và POP UP PARADE, dòng figure giá dễ tiếp cận.",
+      "alsoMakes": "Mô hình lắp ráp robot MODEROID."
+    },
+    "alter": {
+      "summary": "Chuyên figure cao cấp sơn sẵn, chủ yếu là nhân vật nữ. Nhân vật nam có dòng riêng tên ALTAiR.",
+      "alsoMakes": "Mô hình nhân vật máy móc ALMECHA, figure nhỏ và thú bông."
+    },
+    "megahouse": {
+      "summary": "Nổi tiếng với Portrait.Of.Pirates, dòng figure One Piece có rất nhiều nhân vật và phiên bản.",
+      "alsoMakes": "Action figure Variable Action Heroes, cùng đồ chơi như khối Rubik và cờ Othello."
+    },
+    "maxFactory": {
+      "summary": "Khởi đầu là hãng làm garage kit, nay được biết đến nhiều nhất với figma, dòng action figure có khớp cử động.",
+      "alsoMakes": "Figure theo tỉ lệ và mô hình lắp ráp PLAMAX."
+    },
+    "medicomToy": {
+      "summary": "Làm MAFEX, dòng action figure chú trọng cả tạo hình lẫn độ linh hoạt của khớp. Hãng cũng là cha đẻ của gấu BE@RBRICK.",
+      "alsoMakes": "Đồ chơi nghệ thuật và figure vinyl mềm phong cách hoài cổ."
+    },
+    "kaiyodo": {
+      "summary": "Hãng chuyên tạo hình figure, từ nhân vật anime đến động vật và khủng long. Dòng Revoltech dùng khớp xoay riêng tên Revolver Joint.",
+      "alsoMakes": "Đồ chơi viên nang (gashapon), garage kit và mẫu trưng bày cho bảo tàng."
+    },
+    "more": {
+      "heading": "Ngoài kia còn nhiều hãng nữa",
+      "intro": "Vài cái tên bạn sẽ còn gặp khi chơi mô hình. Horizon chưa có hàng của các hãng này.",
+      "tamiya": "Nhật Bản. Xe tăng, ô tô, mô tô lắp ráp, cùng dụng cụ và sơn.",
+      "hasegawa": "Nhật Bản. Máy bay, ô tô, tàu lắp ráp.",
+      "aoshima": "Nhật Bản. Ô tô, tàu và máy móc từ anime.",
+      "hotToys": "Hồng Kông. Nhân vật phim tỉ lệ 1/6 rất giống thật.",
+      "threezero": "Hồng Kông. Nhân vật và robot có khớp, có cả Transformers.",
+      "trumpeter": "Trung Quốc. Xe quân sự, tàu và máy bay lắp ráp."
     }
   }
 }

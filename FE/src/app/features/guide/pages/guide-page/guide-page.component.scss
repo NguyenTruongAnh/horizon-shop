@@ -1,0 +1,122 @@
+@use 'mixins' as *;
+
+.guide-page {
+  gap: calc(var(--space-32) * 2);
+
+  @include from-desktop {
+    gap: calc(var(--space-48) * 2);
+  }
+}
+
+.guide-page__intro {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.guide-page__intro > p,
+.guide-page__text {
+  max-width: 72ch;
+}
+
+.guide-page__contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-page__jump {
+  @include part;
+
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding-inline: var(--space-12);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+// Bands and plain sections take turns, and each has its own layout, so they do not run together.
+.guide-page__section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-32);
+}
+
+.guide-page__section--types {
+  @include slanted-band;
+
+  .guide-page__title {
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+.guide-page__section--more {
+  @include slanted-band;
+
+  @include from-desktop {
+    --term-columns: 3;
+  }
+}
+
+// The title stays beside the words.
+.guide-page__section--terms {
+  @include from-desktop {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: calc(var(--space-32) * 2);
+  }
+}
+
+.guide-page__title {
+  display: grid;
+  gap: var(--space-12);
+  align-content: start;
+}
+
+// Two remarks below the stage.
+.guide-page__notes {
+  display: grid;
+  gap: var(--space-16) var(--space-48);
+  color: var(--color-text-muted);
+
+  @include from-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Above the title, so the sticky header does not cover it after a jump.
+.guide-page__anchor {
+  position: absolute;
+  top: calc(-1 * var(--header-height) - var(--space-24));
+  outline: none;
+}
+
+.guide-page__heading {
+  @include section-heading;
+
+  font-size: var(--font-size-2xl);
+}
+
+.guide-page__next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-24);
+  align-items: center;
+  justify-content: center;
+}
+
+.guide-page__brands {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+}
+
+.guide-page__products {
+  @include primary-button;
+}

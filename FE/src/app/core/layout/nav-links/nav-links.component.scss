@@ -20,10 +20,15 @@
 // Horizontal runner: parts hang between two rails.
 .nav-links--header {
   position: relative;
-  gap: 20px;
+  gap: var(--space-8);
   align-items: center;
   height: var(--header-height);
-  padding-inline: 20px;
+  padding-inline: var(--space-12);
+
+  @include from-wide {
+    gap: 20px;
+    padding-inline: 20px;
+  }
 
   &::before,
   &::after {
@@ -46,14 +51,20 @@
 
   .nav-links__link {
     position: relative;
-    padding-inline: 18px;
+    padding-inline: var(--space-12);
     border: 2px solid var(--color-rail-on-dark);
     border-radius: var(--radius-md);
     font-family: var(--font-heading);
+    font-size: var(--font-size-sm);
     font-weight: 700;
     transition:
       background-color var(--duration-fast) ease-out,
       border-color var(--duration-fast) ease-out;
+
+    @include from-wide {
+      padding-inline: 18px;
+      font-size: var(--font-size-md);
+    }
 
     // Gates to the rails.
     &::before,

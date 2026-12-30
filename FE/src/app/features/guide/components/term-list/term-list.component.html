@@ -1,0 +1,8 @@
+<dl class="term-list">
+  @for (term of terms(); track term.nameKey) {
+    <div>
+      <dt class="term-list__name">{{ term.nameKey | transloco }}</dt>
+      <dd class="term-list__text">{{ term.textKey | transloco }}</dd>
+    </div>
+  }
+</dl>

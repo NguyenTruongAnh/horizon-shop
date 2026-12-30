@@ -1,0 +1,28 @@
+@use 'mixins' as *;
+
+// The same rows in every demo, so the three line up: drawing, name, result, button.
+@mixin type-demo {
+  :host {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .type-demo__drawing {
+    width: 100%;
+    max-width: 320px;
+    height: 300px;
+  }
+
+  // Two lines, so the page does not move when the text changes.
+  .type-demo__result {
+    max-width: 34ch;
+    min-height: 3lh;
+  }
+
+  .type-demo__button {
+    @include primary-button;
+  }
+}

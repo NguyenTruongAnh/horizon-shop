@@ -1,0 +1,57 @@
+<div class="page guide-page">
+  <div class="guide-page__intro">
+    <h1>{{ 'guide.meta.title' | transloco }}</h1>
+    <p>{{ 'guide.page.intro' | transloco }}</p>
+    <nav [attr.aria-label]="'guide.page.contents' | transloco">
+      <ul class="guide-page__contents">
+        @for (section of sections; track section.id) {
+          <li>
+            <a class="guide-page__jump" routerLink="/guide" [fragment]="section.id">{{
+              section.headingKey | transloco
+            }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+
+  @for (section of sections; track section.id) {
+    <section
+      [class]="'guide-page__section guide-page__section--' + section.id"
+      [attr.aria-labelledby]="section.id + '-heading'"
+    >
+      <span class="guide-page__anchor" tabindex="-1" [id]="section.id"></span>
+      <div class="guide-page__title">
+        <h2 class="guide-page__heading" [id]="section.id + '-heading'">
+          {{ section.headingKey | transloco }}
+        </h2>
+        <p class="guide-page__text">{{ section.introKey | transloco }}</p>
+      </div>
+      @switch (section.id) {
+        @case ('types') {
+          <app-type-comparison />
+        }
+        @case ('grades') {
+          <app-grade-stage />
+          <div class="guide-page__notes">
+            <p>{{ 'guide.grades.more' | transloco }}</p>
+            <p>{{ 'guide.grades.figures' | transloco }}</p>
+          </div>
+        }
+        @case ('more') {
+          <app-term-list [terms]="otherKinds" />
+        }
+        @case ('terms') {
+          <app-term-list [terms]="terms" />
+        }
+      }
+    </section>
+  }
+
+  <div class="guide-page__next">
+    <a class="guide-page__products" routerLink="/products">{{
+      'common.actions.viewProducts' | transloco
+    }}</a>
+    <a class="guide-page__brands" routerLink="/brands">{{ 'guide.page.brands' | transloco }}</a>
+  </div>
+</div>

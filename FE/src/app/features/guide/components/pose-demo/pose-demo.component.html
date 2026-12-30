@@ -1,0 +1,54 @@
+<svg class="type-demo__drawing" viewBox="0 0 200 224" aria-hidden="true">
+  <ng-template #limbs let-items>
+    @for (limb of items; track limb.id) {
+      <svg:g
+        class="pose-demo__joint"
+        [style.transform-origin]="limb.x + 'px ' + limb.y + 'px'"
+        [style.transform]="'rotate(' + anglesOf(limb)[0] + 'deg)'"
+      >
+        <svg:path
+          class="pose-demo__limb-edge"
+          [attr.d]="'M' + limb.x + ' ' + limb.y + 'V' + limb.middleY"
+        />
+        <svg:path
+          class="pose-demo__limb"
+          [attr.d]="'M' + limb.x + ' ' + limb.y + 'V' + limb.middleY"
+        />
+        <svg:g
+          class="pose-demo__joint"
+          [style.transform-origin]="limb.x + 'px ' + limb.middleY + 'px'"
+          [style.transform]="'rotate(' + anglesOf(limb)[1] + 'deg)'"
+        >
+          <svg:path
+            class="pose-demo__limb-edge"
+            [attr.d]="'M' + limb.x + ' ' + limb.middleY + 'V' + limb.endY"
+          />
+          <svg:path
+            class="pose-demo__limb"
+            [attr.d]="'M' + limb.x + ' ' + limb.middleY + 'V' + limb.endY"
+          />
+          @if (limb.isSword) {
+            <svg:path class="pose-demo__sword" d="M126 126h8v84l-4 8-4-8z" />
+          }
+          <svg:path class="pose-demo__end" [attr.d]="limb.endPath" />
+          <svg:circle class="pose-demo__pin" r="6" [attr.cx]="limb.x" [attr.cy]="limb.middleY" />
+        </svg:g>
+        <svg:circle class="pose-demo__pin" r="6" [attr.cx]="limb.x" [attr.cy]="limb.y" />
+      </svg:g>
+    }
+  </ng-template>
+
+  <g class="pose-demo__joint pose-demo__body" [style.transform]="'rotate(' + pose().body + 'deg)'">
+    <ng-container *ngTemplateOutlet="limbs; context: { $implicit: legs }" />
+    <path class="pose-demo__light" d="M80 108h40l6 20H74z" />
+    <path class="pose-demo__chest" d="M72 62h56l-8 46H80z" />
+    <ng-container *ngTemplateOutlet="limbs; context: { $implicit: arms }" />
+    <path class="pose-demo__light" d="M84 22h32l9 16-9 20H84l-9-20z" />
+    <path class="pose-demo__visor" d="M84 34h32v9H84z" />
+  </g>
+</svg>
+<ng-content />
+<p class="type-demo__result" aria-live="polite">{{ pose().labelKey | transloco }}</p>
+<button class="type-demo__button" type="button" (click)="changePose()">
+  {{ 'guide.demo.pose.change' | transloco }}
+</button>

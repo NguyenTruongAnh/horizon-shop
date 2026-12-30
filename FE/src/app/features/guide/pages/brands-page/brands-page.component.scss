@@ -1,0 +1,59 @@
+@use 'mixins' as *;
+
+.brands-page {
+  gap: var(--space-48);
+
+  @include from-desktop {
+    gap: calc(var(--space-32) * 2);
+  }
+}
+
+.brands-page__intro {
+  display: grid;
+  gap: var(--space-12);
+  max-width: 72ch;
+}
+
+.brands-page__heading {
+  @include section-heading;
+
+  font-size: var(--font-size-2xl);
+}
+
+.brands-page__guide {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--control-height);
+}
+
+.brands-page__more {
+  @include slanted-band;
+
+  display: grid;
+  gap: var(--space-16);
+}
+
+.brands-page__others {
+  display: grid;
+  gap: var(--space-24) var(--space-48);
+  margin: 0;
+
+  @include from-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from-desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.brands-page__other-name {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.brands-page__other-text {
+  margin: 0;
+}

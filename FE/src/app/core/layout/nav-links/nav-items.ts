@@ -16,5 +16,6 @@ const PATH_MATCH: IsActiveMatchOptions = {
 export const MAIN_NAV: readonly NavItem[] = [
   { path: '/', labelKey: 'common.nav.home', activeMatch: { ...PATH_MATCH, paths: 'exact' } },
   { path: '/products', labelKey: 'common.nav.products', activeMatch: PATH_MATCH },
+  { path: '/guide', labelKey: 'common.nav.guide', activeMatch: PATH_MATCH },
   { path: '/contact', labelKey: 'common.nav.contact', activeMatch: PATH_MATCH },
 ];
