@@ -39,10 +39,10 @@
       "en": "English"
     },
     "footer": {
-      "tagline": "Model kits, figures and action figures."
+      "tagline": "Model kits, figures and action figures.",
+      "contact": "Contact"
     },
     "messages": {
-      "comingSoon": "This page is under construction.",
       "linkCopied": "Link copied"
     },
     "imageViewer": {
@@ -51,6 +51,11 @@
       "previous": "Previous image",
       "next": "Next image",
       "failed": "Could not load the image"
+    },
+    "contact": {
+      "zalo": "Zalo",
+      "phone": "Phone",
+      "facebook": "Facebook"
     }
   },
   "product": {
@@ -149,18 +154,38 @@
     }
   },
   "contact": {
+    "linkHint": "Copy the product link and paste it into the chat, so Horizon knows which item you mean.",
     "zalo": "Chat on Zalo",
     "facebook": "Message on Facebook",
     "phone": "Call {{phone}}",
     "meta": {
       "title": "Contact",
       "description": "Contact Horizon by Zalo, Facebook or phone."
+    },
+    "page": {
+      "intro": "You cannot order on this website yet. Pick a channel below to ask, buy or pre-order.",
+      "tip": "Include the product link in your message. Every product page has a “Copy link” button.",
+      "zaloText": "Send a message to ask, buy or pre-order.",
+      "phoneText": "Call Horizon directly.",
+      "facebookText": "Send a message to the Facebook page of Horizon."
     }
   },
   "home": {
     "meta": {
-      "title": "Home",
+      "title": "Model kits, figures and action figures",
       "description": "Horizon showcases model kits, figures and action figures from Bandai, Kotobukiya and more."
+    },
+    "banner": {
+      "title": "Model kits, figures and action figures",
+      "text": "See photos, prices and availability of every item, then message Horizon to buy or pre-order."
+    },
+    "list": {
+      "newest": "New products",
+      "newestText": "The latest additions.",
+      "featured": "Featured products",
+      "featuredText": "Picked by Horizon.",
+      "loading": "Loading products...",
+      "showAll": "Show all products"
     }
   }
 }

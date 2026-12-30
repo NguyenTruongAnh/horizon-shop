@@ -1,11 +1,12 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { Component, inject } from '@angular/core';
-import { LucideMessageCircle, LucidePhone, LucideSend, LucideX } from '@lucide/angular';
+import { LucideMessageCircle, LucidePhone, LucideX } from '@lucide/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { CopyLinkComponent } from '../../../../shared/components/copy-link/copy-link.component';
+import { FacebookIconComponent } from '../../../../shared/components/facebook-icon/facebook-icon.component';
 import { ProductImageComponent } from '../../../../shared/components/product-image/product-image.component';
-import { CONTACT } from '../../config/contact.config';
+import { CONTACT } from '../../../../core/config/contact.config';
 
 export interface ContactDialogData {
   headingKey: string;
@@ -26,9 +27,9 @@ export interface ContactDialogData {
   selector: 'app-contact-dialog',
   imports: [
     CopyLinkComponent,
+    FacebookIconComponent,
     LucideMessageCircle,
     LucidePhone,
-    LucideSend,
     LucideX,
     ProductImageComponent,
     TranslocoPipe,

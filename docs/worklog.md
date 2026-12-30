@@ -42,9 +42,17 @@ remaining steps are in docs/FE/plan.md.
 - Split the related products and the loading skeleton out of the detail page, which was
   close to the 8 kB CSS limit.
 - Merged feat/product-detail into main.
+- Step 9, on feat/home-contact: home page (banner with our own drawing, 6 newest and
+  6 featured products), contact page, contact channels in the footer. Contact details stay
+  placeholders for now.
+- Review of all pages, first fixes: the contact dialog asks to copy the product link
+  first, price slider, filters applied together with a button, no product in both home lists, a link to all products beside each
+  list, longer names on cards, a Facebook icon. The catalog menu no longer opens or
+  closes by itself while filtering. Decided not to do for now: looser search, trust
+  information, pre-order date and deposit.
 
-Next: step 9 of docs/FE/plan.md (home and contact pages, footer). Waiting for the owner: the
-real phone, Zalo and Facebook links (features/contact/config/contact.config.ts).
+Next: step 10 of docs/FE/plan.md (core/auth). Waiting for the owner: the
+real phone, Zalo and Facebook links (core/config/contact.config.ts).
 
 ## 2026-12-29
 - Wrote the project docs: business rules, frontend rules, git rules, API

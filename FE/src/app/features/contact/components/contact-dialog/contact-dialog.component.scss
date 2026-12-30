@@ -62,6 +62,15 @@
   font-weight: 700;
 }
 
+// Before the channels: they open an empty chat, so the visitor has to paste the link.
+.contact-dialog__link {
+  margin-bottom: var(--space-12);
+  padding: var(--space-8) var(--space-12) 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  font-size: var(--font-size-sm);
+}
+
 .contact-dialog__main {
   @include primary-button;
 
@@ -88,10 +97,6 @@
   color: var(--color-text);
   font-weight: var(--font-weight-bold);
   text-decoration: none;
-}
-
-.contact-dialog__copy {
-  margin-top: var(--space-12);
 }
 
 @keyframes contact-dialog-in {

@@ -18,7 +18,9 @@
   the safe area, and stop before the footer. The price is not repeated above.
 - Detail page from 1024px: the image column always keeps room for the thumbnails, so
   the text does not move when the product arrives.
-- Related products: 2 columns on phones, 4 small cards in a row from about 730px.
+- Related products (product-grid): 2 columns on phones, 4 small cards in a row from about 730px.
+- Home lists (product-grid with oneRow), six products each: 2 columns on phones, 3 from
+  640px, then one row: 4 cards from 768px (the last two are hidden), 6 from 1280px.
 
 ## Loading
 - Skeletons at once; after 500ms also the loading indicator (style.md).

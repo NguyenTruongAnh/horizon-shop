@@ -13,5 +13,22 @@
     <nav [attr.aria-label]="'common.nav.footer' | transloco">
       <app-nav-links variant="footer" />
     </nav>
+    <ul class="footer__contact" [attr.aria-label]="'common.footer.contact' | transloco">
+      <li>
+        <a class="footer__channel" [href]="contact.zaloUrl" target="_blank" rel="noopener">
+          <svg lucideMessageCircle aria-hidden="true"></svg>{{ 'common.contact.zalo' | transloco }}
+        </a>
+      </li>
+      <li>
+        <a class="footer__channel" [href]="contact.facebookUrl" target="_blank" rel="noopener">
+          <app-facebook-icon />{{ 'common.contact.facebook' | transloco }}
+        </a>
+      </li>
+      <li>
+        <a class="footer__channel" [href]="'tel:' + contact.phone">
+          <svg lucidePhone aria-hidden="true"></svg>{{ contact.phoneLabel }}
+        </a>
+      </li>
+    </ul>
   </div>
 </footer>

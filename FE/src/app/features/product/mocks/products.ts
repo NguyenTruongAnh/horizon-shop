@@ -189,6 +189,7 @@ const MOCK_PRODUCTS: readonly MockProduct[] = [
     scale: '1/7',
     status: 'in_stock',
     createdAt: toDate('2026-11-30'),
+    isFeatured: true,
   },
   {
     slug: 'asuna-kotobukiya',
@@ -250,6 +251,7 @@ const MOCK_PRODUCTS: readonly MockProduct[] = [
     series: MAFEX,
     status: 'pre_order',
     createdAt: toDate('2026-11-11'),
+    isFeatured: true,
   },
   {
     slug: 'revoltech-danboard',

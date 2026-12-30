@@ -1,4 +1,44 @@
-<section class="page">
-  <h1>{{ 'home.meta.title' | transloco }}</h1>
-  <p>{{ 'common.messages.comingSoon' | transloco }}</p>
-</section>
+<app-home-banner />
+<div class="home-page">
+  @if (hasFailed()) {
+    <div class="home-page__section">
+      <app-state-message [heading]="'common.errors.loadFailed' | transloco">
+        <svg lucideTriangleAlert icon aria-hidden="true"></svg>
+        <button type="button" class="home-page__retry" (click)="listsResource.reload()">
+          {{ 'common.actions.retry' | transloco }}
+        </button>
+      </app-state-message>
+    </div>
+  } @else {
+    @if (listsResource.isLoading()) {
+      <p class="home-page__loading-text" role="status">{{ 'home.list.loading' | transloco }}</p>
+      <div class="home-page__loading">
+        <app-loading-indicator
+          class="home-page__loading-indicator"
+          [label]="'home.list.loading' | transloco"
+        />
+      </div>
+    }
+    @for (section of sections(); track section.id) {
+      <div [class]="'home-page__band home-page__band--' + section.id">
+        <section class="home-page__section" [attr.aria-labelledby]="section.id + '-heading'">
+          <div class="home-page__intro">
+            <h2 class="home-page__heading" [id]="section.id + '-heading'">
+              {{ section.headingKey | transloco }}
+            </h2>
+            <p class="home-page__text">{{ section.textKey | transloco }}</p>
+            <a class="home-page__all" routerLink="/products">{{
+              'home.list.showAll' | transloco
+            }}</a>
+          </div>
+          <app-product-grid
+            oneRow
+            [products]="section.products"
+            [skeletonCount]="skeletonCount"
+            (contact)="contact.open($event)"
+          />
+        </section>
+      </div>
+    }
+  }
+</div>

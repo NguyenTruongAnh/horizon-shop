@@ -38,8 +38,16 @@ How to apply it to the next screens:
   and panel-tab); a longer description uses two columns from 1024px. One solid buy
   button in the status color, as wide as the specs.
 - Dialogs and drawers: surface panel, heading in Saira, actions as parts.
-- Section titles (home): a tag-like dark square before the title is allowed; do
-  not number sections.
+- Home banner: primary fill, white button, and our own drawing of a runner
+  (public/images/home-banner.svg). It is the only decorative runner of the page.
+- Section titles (home): a small dark slanted tag before the title; do not number
+  sections.
+- The featured products of the home page lie on a cutting mat: a primary-soft panel with
+  a thin grid and rulers, so they do not merge with the new products above. Use the mat
+  once per page and keep its lines faint. Never put a dark band in a page: the sticky
+  header disappears into it. Each list has one line that says what is in it and a
+  link to all products.
+- Contact page: one plain card per channel; only the Zalo button is solid.
 
 Tokens live in src/styles/_tokens.scss. Components use variables, never hex codes.
 
@@ -123,7 +131,7 @@ Tokens live in src/styles/_tokens.scss. Components use variables, never hex code
   sits above it and hides no faces.
 - Badge at the bottom right of the 4:5 image, for pre_order only; in_stock has
   none (hasCardBadge in config/product-status.ts).
-- Order: image, brand in caps and scale, name (max 2 lines), price, button.
+- Order: image, brand in caps and scale, name (2 lines, 3 at most), price, button.
 - Button focus: a ring drawn inward in the color of its text.
 - The product name is a link stretched over the card; the buy button sits above
   it as a sibling. Never nest a button inside a link.

@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 
-export type ApiParams = Record<string, string | number | readonly string[]>;
+export type ApiParams = Record<string, string | number | boolean | readonly string[]>;
 
 /** The only class that uses HttpClient. Paths start with a slash: get('/products'). */
 @Injectable({ providedIn: 'root' })

@@ -1,0 +1,52 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // Up to four small cards in a row, also when there are fewer: they must not
+  // compete with the product above.
+  @include from-tablet {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+
+  @include from-desktop {
+    gap: var(--space-16);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+// Made for six products: 2 x 3 on a phone, 3 x 2 on a small tablet, then one row
+// of four, or of all six on a wide screen.
+.product-grid--one-row {
+  @include from-tablet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (min-width: 768px) and (max-width: 1279.98px) {
+    > :nth-child(n + 5) {
+      display: none;
+    }
+  }
+
+  @include from-wide {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.product-grid__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}

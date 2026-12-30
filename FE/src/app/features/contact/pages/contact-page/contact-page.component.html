@@ -1,4 +1,38 @@
-<section class="page">
-  <h1>{{ 'contact.meta.title' | transloco }}</h1>
-  <p>{{ 'common.messages.comingSoon' | transloco }}</p>
-</section>
+<div class="page contact-page">
+  <div class="contact-page__intro">
+    <h1>{{ 'contact.meta.title' | transloco }}</h1>
+    <p>{{ 'contact.page.intro' | transloco }}</p>
+  </div>
+  <ul class="contact-page__channels">
+    <li class="contact-page__channel contact-page__channel--main">
+      <span class="contact-page__icon"><svg lucideMessageCircle aria-hidden="true"></svg></span>
+      <h2 class="contact-page__name">{{ 'common.contact.zalo' | transloco }}</h2>
+      <p class="contact-page__text">{{ 'contact.page.zaloText' | transloco }}</p>
+      <a class="contact-page__action" [href]="contact.zaloUrl" target="_blank" rel="noopener">{{
+        'contact.zalo' | transloco
+      }}</a>
+    </li>
+    <li class="contact-page__channel">
+      <span class="contact-page__icon"><svg lucidePhone aria-hidden="true"></svg></span>
+      <h2 class="contact-page__name">{{ 'common.contact.phone' | transloco }}</h2>
+      <p class="contact-page__text">{{ 'contact.page.phoneText' | transloco }}</p>
+      <a class="contact-page__action" [href]="'tel:' + contact.phone">{{
+        'contact.phone' | transloco: { phone: contact.phoneLabel }
+      }}</a>
+    </li>
+    <li class="contact-page__channel">
+      <span class="contact-page__icon"><app-facebook-icon /></span>
+      <h2 class="contact-page__name">{{ 'common.contact.facebook' | transloco }}</h2>
+      <p class="contact-page__text">{{ 'contact.page.facebookText' | transloco }}</p>
+      <a class="contact-page__action" [href]="contact.facebookUrl" target="_blank" rel="noopener">{{
+        'contact.facebook' | transloco
+      }}</a>
+    </li>
+  </ul>
+  <div class="contact-page__tip">
+    <p>{{ 'contact.page.tip' | transloco }}</p>
+    <a class="contact-page__products" routerLink="/products">{{
+      'common.actions.viewProducts' | transloco
+    }}</a>
+  </div>
+</div>

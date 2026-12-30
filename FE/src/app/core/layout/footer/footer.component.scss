@@ -27,3 +27,34 @@
   margin-top: var(--space-12);
   font-size: var(--font-size-sm);
 }
+
+.footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__channel {
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: center;
+  min-height: var(--control-height);
+  color: inherit;
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  white-space: nowrap;
+
+  svg,
+  app-facebook-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  @include hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Rails -->
+  <g stroke="#93b4ff" stroke-width="10">
+    <rect x="8" y="8" width="624" height="424" rx="16"/>
+    <path d="M208 8V432M432 8V432M8 216H208M432 240H632"/>
+  </g>
+  <!-- Gates -->
+  <g stroke="#93b4ff" stroke-width="8" stroke-linecap="butt">
+    <path d="M108 12V44M108 178V212M12 112H46M170 112H204"/>
+    <path d="M60 220V250M156 220V250M60 396V428M156 396V428"/>
+    <path d="M320 12V40M212 112H236M404 112H428M212 330H238M402 330H428M276 408V428M364 408V428"/>
+    <path d="M532 244V268M436 336H462M602 336H628M532 404V428"/>
+  </g>
+  <g stroke="#101828" stroke-width="5">
+    <!-- Head -->
+    <path fill="#fff" d="M66 92 84 58h48l18 34v46l-20 32H86l-20-32z"/>
+    <path fill="#d0d5dd" d="M46 96h20v38H46zM150 96h20v38h-20z"/>
+    <path fill="#101828" d="M74 98h68v24l-22 8H96l-22-8z"/>
+    <path stroke="#7cc4ff" stroke-width="7" d="M84 110h14M118 110h14"/>
+    <path fill="#3b82f6" d="M96 44h24v32l-12 10-12-10z"/>
+    <path d="M96 148h24M98 158h20"/>
+    <!-- Arms -->
+    <g id="arm">
+      <path fill="#3b82f6" d="M34 250h52v40l-10 10H44l-10-10z"/>
+      <path fill="#d0d5dd" d="M46 300h28v18H46z"/>
+      <path fill="#fff" d="M38 318h44l4 44H34z"/>
+      <path fill="#475467" d="M42 362h36v34H42z"/>
+      <path d="M54 380v16M66 380v16M46 334h28"/>
+    </g>
+    <use href="#arm" x="96"/>
+    <!-- Body -->
+    <path fill="#fff" d="M236 62 268 40h104l32 22v58l-34 34H270l-34-34z"/>
+    <path fill="#3b82f6" d="M282 40h76l-12 52h-52z"/>
+    <path fill="#ffffff" d="M300 104h40l-8 24h-24z"/>
+    <path fill="#101828" d="M248 78h30v26h-30zM362 78h30v26h-30z"/>
+    <path stroke="#98a2b3" stroke-width="4" d="M254 87h18M254 96h18M368 87h18M368 96h18"/>
+    <path fill="#d0d5dd" d="M284 154h72v28l-16 14h-40l-16-14z"/>
+    <path d="M296 168h48"/>
+    <!-- Legs -->
+    <g id="leg">
+      <path fill="#d0d5dd" d="M256 226h42v40h-42z"/>
+      <path fill="#fff" d="M246 266h58l6 88h-66z"/>
+      <path fill="#3b82f6" d="M258 256h36l4 34-22 14-22-14z"/>
+      <path fill="#475467" d="M250 354h52v18h-52z"/>
+      <path fill="#fff" d="M242 372h66v36h-74v-18z"/>
+      <path d="M260 322h32M260 334h32"/>
+    </g>
+    <use href="#leg" transform="matrix(-1 0 0 1 640 0)"/>
+    <!-- Thrusters -->
+    <path fill="#fff" d="M478 268h108l16 34v44l-28 30h-84l-28-30v-44z"/>
+    <path fill="#3b82f6" d="M514 268h36v62l-18 14-18-14z"/>
+    <path fill="#475467" d="M472 372h40l8 32h-56zM552 372h40l8 32h-56z"/>
+    <path d="M476 304h24M564 304h24M476 316h24M564 316h24"/>
+  </g>
+  <!-- Shield, just cut from its rail -->
+  <path stroke="#d92d20" stroke-width="8" stroke-linecap="butt" d="M532 12v12M436 124h12M616 124h12M532 224v12"/>
+  <g stroke="#101828" stroke-width="5" transform="rotate(9 532 124)">
+    <path fill="#fff" d="M482 40h100l16 28v72l-66 70-66-70V68z"/>
+    <path fill="#d92d20" d="M500 62h64l10 16v52l-42 46-42-46V78z"/>
+    <path fill="#fff" d="M504 82l28 24 28-24v22l-28 24-28-24zM510 118l22 19 22-19v18l-22 24-22-24z"/>
+  </g>
+</svg>

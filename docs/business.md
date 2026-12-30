@@ -60,7 +60,9 @@ Vietnamese text shown below; the code uses translation keys.
 
 ## Listing
 - Page size 12. Sort: newest (default), price ascending, price descending.
-- Home: 8 newest; up to 8 featured.
+- Home: 6 newest; up to 6 featured, newest first, without the ones already among the
+  newest. A list without products is hidden. New means the latest createdAt, with no age
+  limit; featured is chosen by the shop (isFeatured). Sold-out products can be in both.
 - Search matches product name, brand and series; ignores case and Vietnamese
   accents. Every word must match.
 - Related products: same series first, then same category; exclude the current
@@ -68,11 +70,13 @@ Vietnamese text shown below; the code uses translation keys.
 
 ## Contact
 - Zalo (https://zalo.me/<phone>), Facebook (page or Messenger link), phone (tel:).
-- Values live in one config file, never in components. TODO: real values.
+- Values live in one config file (FE/src/app/core/config/contact.config.ts), never in
+  components. They are placeholders. TODO (owner): real values before going live.
 - The dialog heading follows the status: contact to buy, contact to pre-order, or ask
   about restock.
 - The dialog shows the image, status, name and price of the product, the phone number and a
-  "copy link" action. Zalo is the main button.
+  "copy link" action. Zalo is the main button. The copy action comes before the channels
+  and says why: a chat opens empty, so the visitor pastes the link.
 
 ## Navigation and home
 - Header menu: Home, Products, Contact. No brand or series shortcuts there.
@@ -91,7 +95,7 @@ Vietnamese text shown below; the code uses translation keys.
   are being used.
 - Header search opens /products?q=... and keeps showing the search text.
 - Home banner: one static image and a link to /products.
-- /contact: the three contact channels.
+- /contact: the three contact channels, Zalo first. The footer has them too.
 
 ## Filters
 - category, brand, series, grade, status, price. Each but the price accepts several

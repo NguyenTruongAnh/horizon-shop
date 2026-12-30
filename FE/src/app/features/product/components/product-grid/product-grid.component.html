@@ -1,0 +1,15 @@
+@if (products(); as items) {
+  <ul class="product-grid" [class.product-grid--one-row]="oneRow()">
+    @for (product of items; track product.id) {
+      <li class="product-grid__item">
+        <app-product-card [product]="product" (contact)="contact.emit($event)" />
+      </li>
+    }
+  </ul>
+} @else {
+  <div class="product-grid" [class.product-grid--one-row]="oneRow()">
+    @for (item of skeletons(); track item) {
+      <app-product-card-skeleton />
+    }
+  </div>
+}

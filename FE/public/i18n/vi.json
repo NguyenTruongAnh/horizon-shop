@@ -39,10 +39,10 @@
       "en": "English"
     },
     "footer": {
-      "tagline": "Mô hình lắp ráp, figure và action figure."
+      "tagline": "Mô hình lắp ráp, figure và action figure.",
+      "contact": "Liên hệ"
     },
     "messages": {
-      "comingSoon": "Nội dung trang này đang được xây dựng.",
       "linkCopied": "Đã sao chép link"
     },
     "imageViewer": {
@@ -51,6 +51,11 @@
       "previous": "Ảnh trước",
       "next": "Ảnh sau",
       "failed": "Không tải được ảnh"
+    },
+    "contact": {
+      "zalo": "Zalo",
+      "phone": "Điện thoại",
+      "facebook": "Facebook"
     }
   },
   "product": {
@@ -149,18 +154,38 @@
     }
   },
   "contact": {
+    "linkHint": "Sao chép link sản phẩm rồi dán vào khung chat, để Horizon biết bạn hỏi mẫu nào.",
     "zalo": "Chat qua Zalo",
     "facebook": "Nhắn qua Facebook",
     "phone": "Gọi {{phone}}",
     "meta": {
       "title": "Liên hệ",
       "description": "Liên hệ Horizon qua Zalo, Facebook hoặc điện thoại."
+    },
+    "page": {
+      "intro": "Hiện chưa đặt mua được ngay trên web. Hãy chọn một kênh bên dưới để hỏi hàng, mua hoặc đặt trước.",
+      "tip": "Khi nhắn, hãy gửi kèm link sản phẩm. Mỗi trang sản phẩm đều có nút “Sao chép link”.",
+      "zaloText": "Nhắn tin để hỏi hàng, mua hoặc đặt trước.",
+      "phoneText": "Gọi trực tiếp cho Horizon.",
+      "facebookText": "Nhắn tin qua trang Facebook của Horizon."
     }
   },
   "home": {
     "meta": {
-      "title": "Trang chủ",
+      "title": "Mô hình lắp ráp, figure và action figure",
       "description": "Horizon giới thiệu mô hình lắp ráp, figure và action figure từ Bandai, Kotobukiya và nhiều hãng khác."
+    },
+    "banner": {
+      "title": "Mô hình lắp ráp, figure và action figure",
+      "text": "Xem ảnh, giá và tình trạng hàng của từng mẫu, rồi nhắn cho Horizon để mua hoặc đặt trước."
+    },
+    "list": {
+      "newest": "Sản phẩm mới",
+      "newestText": "Những mẫu vừa được thêm gần đây.",
+      "featured": "Sản phẩm nổi bật",
+      "featuredText": "Những mẫu được Horizon chọn giới thiệu.",
+      "loading": "Đang tải sản phẩm...",
+      "showAll": "Xem tất cả sản phẩm"
     }
   }
 }

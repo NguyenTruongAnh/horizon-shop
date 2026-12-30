@@ -1,10 +1,15 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, catchError, of, throwError } from 'rxjs';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
 
-import { ApiService } from '../../../core/api/api.service';
+import { ApiParams, ApiService } from '../../../core/api/api.service';
 import { PagedResult } from '../../../core/api/paged-result.model';
-import { PAGE_SIZE, ProductFilterOptions, ProductListQuery } from '../models/product-list.model';
+import {
+  DEFAULT_SORT,
+  PAGE_SIZE,
+  ProductFilterOptions,
+  ProductListQuery,
+} from '../models/product-list.model';
 import { Product } from '../models/product.model';
 
 @Injectable({ providedIn: 'root' })
@@ -13,6 +18,15 @@ export class ProductApi {
 
   getProducts(query: ProductListQuery): Observable<PagedResult<Product>> {
     return this.api.get('/products', { ...query, pageSize: PAGE_SIZE });
+  }
+
+  getNewestProducts(count: number): Observable<readonly Product[]> {
+    return this.getFirstProducts({ sort: DEFAULT_SORT, pageSize: count });
+  }
+
+  /** Newest first. */
+  getFeaturedProducts(count: number): Observable<readonly Product[]> {
+    return this.getFirstProducts({ featured: true, sort: DEFAULT_SORT, pageSize: count });
   }
 
   /** Null when no product has this slug. */
@@ -30,6 +44,10 @@ export class ProductApi {
 
   getFilterOptions(): Observable<ProductFilterOptions> {
     return this.api.get('/product-filters');
+  }
+
+  private getFirstProducts(params: ApiParams): Observable<readonly Product[]> {
+    return this.api.get<PagedResult<Product>>('/products', params).pipe(map(({ items }) => items));
   }
 }
 

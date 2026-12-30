@@ -22,5 +22,9 @@ export class ProductCardComponent {
   readonly contact = output<Product>();
 
   protected readonly language = inject(PreferencesService).language;
+  /** May break after a dot between words, as in Portrait.Of.Pirates (zero-width space). */
+  protected readonly name = computed(() =>
+    this.product().name.replace(/(?<=\p{L}{2})\.(?=\p{L}{3})/gu, '.\u200b'),
+  );
   protected readonly status = computed(() => PRODUCT_STATUS_CONFIG[this.product().status]);
 }

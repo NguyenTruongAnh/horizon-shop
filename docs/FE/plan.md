@@ -16,6 +16,6 @@ Commit only when the owner asks (docs/git.md).
 6. (done) Product card and contact dialog.
 7. (done) Product list page.
 8. (done) Product detail page, canonical URL and Open Graph tags.
-9. Home and contact pages.
+9. (done) Home and contact pages, contact channels in the footer.
 10. core/auth: guards, permission directive, auth and error interceptors.
 11. Playwright flows, accessibility and performance check on the mock build.

@@ -114,16 +114,16 @@
 .product-card__name {
   display: -webkit-box;
   overflow: hidden;
-  // Always two lines high, so prices line up across a row.
+  // At least two lines; the price sits at the bottom, so prices line up across a row.
   min-height: 2.8em;
   margin-block: var(--space-4) var(--space-8);
   font-family: var(--font-body);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
   line-height: 1.4;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
 
   @include from-tablet {
     font-size: var(--font-size-md);

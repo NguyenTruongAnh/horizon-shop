@@ -1,0 +1,19 @@
+<section class="home-banner">
+  <div class="home-banner__inner">
+    <div class="home-banner__content">
+      <h1 class="home-banner__title">{{ 'home.banner.title' | transloco }}</h1>
+      <p class="home-banner__text">{{ 'home.banner.text' | transloco }}</p>
+      <a class="home-banner__link" routerLink="/products">{{
+        'common.actions.viewProducts' | transloco
+      }}</a>
+    </div>
+    <img
+      class="home-banner__image"
+      ngSrc="/images/home-banner.svg"
+      alt=""
+      width="640"
+      height="440"
+      priority
+    />
+  </div>
+</section>

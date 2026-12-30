@@ -12,11 +12,13 @@ export function searchProducts(
 ): PagedResult<Product> {
   const wanted = knownFilterValues(products, params);
   const priceRange = parsePriceRange(params.get('price') ?? undefined);
+  const isFeaturedOnly = params.get('featured') === 'true';
   const matches = products.filter(
     (product) =>
       matchesFilters(product, wanted) &&
       isInRange(product.price, priceRange) &&
-      matchesSearch(product, params.get('q') ?? ''),
+      matchesSearch(product, params.get('q') ?? '') &&
+      (product.isFeatured || !isFeaturedOnly),
   );
   const sorted = sortProducts(matches, params.get('sort'));
 

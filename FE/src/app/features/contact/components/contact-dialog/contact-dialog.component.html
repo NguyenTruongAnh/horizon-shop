@@ -19,6 +19,10 @@
     <p class="contact-dialog__price">{{ data.price }}</p>
   </div>
 </div>
+<div class="contact-dialog__link">
+  <p>{{ 'contact.linkHint' | transloco }}</p>
+  <app-copy-link [path]="data.productPath" />
+</div>
 <a class="contact-dialog__main" [href]="contact.zaloUrl" target="_blank" rel="noopener">
   <svg lucideMessageCircle aria-hidden="true"></svg>{{ 'contact.zalo' | transloco }}
 </a>
@@ -31,8 +35,7 @@
   </li>
   <li>
     <a class="contact-dialog__channel" [href]="contact.facebookUrl" target="_blank" rel="noopener">
-      <svg lucideSend aria-hidden="true"></svg>{{ 'contact.facebook' | transloco }}
+      <app-facebook-icon />{{ 'contact.facebook' | transloco }}
     </a>
   </li>
 </ul>
-<app-copy-link class="contact-dialog__copy" [path]="data.productPath" />

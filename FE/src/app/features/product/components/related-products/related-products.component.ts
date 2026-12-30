@@ -2,12 +2,12 @@ import { Component, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { Product } from '../../models/product.model';
-import { ProductCardComponent } from '../product-card/product-card.component';
+import { ProductGridComponent } from '../product-grid/product-grid.component';
 
 /** Small cards of similar products, below the product itself. */
 @Component({
   selector: 'app-related-products',
-  imports: [ProductCardComponent, TranslocoPipe],
+  imports: [ProductGridComponent, TranslocoPipe],
   templateUrl: './related-products.component.html',
   styleUrl: './related-products.component.scss',
 })

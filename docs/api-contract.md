@@ -14,6 +14,7 @@ Product fields and their meaning: docs/business.md.
 - Unknown filter values are ignored, not an error: brand=nope alone returns every
   product. /product-filters lists every value the API knows, also those without
   products now, so the frontend can tell which ones are ignored.
+- featured=true returns only featured products (home page).
 - sort: newest (default), price_asc, price_desc.
 - A page past the end returns the last page; the page field says which one.
 - Endpoints: GET /products -> PagedResult<Product>;

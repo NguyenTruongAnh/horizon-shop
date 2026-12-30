@@ -22,7 +22,7 @@
       }
     </p>
     <h2 class="product-card__name">
-      <a class="product-card__link" [routerLink]="['/products', item.slug]">{{ item.name }}</a>
+      <a class="product-card__link" [routerLink]="['/products', item.slug]">{{ name() }}</a>
     </h2>
     <p class="product-card__price">{{ item.price | price: language() }}</p>
     <button

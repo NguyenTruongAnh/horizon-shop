@@ -1,10 +1,4 @@
 <section class="related-products" aria-labelledby="related-heading">
   <h2 id="related-heading">{{ 'product.detail.related' | transloco }}</h2>
-  <ul class="related-products__grid">
-    @for (other of products(); track other.id) {
-      <li class="related-products__grid-item">
-        <app-product-card [product]="other" (contact)="contact.emit($event)" />
-      </li>
-    }
-  </ul>
+  <app-product-grid [products]="products()" (contact)="contact.emit($event)" />
 </section>

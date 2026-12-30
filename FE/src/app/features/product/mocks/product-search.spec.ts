@@ -27,6 +27,15 @@ describe('product mock data', () => {
     expect(totalCount).toBe(30);
   });
 
+  it('returns only featured products on request, newest first', () => {
+    const { items } = search('featured=true&pageSize=8');
+
+    expect(items.length).toBeGreaterThan(0);
+    expect(items.every((product) => product.isFeatured)).toBe(true);
+    const dates = items.map((product) => product.createdAt);
+    expect(dates).toEqual([...dates].sort().reverse());
+  });
+
   it('accepts any value within a filter and combines the filters', () => {
     const { items } = search('grade=hg&grade=rg&status=sold_out');
 
