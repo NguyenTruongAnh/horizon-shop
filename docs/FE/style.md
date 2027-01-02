@@ -59,8 +59,10 @@ How to apply it to the next screens:
   line, with a picture on each half. Do not link them with plain text only.
 - Manufacturers page: simple and quiet, by the owner's choice: no shelf, boxes or 3D. The names
   are a runner-list like the catalog menu, beside one 4:5 photo of the newest product and a
-  short text with thin dividers. On a phone the name comes before the photo, which is
-  square there. Without a photo a drawing of the kind takes its place. Makers the shop does not carry have a drawing of what they are known for.
+  short text with thin dividers. Below the desktop width every brand is a row with a small
+  photo that opens below its own name; all are closed at first. No select and no row to swipe.
+  Without a photo a drawing of the kind takes its place. Makers the shop does not carry have a
+  drawing of what they are known for.
 - Contact page: one plain card per channel; only the Zalo button is solid.
 
 Tokens live in src/styles/_tokens.scss. Components use variables, never hex codes.

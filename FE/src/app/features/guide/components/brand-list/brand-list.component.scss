@@ -1,0 +1,164 @@
+@use 'mixins' as *;
+
+:host {
+  position: relative;
+  display: block;
+  // The component moves the page itself when a brand opens.
+  overflow-anchor: none;
+
+  @include from-desktop {
+    display: grid;
+    // The last row takes the height that the names do not need.
+    grid-template-rows: repeat(var(--brand-count), auto) 1fr;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--space-8) var(--space-48);
+  }
+
+  // The rail of the runner, as long as the names.
+  &::before {
+    @include from-desktop {
+      position: absolute;
+      inset: 0 auto 0 0;
+      grid-row: 1 / -2;
+      grid-column: 1;
+      width: var(--rail-width);
+      border-radius: 2px;
+      background: var(--color-rail);
+      content: '';
+    }
+  }
+}
+
+.brand-list__brand {
+  border-bottom: 1px solid var(--color-border);
+
+  &:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+
+  @include from-desktop {
+    display: contents;
+  }
+}
+
+.brand-list__heading {
+  scroll-margin-top: var(--header-height);
+
+  @include from-desktop {
+    grid-column: 1;
+    padding-left: 20px;
+  }
+}
+
+.brand-list__button {
+  display: grid;
+  grid-template:
+    'name photo icon' auto
+    'kind photo icon' auto
+    / minmax(0, 1fr) 72px 20px;
+  column-gap: var(--space-16);
+  width: 100%;
+  padding: var(--space-12) 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+
+  @include from-desktop {
+    @include runner-list-part;
+
+    padding-block: 0;
+  }
+
+  .brand-list__brand--selected & {
+    @include from-desktop {
+      @include part-selected;
+
+      &::before {
+        background: var(--color-cut);
+        transform: scaleX(0.4);
+      }
+    }
+  }
+}
+
+.brand-list__name {
+  grid-area: name;
+  align-self: end;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  transition: color var(--duration-fast) ease-out;
+
+  @include from-desktop {
+    align-self: center;
+    font-family: var(--font-body);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.brand-list__kind {
+  grid-area: kind;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.brand-list__photo {
+  grid-area: photo;
+  aspect-ratio: 1;
+  transition: opacity var(--duration-fast) ease-out;
+}
+
+.brand-list__icon {
+  grid-area: icon;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-muted);
+  transition: transform var(--duration-fast) ease-out;
+}
+
+.brand-list__kind,
+.brand-list__photo,
+.brand-list__icon {
+  @include from-desktop {
+    display: none;
+  }
+}
+
+.brand-list__profile {
+  display: none;
+  padding-block: var(--space-4) var(--space-32);
+
+  @include from-desktop {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    padding-block: 0;
+  }
+}
+
+.brand-list__brand--open {
+  .brand-list__profile {
+    display: grid;
+  }
+
+  .brand-list__icon {
+    transform: rotate(180deg);
+  }
+
+  // The same photo is large below.
+  .brand-list__photo {
+    opacity: 0;
+  }
+}
+
+// Also before the page is interactive.
+.brand-list__brand--selected .brand-list__profile {
+  @include from-desktop {
+    display: grid;
+  }
+}

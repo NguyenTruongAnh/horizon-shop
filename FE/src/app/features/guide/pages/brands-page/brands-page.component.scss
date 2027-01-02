@@ -14,18 +14,6 @@
   max-width: 72ch;
 }
 
-.brands-page__makers {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-32);
-
-  @include from-desktop {
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: var(--space-48);
-    align-items: start;
-  }
-}
-
 .brands-page__heading {
   @include section-heading;
 

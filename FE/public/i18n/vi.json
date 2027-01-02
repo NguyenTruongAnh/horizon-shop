@@ -384,7 +384,6 @@
       "lines": "Dòng nổi bật",
       "alsoMakes": "Ngoài ra còn làm",
       "products": "Xem sản phẩm của {{ brand }}",
-      "choose": "Chọn một hãng",
       "inPhoto": "Trong ảnh: {{ product }}"
     },
     "modelKits": {

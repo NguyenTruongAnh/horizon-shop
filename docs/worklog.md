@@ -9,11 +9,14 @@ remaining steps are in docs/FE/plan.md.
     building manual, and three ways to start at the end. Our own drawings.
   - Manufacturers: a plain list of names, one photo and a short text. The owner turned down a
     shelf of 3D boxes: simple and quiet fits the site better.
+    On phones and tablets every brand is a row with a photo that opens below its own name;
+    the owner turned down a select and a row of buttons to swipe.
   - The same switch on top of both pages, instead of a text link.
 - Review of both pages with /review-ui, all 10 points fixed. Tests, lint, format and build
   pass; looked at in a browser at 360, 768 and 1280px, in Vietnamese and English.
 - Not checked: keyboard use, a slow network, a real phone. The initial bundle is 5 kB over
   its 500 kB warning.
+- Merged feat/guide-redesign into main.
 
 Next: the owner decides between steps 10 and 11, which are on hold.
 Waiting for the owner: the real phone, Zalo and Facebook links (core/config/contact.config.ts).

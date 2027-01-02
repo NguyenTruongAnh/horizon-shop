@@ -1,0 +1,11 @@
+@if (shownPhoto(); as photo) {
+  <app-product-image
+    class="brand-photo__photo"
+    alt=""
+    [sizes]="sizes()"
+    [src]="photo.imageUrl"
+    (broken)="shownPhoto.set(null)"
+  />
+} @else if (shownPhoto() === null) {
+  <img class="brand-photo__drawing" alt="" width="160" height="120" [ngSrc]="drawingUrl()" />
+}

@@ -1,0 +1,34 @@
+<!-- Every brand is in the page, so search engines can read it. -->
+@for (brand of brands(); track brand.slug) {
+  <article
+    class="brand-list__brand"
+    [class.brand-list__brand--open]="isExpanded(brand)"
+    [class.brand-list__brand--selected]="brand === selected()"
+  >
+    <h2 class="brand-list__heading" #heading>
+      <button
+        class="brand-list__button"
+        type="button"
+        [attr.aria-controls]="'brand-' + brand.slug"
+        [attr.aria-expanded]="isExpanded(brand)"
+        (click)="choose(brand, heading)"
+      >
+        <span class="brand-list__name">{{ brand.name }}</span>
+        <span class="brand-list__kind">{{ brand.kindKey | transloco }}</span>
+        <app-brand-photo
+          class="brand-list__photo"
+          sizes="20vw"
+          [brand]="brand"
+          [photo]="photos()?.get(brand.slug)"
+        />
+        <svg lucideChevronDown class="brand-list__icon" aria-hidden="true"></svg>
+      </button>
+    </h2>
+    <app-brand-profile
+      class="brand-list__profile"
+      [brand]="brand"
+      [id]="'brand-' + brand.slug"
+      [photo]="photos()?.get(brand.slug)"
+    />
+  </article>
+}

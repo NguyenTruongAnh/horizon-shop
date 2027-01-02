@@ -1,0 +1,25 @@
+// Its parent gives it a size, so nothing moves when the photo arrives.
+:host {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+}
+
+.brand-photo__drawing {
+  width: 60%;
+  height: auto;
+}
+
+.brand-photo__photo {
+  place-self: stretch;
+  aspect-ratio: auto;
+  animation: photo-appear var(--duration-slow) ease-out;
+}
+
+@keyframes photo-appear {
+  from {
+    opacity: 0;
+  }
+}

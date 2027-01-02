@@ -384,7 +384,6 @@
       "lines": "Known for",
       "alsoMakes": "Also makes",
       "products": "See {{ brand }} products",
-      "choose": "Choose a manufacturer",
       "inPhoto": "In the photo: {{ product }}"
     },
     "modelKits": {

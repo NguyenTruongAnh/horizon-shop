@@ -5,10 +5,7 @@
     <p>{{ 'brands.page.intro' | transloco }}</p>
   </div>
 
-  <div class="brands-page__makers">
-    <app-brand-picker [brands]="brands" [(selected)]="selected" />
-    <app-brand-profile [brands]="brands" [photo]="photo()" [selected]="selected()" />
-  </div>
+  <app-brand-list [brands]="brands" [photos]="photos()" />
 
   <section class="brands-page__more" aria-labelledby="more-brands">
     <h2 class="brands-page__heading" id="more-brands">{{ 'brands.more.heading' | transloco }}</h2>
