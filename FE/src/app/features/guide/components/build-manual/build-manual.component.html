@@ -1,0 +1,38 @@
+<div>
+  <p class="build-manual__tab">{{ 'guide.terms.manual' | transloco }}</p>
+  <ol class="build-manual__steps">
+    @for (step of steps; track step.id) {
+      <li class="build-manual__step">
+        <span class="build-manual__number" aria-hidden="true">{{ $index + 1 }}</span>
+        <img
+          class="build-manual__drawing"
+          alt=""
+          width="320"
+          height="240"
+          [ngSrc]="step.imageUrl"
+        />
+        <div>
+          <h3 class="build-manual__name">{{ step.nameKey | transloco }}</h3>
+          <p>{{ step.textKey | transloco }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</div>
+
+<div class="build-manual__notes">
+  <div class="build-manual__note">
+    <svg lucideSun class="build-manual__icon" aria-hidden="true"></svg>
+    <div>
+      <h3 class="build-manual__name">{{ otherTerms.pvc.nameKey | transloco }}</h3>
+      <p>{{ otherTerms.pvc.textKey | transloco }}</p>
+    </div>
+  </div>
+  <div class="build-manual__note">
+    <svg lucideCalendarClock class="build-manual__icon" aria-hidden="true"></svg>
+    <div>
+      <h3 class="build-manual__name">{{ otherTerms.preOrder.nameKey | transloco }}</h3>
+      <p>{{ otherTerms.preOrder.textKey | transloco }}</p>
+    </div>
+  </div>
+</div>

@@ -1,19 +1,26 @@
-interface Brand {
+type BrandKindKey =
+  'brands.modelKits.heading' | 'brands.figures.heading' | 'brands.actionFigures.heading';
+
+/** Shown when the brand has no product photo. */
+export const KIND_DRAWINGS: Readonly<Record<BrandKindKey, string>> = {
+  'brands.modelKits.heading': '/images/guide/contents-types.svg',
+  'brands.figures.heading': '/images/guide/brand-film-figure.svg',
+  'brands.actionFigures.heading': '/images/guide/brand-robot.svg',
+};
+
+export interface Brand {
   /** Slug of the brand filter of /products. */
   slug: string;
   name: string;
   /** The kind of product it is best known for in the shop. */
-  kindKey: string;
+  kindKey: BrandKindKey;
   summaryKey: string;
-  /** Product lines are names, the same in every language. */
+  /** Names, the same in every language. Leave out the ones named in alsoMakesKey. */
   lines: readonly string[];
   alsoMakesKey: string;
-  boxColor: 'blue' | 'dark' | 'light' | 'soft' | 'yellow';
-  /** Part of the shelf height. */
-  boxHeight: string;
 }
 
-/** In the order of the shelf: model kits, figures, action figures. */
+/** In the order they are listed: model kits, figures, action figures. */
 export const BRANDS: readonly Brand[] = [
   {
     slug: 'bandai',
@@ -22,58 +29,46 @@ export const BRANDS: readonly Brand[] = [
     summaryKey: 'brands.bandai.summary',
     lines: ['Gunpla', 'S.H.Figuarts', 'METAL BUILD'],
     alsoMakesKey: 'brands.bandai.alsoMakes',
-    boxColor: 'blue',
-    boxHeight: '96%',
   },
   {
     slug: 'kotobukiya',
     name: 'Kotobukiya',
     kindKey: 'brands.modelKits.heading',
     summaryKey: 'brands.kotobukiya.summary',
-    lines: ['Frame Arms Girl', 'Megami Device', 'Hexa Gear', 'ARTFX J'],
+    lines: ['Frame Arms Girl', 'Megami Device', 'Hexa Gear'],
     alsoMakesKey: 'brands.kotobukiya.alsoMakes',
-    boxColor: 'dark',
-    boxHeight: '84%',
   },
   {
     slug: 'good-smile',
     name: 'Good Smile Company',
     kindKey: 'brands.figures.heading',
     summaryKey: 'brands.goodSmile.summary',
-    lines: ['Nendoroid', 'POP UP PARADE', 'MODEROID'],
+    lines: ['Nendoroid', 'POP UP PARADE'],
     alsoMakesKey: 'brands.goodSmile.alsoMakes',
-    boxColor: 'yellow',
-    boxHeight: '74%',
   },
   {
     slug: 'alter',
     name: 'Alter',
     kindKey: 'brands.figures.heading',
     summaryKey: 'brands.alter.summary',
-    lines: ['ALTAiR', 'ALMECHA'],
+    lines: ['ALTAiR'],
     alsoMakesKey: 'brands.alter.alsoMakes',
-    boxColor: 'light',
-    boxHeight: '90%',
   },
   {
     slug: 'megahouse',
     name: 'MegaHouse',
     kindKey: 'brands.figures.heading',
     summaryKey: 'brands.megahouse.summary',
-    lines: ['Portrait.Of.Pirates', 'G.E.M.', 'Variable Action Heroes'],
+    lines: ['Portrait.Of.Pirates', 'G.E.M.'],
     alsoMakesKey: 'brands.megahouse.alsoMakes',
-    boxColor: 'soft',
-    boxHeight: '80%',
   },
   {
     slug: 'max-factory',
     name: 'Max Factory',
     kindKey: 'brands.actionFigures.heading',
     summaryKey: 'brands.maxFactory.summary',
-    lines: ['figma', 'PLAMAX'],
+    lines: ['figma'],
     alsoMakesKey: 'brands.maxFactory.alsoMakes',
-    boxColor: 'blue',
-    boxHeight: '72%',
   },
   {
     slug: 'medicom-toy',
@@ -82,8 +77,6 @@ export const BRANDS: readonly Brand[] = [
     summaryKey: 'brands.medicomToy.summary',
     lines: ['MAFEX', 'BE@RBRICK'],
     alsoMakesKey: 'brands.medicomToy.alsoMakes',
-    boxColor: 'light',
-    boxHeight: '94%',
   },
   {
     slug: 'kaiyodo',
@@ -92,17 +85,25 @@ export const BRANDS: readonly Brand[] = [
     summaryKey: 'brands.kaiyodo.summary',
     lines: ['Revoltech', 'Amazing Yamaguchi'],
     alsoMakesKey: 'brands.kaiyodo.alsoMakes',
-    boxColor: 'dark',
-    boxHeight: '78%',
   },
 ];
 
+interface OtherBrand {
+  name: string;
+  textKey: string;
+  imageUrl: string;
+}
+
 /** Known makers without products in the shop, so they have no links. */
-export const OTHER_BRANDS: readonly { name: string; textKey: string }[] = [
-  { name: 'Tamiya', textKey: 'brands.more.tamiya' },
-  { name: 'Hasegawa', textKey: 'brands.more.hasegawa' },
-  { name: 'Aoshima', textKey: 'brands.more.aoshima' },
-  { name: 'Hot Toys', textKey: 'brands.more.hotToys' },
-  { name: 'threezero', textKey: 'brands.more.threezero' },
-  { name: 'Trumpeter', textKey: 'brands.more.trumpeter' },
+export const OTHER_BRANDS: readonly OtherBrand[] = [
+  toOtherBrand('Tamiya', 'tamiya', 'kind-scale-model'),
+  toOtherBrand('Hasegawa', 'hasegawa', 'brand-aircraft'),
+  toOtherBrand('Aoshima', 'aoshima', 'kind-die-cast'),
+  toOtherBrand('Hot Toys', 'hotToys', 'brand-film-figure'),
+  toOtherBrand('threezero', 'threezero', 'brand-robot'),
+  toOtherBrand('Trumpeter', 'trumpeter', 'brand-warship'),
 ];
+
+function toOtherBrand(name: string, id: string, imageName: string): OtherBrand {
+  return { name, textKey: `brands.more.${id}`, imageUrl: `/images/guide/${imageName}.svg` };
+}

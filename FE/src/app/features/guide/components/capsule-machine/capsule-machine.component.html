@@ -1,0 +1,83 @@
+<div class="capsule-machine__machine">
+  <svg class="capsule-machine__drawing" viewBox="0 0 240 320" aria-hidden="true">
+    <path class="capsule-machine__lid" d="M58 6h124l14 20H44z" />
+    <rect class="capsule-machine__glass" x="24" y="26" width="192" height="134" rx="12" />
+    @for (ball of capsules; track $index) {
+      <g [attr.transform]="ball.transform">
+        <circle class="capsule-machine__capsule-top" r="21" />
+        <path d="M-21 0a21 21 0 0 0 42 0z" [style.fill]="ball.color" />
+      </g>
+    }
+    <rect class="capsule-machine__body" x="14" y="156" width="212" height="142" rx="10" />
+    <path class="capsule-machine__plate" d="M28 170h120l-10 20H28z" />
+    <rect class="capsule-machine__chute" x="140" y="206" width="70" height="76" rx="8" />
+    <g class="capsule-machine__knob" [style.transform]="knobRotation()">
+      <circle class="capsule-machine__dial" cx="78" cy="242" r="36" />
+      <rect class="capsule-machine__handle" x="48" y="234" width="60" height="16" rx="5" />
+    </g>
+    <!-- A new capsule for every kind, so its fall starts again. -->
+    @for (kind of [selected()]; track kind.id) {
+      <g class="capsule-machine__prize">
+        <circle class="capsule-machine__capsule-top" cx="175" cy="254" r="25" />
+        <path d="M150 254a25 25 0 0 0 50 0z" [style.fill]="kind.capsuleColor" />
+      </g>
+    }
+    <path class="capsule-machine__foot" d="M8 298h224v16H8z" />
+  </svg>
+  <button class="capsule-machine__turn" type="button" (click)="turnKnob()">
+    <svg lucideRotateCw aria-hidden="true"></svg>
+    {{ 'guide.more.turn' | transloco }}
+  </button>
+</div>
+
+<div class="capsule-machine__result">
+  <!-- Every kind is in the page, so search engines can read it. -->
+  <div class="capsule-machine__card" aria-live="polite">
+    @for (kind of kinds; track kind.id) {
+      <article class="capsule-machine__kind" [hidden]="kind !== selected()">
+        <img
+          class="capsule-machine__picture"
+          alt=""
+          width="320"
+          height="240"
+          [ngSrc]="kind.imageUrl"
+        />
+        <div>
+          <h3 class="capsule-machine__name">{{ kind.nameKey | transloco }}</h3>
+          <p>{{ kind.textKey | transloco }}</p>
+        </div>
+      </article>
+    }
+  </div>
+  <p class="capsule-machine__count">
+    @if (hasOpenedAll()) {
+      {{ 'guide.more.complete' | transloco }}
+    } @else {
+      {{ 'guide.more.opened' | transloco: { count: openedKinds().size, total: kinds.length } }}
+    }
+  </p>
+  <div
+    class="capsule-machine__collection"
+    role="group"
+    [attr.aria-label]="'guide.more.choose' | transloco"
+  >
+    @for (kind of kinds; track kind.id) {
+      <button
+        class="capsule-machine__slot"
+        type="button"
+        [class.capsule-machine__slot--unopened]="!openedKinds().has(kind)"
+        [attr.aria-pressed]="kind === selected()"
+        (click)="open(kind)"
+      >
+        <img
+          class="capsule-machine__thumbnail"
+          alt=""
+          width="80"
+          height="60"
+          [ngSrc]="kind.imageUrl"
+        />
+        {{ kind.nameKey | transloco }}
+      </button>
+    }
+  </div>
+</div>

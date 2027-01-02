@@ -23,7 +23,7 @@ describe('GuidePageComponent', () => {
     [...page.querySelectorAll(selector)].map((link) => link.getAttribute('href'));
 
   it('links to every section of the page', () => {
-    const jumps = hrefs('nav a');
+    const jumps = hrefs('.guide-page__contents a');
 
     expect(jumps).toEqual(['/guide#types', '/guide#grades', '/guide#more', '/guide#terms']);
     for (const jump of jumps) {
@@ -80,6 +80,36 @@ describe('GuidePageComponent', () => {
 
     expect(page.querySelector('app-pose-demo')?.textContent).toContain('Vung kiếm!');
     expect(page.querySelector('app-figure-demo')?.textContent).toContain('Không nhúc nhích.');
+  });
+
+  it('brings out another kind with every turn of the machine', async () => {
+    const machine = page.querySelector('app-capsule-machine')!;
+    const visibleKinds = () =>
+      [...machine.querySelectorAll('article:not([hidden]) h3')].map(
+        (heading) => heading.textContent,
+      );
+    expect(visibleKinds()).toEqual(['Mô hình tỉ lệ (scale model)']);
+
+    await press('app-capsule-machine', 'Vặn một vòng');
+    expect(visibleKinds()).toEqual(['Garage kit']);
+    expect(machine.textContent).toContain('Đã mở 2/6 loại');
+
+    await press('app-capsule-machine', 'Gashapon');
+    expect(visibleKinds()).toEqual(['Gashapon']);
+
+    for (let turn = 0; turn < 3; turn++) {
+      await press('app-capsule-machine', 'Vặn một vòng');
+    }
+    expect(visibleKinds()).toEqual(['Art toy']);
+    expect(machine.textContent).toContain('Đủ bộ rồi!');
+  });
+
+  it('leads to the products that suit a newcomer', () => {
+    expect(hrefs('app-first-picks a')).toEqual([
+      '/products?category=model_kit&series=gundam&grade=hg',
+      '/products?category=figure',
+      '/products?category=action_figure',
+    ]);
   });
 
   it('leads to the manufacturers', () => {

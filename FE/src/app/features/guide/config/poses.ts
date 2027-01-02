@@ -60,7 +60,7 @@ export const POSES: readonly Pose[] = [
     leftLeg: [-30, 62],
     rightLeg: [-22, 0],
     leftArm: [120, 30],
-    rightArm: [-80, -20],
+    rightArm: [-80, 40],
   },
   {
     labelKey: 'guide.demo.pose.cheer',

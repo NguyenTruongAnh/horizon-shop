@@ -93,7 +93,7 @@
       background: var(--color-surface-dark-hover);
     }
 
-    &[aria-current='page'] {
+    &[aria-current] {
       @include part-selected;
 
       &::before,

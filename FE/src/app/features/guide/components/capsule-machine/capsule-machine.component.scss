@@ -1,0 +1,230 @@
+@use 'mixins' as *;
+
+// On a phone the kind is beside the machine and the button right below both, so a turn of the
+// knob shows its result without scrolling.
+:host {
+  display: grid;
+  grid-template:
+    'machine card' auto
+    'turn turn' auto
+    'count count' auto
+    'collection collection' auto
+    / 124px minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: center;
+
+  @include from-tablet {
+    grid-template: auto / 240px minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+
+  @include from-desktop {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: calc(var(--space-32) * 2);
+  }
+}
+
+// Only groups from 640px: on a phone its parts are placed in the grid above.
+.capsule-machine__machine {
+  display: contents;
+
+  @include from-tablet {
+    display: grid;
+    gap: var(--space-16);
+    justify-items: center;
+  }
+}
+
+.capsule-machine__drawing {
+  grid-area: machine;
+  width: 100%;
+  max-width: 220px;
+  stroke: var(--color-text);
+  stroke-width: 4;
+  stroke-linejoin: round;
+
+  @include from-tablet {
+    grid-area: auto;
+  }
+
+  @include from-desktop {
+    max-width: 300px;
+  }
+}
+
+.capsule-machine__lid,
+.capsule-machine__handle {
+  fill: var(--color-cut);
+}
+
+.capsule-machine__glass,
+.capsule-machine__capsule-top,
+.capsule-machine__plate,
+.capsule-machine__dial {
+  fill: var(--color-surface);
+}
+
+.capsule-machine__body {
+  fill: var(--color-primary);
+}
+
+.capsule-machine__chute,
+.capsule-machine__foot {
+  fill: var(--color-surface-dark);
+}
+
+.capsule-machine__knob {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 450ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.capsule-machine__prize {
+  animation: capsule-drop 450ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes capsule-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+.capsule-machine__turn {
+  @include primary-button;
+
+  grid-area: turn;
+
+  @include from-tablet {
+    grid-area: auto;
+  }
+}
+
+.capsule-machine__result {
+  display: contents;
+
+  @include from-tablet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+// All kinds share one cell, so the card is as high as the longest one and never moves.
+.capsule-machine__card {
+  display: grid;
+  grid-area: card;
+
+  @include from-tablet {
+    grid-area: auto;
+  }
+}
+
+.capsule-machine__kind {
+  display: grid;
+  grid-area: 1 / 1;
+  gap: var(--space-8);
+  align-items: center;
+  align-content: center;
+
+  // Keeps its room. !important because the base styles hide [hidden] the same way.
+  &[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
+
+  &:not([hidden]) .capsule-machine__picture {
+    animation: kind-appear 450ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  @include from-tablet {
+    gap: var(--space-16);
+  }
+
+  @include from-desktop {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+}
+
+@keyframes kind-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+.capsule-machine__picture {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.capsule-machine__name {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-lg);
+
+  @include from-tablet {
+    margin-bottom: var(--space-8);
+    font-size: var(--font-size-xl);
+  }
+}
+
+.capsule-machine__count {
+  grid-area: count;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+
+  @include from-tablet {
+    grid-area: auto;
+  }
+}
+
+.capsule-machine__collection {
+  display: grid;
+  grid-area: collection;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+
+  @include from-tablet {
+    grid-area: auto;
+  }
+
+  @include from-desktop {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.capsule-machine__slot {
+  @include part;
+
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  justify-items: center;
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  cursor: pointer;
+
+  // The drawings need a light background, so only the border shows the selection.
+  &[aria-pressed='true'] {
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+  }
+}
+
+.capsule-machine__thumbnail {
+  width: 80px;
+  max-width: 100%;
+  height: auto;
+}
+
+.capsule-machine__slot--unopened .capsule-machine__thumbnail {
+  filter: brightness(0);
+  opacity: 0.25;
+}

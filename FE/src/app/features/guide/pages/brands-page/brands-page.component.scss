@@ -14,17 +14,30 @@
   max-width: 72ch;
 }
 
+.brands-page__makers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-32);
+
+  @include from-desktop {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--space-48);
+    align-items: start;
+  }
+}
+
 .brands-page__heading {
   @include section-heading;
 
   font-size: var(--font-size-2xl);
 }
 
-.brands-page__guide {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  min-height: var(--control-height);
+.brands-page__switch {
+  margin-bottom: var(--space-12);
+
+  @include from-desktop {
+    margin-bottom: var(--space-24);
+  }
 }
 
 .brands-page__more {
@@ -36,8 +49,10 @@
 
 .brands-page__others {
   display: grid;
-  gap: var(--space-24) var(--space-48);
-  margin: 0;
+  gap: var(--space-32) var(--space-48);
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  list-style: none;
 
   @include from-tablet {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -48,12 +63,18 @@
   }
 }
 
-.brands-page__other-name {
-  font-family: var(--font-heading);
-  font-size: var(--font-size-lg);
-  font-weight: 700;
+.brands-page__other {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: center;
 }
 
-.brands-page__other-text {
-  margin: 0;
+.brands-page__other-image {
+  width: 100%;
+  height: auto;
+}
+
+.brands-page__other-name {
+  font-size: var(--font-size-lg);
 }

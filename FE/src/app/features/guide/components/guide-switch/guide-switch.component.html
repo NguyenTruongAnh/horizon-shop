@@ -1,0 +1,27 @@
+<nav [attr.aria-label]="'guide.switch.label' | transloco">
+  <ul class="guide-switch">
+    @for (page of pages; track page.path) {
+      <li class="guide-switch__side">
+        <a
+          class="guide-switch__link"
+          routerLinkActive
+          ariaCurrentWhenActive="page"
+          [routerLink]="page.path"
+        >
+          <img
+            class="guide-switch__image"
+            alt=""
+            width="160"
+            height="120"
+            loading="eager"
+            [ngSrc]="page.imageUrl"
+          />
+          <span>
+            <span class="guide-switch__name">{{ page.nameKey | transloco }}</span>
+            <span class="guide-switch__text">{{ page.textKey | transloco }}</span>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

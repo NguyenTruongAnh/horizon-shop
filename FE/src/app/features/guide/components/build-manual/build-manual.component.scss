@@ -1,0 +1,103 @@
+@use 'mixins' as *;
+
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-32);
+}
+
+.build-manual__tab {
+  @include panel-tab;
+
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+// The gaps show the background, as the lines between the steps.
+.build-manual__steps {
+  @include panel;
+
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-border);
+  list-style: none;
+
+  @include from-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from-desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+// The drawing is beside the text on a phone, above it on wider screens.
+.build-manual__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: center;
+  padding: var(--space-32) var(--space-12) var(--space-16);
+  background: var(--color-surface);
+
+  @include from-tablet {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: var(--space-24);
+  }
+}
+
+.build-manual__number {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-12);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  line-height: 1;
+
+  @include from-tablet {
+    top: var(--space-16);
+    left: var(--space-16);
+    font-size: var(--font-size-2xl);
+  }
+}
+
+.build-manual__drawing {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.build-manual__name {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-lg);
+}
+
+.build-manual__notes {
+  display: grid;
+  gap: var(--space-24) var(--space-48);
+
+  @include from-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.build-manual__note {
+  display: flex;
+  gap: var(--space-16);
+  align-items: flex-start;
+}
+
+.build-manual__icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: var(--color-primary);
+}

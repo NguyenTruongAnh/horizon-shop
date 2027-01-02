@@ -195,6 +195,13 @@
       "title": "Model guide",
       "description": "How model kits, figures and action figures differ, and what HG, RG, MG, PG, SD and scales mean."
     },
+    "switch": {
+      "label": "Guide and manufacturers",
+      "guide": "Guide",
+      "guideText": "Kinds, sizes and words",
+      "brands": "Brands",
+      "brandsText": "Who makes these models?"
+    },
     "page": {
       "intro": "New to the hobby? This page helps you tell the types apart, read the specs and choose your first one.",
       "contents": "On this page",
@@ -283,7 +290,11 @@
     },
     "more": {
       "heading": "There is much more out there",
-      "intro": "The three above are just the most common at Horizon. Here are a few of the many other kinds.",
+      "intro": "The three above are just the most common at Horizon. Turn the knob to see what else there is.",
+      "turn": "Turn the knob",
+      "choose": "Choose a kind to view",
+      "opened": "{{count}} of {{total}} kinds opened",
+      "complete": "You have them all! Press a picture to see it again.",
       "scaleModel": {
         "name": "Scale model",
         "text": "Cars, planes, ships and tanks shrunk from the real thing. Usually needs glue and paint."
@@ -311,7 +322,8 @@
     },
     "terms": {
       "heading": "Common words",
-      "intro": "Words you will see on boxes, in manuals and on product pages.",
+      "intro": "Follow one plastic part from its frame to the finished model, and you will meet most of these words.",
+      "manual": "The journey of a plastic part",
       "runner": {
         "name": "Runner",
         "text": "The plastic frame that holds the parts. Each frame has a letter and each part a number, so you can find them with the manual."
@@ -344,6 +356,22 @@
         "name": "Pre-order",
         "text": "Ordering before the item arrives. Ask Horizon about the arrival time before you order."
       }
+    },
+    "start": {
+      "heading": "Your first one?",
+      "intro": "There is no wrong choice. Start with what you enjoy most.",
+      "build": {
+        "wish": "I want to build it myself",
+        "answer": "Try an HG Gundam kit: small and easy to learn on."
+      },
+      "display": {
+        "wish": "I want to admire a favorite character",
+        "answer": "Choose a figure: ready to display out of the box."
+      },
+      "pose": {
+        "wish": "I want to pose it and take photos",
+        "answer": "Choose an action figure: jointed, so you can pose it freely."
+      }
     }
   },
   "brands": {
@@ -352,12 +380,12 @@
       "description": "Bandai, Kotobukiya, Good Smile Company, Alter, MegaHouse, Max Factory, Medicom Toy and Kaiyodo: what each one makes and its best-known lines."
     },
     "page": {
-      "intro": "The eight boxes on the shelf are Japanese makers with products at Horizon. Pull one out to see what they make. They are only a small part of the hobby.",
-      "guide": "Not sure how model kits, figures and action figures differ? Read the guide",
+      "intro": "Eight Japanese makers with products at Horizon. Choose one to see what they make and what they are known for.",
       "lines": "Known for",
       "alsoMakes": "Also makes",
       "products": "See {{ brand }} products",
-      "choose": "Choose a manufacturer"
+      "choose": "Choose a manufacturer",
+      "inPhoto": "In the photo: {{ product }}"
     },
     "modelKits": {
       "heading": "Model kits"

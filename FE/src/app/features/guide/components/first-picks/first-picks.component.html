@@ -1,0 +1,13 @@
+<ul class="first-picks">
+  @for (pick of picks; track pick.id) {
+    <li>
+      <a class="first-picks__link" routerLink="/products" [queryParams]="pick.filters">
+        <span class="first-picks__label">
+          <span class="first-picks__wish">{{ pick.wishKey | transloco }}</span>
+          <span>{{ pick.answerKey | transloco }}</span>
+        </span>
+        <svg lucideArrowRight class="first-picks__arrow" aria-hidden="true"></svg>
+      </a>
+    </li>
+  }
+</ul>

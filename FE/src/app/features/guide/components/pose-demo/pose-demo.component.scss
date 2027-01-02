@@ -1,4 +1,5 @@
 @use '../type-demo' as *;
+@use 'mixins' as *;
 
 @include type-demo;
 
@@ -6,9 +7,19 @@
   transition: transform 500ms cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
-// Raised limbs and the sword leave the drawing area in some poses.
+// Raised limbs and the sword leave the drawing area in some poses. It is smaller than the other
+// drawings, so the sword never reaches the edge of the window.
 .type-demo__drawing {
+  max-width: 256px;
   overflow: visible;
+
+  @include from-tablet {
+    max-width: 80%;
+  }
+
+  @include from-desktop {
+    max-width: 320px;
+  }
 }
 
 .pose-demo__body {

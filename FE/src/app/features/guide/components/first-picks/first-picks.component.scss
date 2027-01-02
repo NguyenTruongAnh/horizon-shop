@@ -1,0 +1,39 @@
+@use 'mixins' as *;
+
+.first-picks {
+  @include runner-list;
+
+  gap: var(--space-16);
+}
+
+.first-picks__link {
+  @include runner-list-part;
+
+  gap: var(--space-16);
+  justify-content: space-between;
+  padding: var(--space-16);
+
+  @include hover {
+    .first-picks__arrow {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.first-picks__label {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.first-picks__wish {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.first-picks__arrow {
+  flex: none;
+  color: var(--color-primary);
+  transition: transform var(--duration-fast) ease-out;
+}

@@ -49,11 +49,18 @@ How to apply it to the next screens:
   link to all products.
 - Guide page: our own drawings in the colors of the banner;
   explain by letting visitors try (build, pose, resize), with short, playful text.
-  The size comparison lies on the cutting mat.
+  The size comparison lies on the cutting mat. The contents are parts with a picture. Other
+  kinds come out of a capsule machine, common words are the steps of a building manual that
+  follows one plastic part, and the page ends with three ways to start on a runner-list.
+  Its drawings (public/images/guide/) are 160x120 with a 3px dark outline and flat fills.
 - Long information pages: light slanted bands (slanted-band mixin) and plain sections take
   turns, each section with its own layout.
-- Manufacturers page: boxes on a shelf, one per brand; the chosen box turns its front, with
-  the newest product of the brand.
+- Guide and manufacturers pages: the same switch at the top of both, one plate cut by a slanted
+  line, with a picture on each half. Do not link them with plain text only.
+- Manufacturers page: simple and quiet, by the owner's choice: no shelf, boxes or 3D. The names
+  are a runner-list like the catalog menu, beside one 4:5 photo of the newest product and a
+  short text with thin dividers. On a phone the name comes before the photo, which is
+  square there. Without a photo a drawing of the kind takes its place. Makers the shop does not carry have a drawing of what they are known for.
 - Contact page: one plain card per channel; only the Zalo button is solid.
 
 Tokens live in src/styles/_tokens.scss. Components use variables, never hex codes.

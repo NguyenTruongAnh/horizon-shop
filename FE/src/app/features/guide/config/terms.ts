@@ -1,25 +1,33 @@
-export interface Term {
+interface Term {
+  id: string;
   nameKey: string;
   textKey: string;
 }
 
-export const TERMS: readonly Term[] = [
-  { nameKey: 'guide.terms.runner.name', textKey: 'guide.terms.runner.text' },
-  { nameKey: 'guide.terms.nipper.name', textKey: 'guide.terms.nipper.text' },
-  { nameKey: 'guide.terms.gate.name', textKey: 'guide.terms.gate.text' },
-  { nameKey: 'guide.terms.snapFit.name', textKey: 'guide.terms.snapFit.text' },
-  { nameKey: 'guide.terms.decal.name', textKey: 'guide.terms.decal.text' },
-  { nameKey: 'guide.terms.panelLine.name', textKey: 'guide.terms.panelLine.text' },
-  { nameKey: 'guide.terms.pvc.name', textKey: 'guide.terms.pvc.text' },
-  { nameKey: 'guide.terms.preOrder.name', textKey: 'guide.terms.preOrder.text' },
+interface BuildStep extends Term {
+  imageUrl: string;
+}
+
+/** Words of building a kit, in the order a builder meets them. */
+export const BUILD_STEPS: readonly BuildStep[] = [
+  toStep('runner', 'runner'),
+  toStep('nipper', 'nipper'),
+  toStep('gate', 'gate'),
+  toStep('snapFit', 'snap-fit'),
+  toStep('panelLine', 'panel-line'),
+  toStep('decal', 'decal'),
 ];
 
-/** Kinds the shop does not group its products by, so they have no links. */
-export const OTHER_KINDS: readonly Term[] = [
-  { nameKey: 'guide.more.scaleModel.name', textKey: 'guide.more.scaleModel.text' },
-  { nameKey: 'guide.more.garageKit.name', textKey: 'guide.more.garageKit.text' },
-  { nameKey: 'guide.more.prizeFigure.name', textKey: 'guide.more.prizeFigure.text' },
-  { nameKey: 'guide.more.dieCast.name', textKey: 'guide.more.dieCast.text' },
-  { nameKey: 'guide.more.artToy.name', textKey: 'guide.more.artToy.text' },
-  { nameKey: 'guide.more.gashapon.name', textKey: 'guide.more.gashapon.text' },
-];
+/** Words that are not about building. */
+export const OTHER_TERMS = {
+  pvc: toTerm('pvc'),
+  preOrder: toTerm('preOrder'),
+} as const;
+
+function toTerm(id: string): Term {
+  return { id, nameKey: `guide.terms.${id}.name`, textKey: `guide.terms.${id}.text` };
+}
+
+function toStep(id: string, imageName: string): BuildStep {
+  return { ...toTerm(id), imageUrl: `/images/guide/step-${imageName}.svg` };
+}

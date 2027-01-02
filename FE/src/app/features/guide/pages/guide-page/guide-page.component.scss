@@ -10,34 +10,62 @@
 
 .guide-page__intro {
   display: grid;
+  gap: var(--space-24);
+
+  @include from-desktop {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-48);
+    align-items: center;
+  }
+}
+
+.guide-page__switch {
+  grid-column: 1 / -1;
+}
+
+.guide-page__welcome {
+  display: grid;
   gap: var(--space-12);
 }
 
-.guide-page__intro > p,
 .guide-page__text {
   max-width: 72ch;
 }
 
 .guide-page__contents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-8);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
   margin: 0;
   padding: 0;
   list-style: none;
+
+  @include from-tablet {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .guide-page__jump {
   @include part;
 
-  display: flex;
-  align-items: center;
-  min-height: var(--control-height);
-  padding-inline: var(--space-12);
+  display: grid;
+  gap: var(--space-8);
+  align-content: start;
+  height: 100%;
+  padding: var(--space-12);
   color: var(--color-text);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
   text-decoration: none;
+}
+
+.guide-page__jump-image {
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  margin-inline: auto;
 }
 
 // Bands and plain sections take turns, and each has its own layout, so they do not run together.
@@ -59,17 +87,31 @@
 
 .guide-page__section--more {
   @include slanted-band;
+}
 
+// The last band: what to do next, beside the ways to start.
+.guide-page__start {
+  @include slanted-band;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-24);
+
+  // The title and the links are centered together beside the picks.
   @include from-desktop {
-    --term-columns: 3;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: calc(var(--space-32) * 2);
+
+    .guide-page__title {
+      align-self: end;
+    }
   }
 }
 
-// The title stays beside the words.
-.guide-page__section--terms {
+.guide-page__picks {
   @include from-desktop {
-    grid-template-columns: 300px minmax(0, 1fr);
-    gap: calc(var(--space-32) * 2);
+    grid-area: 1 / 2 / span 2;
   }
 }
 
@@ -105,16 +147,22 @@
 
 .guide-page__next {
   display: flex;
+  align-self: start;
   flex-wrap: wrap;
   gap: var(--space-12) var(--space-24);
   align-items: center;
-  justify-content: center;
 }
 
 .guide-page__brands {
+  @include part;
+
   display: inline-flex;
   align-items: center;
   min-height: var(--control-height);
+  padding-inline: var(--space-24);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
 }
 
 .guide-page__products {

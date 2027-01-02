@@ -1,19 +1,26 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
+import { BuildManualComponent } from '../../components/build-manual/build-manual.component';
+import { CapsuleMachineComponent } from '../../components/capsule-machine/capsule-machine.component';
+import { FirstPicksComponent } from '../../components/first-picks/first-picks.component';
 import { GradeStageComponent } from '../../components/grade-stage/grade-stage.component';
-import { TermListComponent } from '../../components/term-list/term-list.component';
+import { GuideSwitchComponent } from '../../components/guide-switch/guide-switch.component';
 import { TypeComparisonComponent } from '../../components/type-comparison/type-comparison.component';
-import { OTHER_KINDS, TERMS } from '../../config/terms';
 
 /** Explains the kinds of products to visitors who are new to the hobby. */
 @Component({
   selector: 'app-guide-page',
   imports: [
+    BuildManualComponent,
+    CapsuleMachineComponent,
+    FirstPicksComponent,
     GradeStageComponent,
+    GuideSwitchComponent,
+    NgOptimizedImage,
     RouterLink,
-    TermListComponent,
     TranslocoPipe,
     TypeComparisonComponent,
   ],
@@ -21,13 +28,31 @@ import { OTHER_KINDS, TERMS } from '../../config/terms';
   styleUrl: './guide-page.component.scss',
 })
 export class GuidePageComponent {
-  protected readonly otherKinds = OTHER_KINDS;
-  protected readonly terms = TERMS;
   /** The id is the fragment of the address: /guide#grades. */
   protected readonly sections = [
-    { id: 'types', headingKey: 'guide.types.heading', introKey: 'guide.types.intro' },
-    { id: 'grades', headingKey: 'guide.grades.heading', introKey: 'guide.grades.intro' },
-    { id: 'more', headingKey: 'guide.more.heading', introKey: 'guide.more.intro' },
-    { id: 'terms', headingKey: 'guide.terms.heading', introKey: 'guide.terms.intro' },
+    {
+      id: 'types',
+      headingKey: 'guide.types.heading',
+      introKey: 'guide.types.intro',
+      imageUrl: '/images/guide/contents-types.svg',
+    },
+    {
+      id: 'grades',
+      headingKey: 'guide.grades.heading',
+      introKey: 'guide.grades.intro',
+      imageUrl: '/images/guide/contents-grades.svg',
+    },
+    {
+      id: 'more',
+      headingKey: 'guide.more.heading',
+      introKey: 'guide.more.intro',
+      imageUrl: '/images/guide/kind-gashapon.svg',
+    },
+    {
+      id: 'terms',
+      headingKey: 'guide.terms.heading',
+      introKey: 'guide.terms.intro',
+      imageUrl: '/images/guide/step-nipper.svg',
+    },
   ] as const;
 }

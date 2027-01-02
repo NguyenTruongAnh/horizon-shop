@@ -1,0 +1,136 @@
+@use 'mixins' as *;
+
+:host {
+  display: grid;
+  // The name comes first on a phone, so choosing a brand shows at once which one it is.
+  grid-template:
+    'title' auto
+    'media' auto
+    'about' auto
+    / minmax(0, 1fr);
+  gap: var(--space-16);
+
+  @include from-tablet {
+    grid-template:
+      'media title' auto
+      'media about' 1fr
+      / minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-24) var(--space-32);
+  }
+
+  @include from-desktop {
+    column-gap: var(--space-48);
+  }
+}
+
+.brand-profile__media {
+  grid-area: media;
+}
+
+// Has its size before the photo arrives, so nothing moves.
+.brand-profile__frame {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+
+  @include from-tablet {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.brand-profile__drawing {
+  width: 60%;
+  height: auto;
+}
+
+.brand-profile__photo {
+  place-self: stretch;
+  aspect-ratio: auto;
+  animation: photo-appear var(--duration-slow) ease-out;
+}
+
+@keyframes photo-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.brand-profile__caption {
+  min-height: var(--control-height);
+  font-size: var(--font-size-sm);
+}
+
+.brand-profile__product {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  color: var(--color-text-muted);
+  text-underline-offset: 3px;
+
+  @include hover {
+    color: var(--color-primary);
+  }
+}
+
+// The title and the text are placed in the grid of the host.
+.brand-profile__texts,
+.brand-profile__text {
+  display: contents;
+}
+
+.brand-profile__title {
+  grid-area: title;
+}
+
+.brand-profile__about {
+  display: grid;
+  grid-area: about;
+  gap: var(--space-24);
+  align-content: start;
+  justify-items: start;
+}
+
+.brand-profile__kind {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.brand-profile__name {
+  font-size: var(--font-size-2xl);
+}
+
+.brand-profile__facts {
+  width: 100%;
+  margin: 0;
+
+  dd {
+    margin: 0;
+  }
+}
+
+.brand-profile__fact {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-16);
+  border-top: 1px solid var(--color-border);
+
+  &:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+.brand-profile__label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.brand-profile__lines {
+  font-weight: var(--font-weight-bold);
+}
+
+.brand-profile__products {
+  @include primary-button;
+}

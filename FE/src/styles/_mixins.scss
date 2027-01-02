@@ -102,7 +102,7 @@ $wide: 1280px;
   }
 }
 
-// A link in a runner-list. Mark the selected one with aria-current="page".
+// A link in a runner-list. Mark the selected one with aria-current.
 @mixin runner-list-part {
   @include part;
 
@@ -125,7 +125,7 @@ $wide: 1280px;
     transition: transform var(--duration-fast) ease-out;
   }
 
-  &[aria-current='page'] {
+  &[aria-current] {
     @include part-selected;
 
     &::before {

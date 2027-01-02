@@ -4,9 +4,7 @@
       <a
         class="nav-links__link"
         [routerLink]="item.path"
-        routerLinkActive
-        ariaCurrentWhenActive="page"
-        [routerLinkActiveOptions]="item.activeMatch"
+        [attr.aria-current]="item.ariaCurrent()"
         (click)="navigated.emit()"
         >{{ item.labelKey | transloco }}</a
       >

@@ -195,6 +195,13 @@
       "title": "Cẩm nang mô hình",
       "description": "Mô hình lắp ráp, figure và action figure khác nhau thế nào, các dòng HG, RG, MG, PG, SD và tỉ lệ nghĩa là gì."
     },
+    "switch": {
+      "label": "Cẩm nang và các hãng",
+      "guide": "Cẩm nang",
+      "guideText": "Các loại, cỡ và từ hay gặp",
+      "brands": "Các hãng",
+      "brandsText": "Ai làm ra mô hình?"
+    },
     "page": {
       "intro": "Mới tìm hiểu về mô hình? Trang này giúp bạn phân biệt các loại, đọc hiểu thông số và chọn mẫu đầu tiên.",
       "contents": "Nội dung trang",
@@ -283,7 +290,11 @@
     },
     "more": {
       "heading": "Thế giới này còn rộng lắm",
-      "intro": "Ba loại trên chỉ là phần hay gặp nhất tại Horizon. Ngoài kia còn nhiều kiểu khác, đây là vài ví dụ.",
+      "intro": "Ba loại trên chỉ là phần hay gặp nhất tại Horizon. Vặn máy xem ngoài kia còn những gì.",
+      "turn": "Vặn một vòng",
+      "choose": "Chọn một loại để xem",
+      "opened": "Đã mở {{count}}/{{total}} loại",
+      "complete": "Đủ bộ rồi! Bấm vào hình để xem lại.",
       "scaleModel": {
         "name": "Mô hình tỉ lệ (scale model)",
         "text": "Xe, máy bay, tàu, xe tăng thu nhỏ từ vật thật. Thường phải dán keo và tự sơn."
@@ -311,7 +322,8 @@
     },
     "terms": {
       "heading": "Từ hay gặp",
-      "intro": "Những từ bạn sẽ thấy trên hộp, trong sách hướng dẫn hoặc trên trang sản phẩm.",
+      "intro": "Đi theo một mảnh nhựa từ lúc còn trên khung đến khi hoàn thiện, bạn sẽ gặp gần hết những từ này.",
+      "manual": "Hành trình của một mảnh nhựa",
       "runner": {
         "name": "Runner",
         "text": "Khung nhựa giữ các chi tiết. Mỗi khung có chữ cái, mỗi chi tiết có số để tìm theo sách hướng dẫn."
@@ -344,6 +356,22 @@
         "name": "Đặt trước (pre-order)",
         "text": "Đặt mua khi hàng chưa về. Hãy hỏi Horizon về thời gian có hàng trước khi đặt."
       }
+    },
+    "start": {
+      "heading": "Mẫu đầu tiên của bạn?",
+      "intro": "Không có lựa chọn sai. Bạn thích điều gì nhất thì bắt đầu từ đó.",
+      "build": {
+        "wish": "Tôi muốn tự tay lắp",
+        "answer": "Thử một mẫu Gundam HG: nhỏ gọn, dễ quen tay."
+      },
+      "display": {
+        "wish": "Tôi muốn ngắm nhân vật mình thích",
+        "answer": "Chọn figure: mở hộp là trưng được ngay."
+      },
+      "pose": {
+        "wish": "Tôi muốn tạo dáng, chụp ảnh",
+        "answer": "Chọn action figure: có khớp, đổi dáng thoải mái."
+      }
     }
   },
   "brands": {
@@ -352,12 +380,12 @@
       "description": "Bandai, Kotobukiya, Good Smile Company, Alter, MegaHouse, Max Factory, Medicom Toy và Kaiyodo: mỗi hãng làm gì và nổi tiếng với dòng nào."
     },
     "page": {
-      "intro": "Tám hộp trên kệ là tám hãng Nhật Bản có hàng tại Horizon. Rút một hộp ra xem hãng đó làm gì. Đây chỉ là một phần nhỏ của giới mô hình.",
-      "guide": "Chưa rõ model kit, figure và action figure khác nhau thế nào? Xem cẩm nang",
+      "intro": "Tám hãng Nhật Bản đang có hàng tại Horizon. Chọn một hãng để xem họ làm gì và nổi tiếng với dòng nào.",
       "lines": "Dòng nổi bật",
       "alsoMakes": "Ngoài ra còn làm",
       "products": "Xem sản phẩm của {{ brand }}",
-      "choose": "Chọn một hãng"
+      "choose": "Chọn một hãng",
+      "inPhoto": "Trong ảnh: {{ product }}"
     },
     "modelKits": {
       "heading": "Mô hình lắp ráp"

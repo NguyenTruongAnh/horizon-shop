@@ -2,6 +2,22 @@
 What was done on each day, newest first. Details are in the git history; the
 remaining steps are in docs/FE/plan.md.
 
+## 2027-01-02
+- Redesigned the guide and manufacturers pages, on feat/guide-redesign. The comparison of the
+  three kinds and the size of the Gundam grades stay, as the owner likes them.
+  - Guide: contents with pictures, a capsule machine for other kinds, common words as a
+    building manual, and three ways to start at the end. Our own drawings.
+  - Manufacturers: a plain list of names, one photo and a short text. The owner turned down a
+    shelf of 3D boxes: simple and quiet fits the site better.
+  - The same switch on top of both pages, instead of a text link.
+- Review of both pages with /review-ui, all 10 points fixed. Tests, lint, format and build
+  pass; looked at in a browser at 360, 768 and 1280px, in Vietnamese and English.
+- Not checked: keyboard use, a slow network, a real phone. The initial bundle is 5 kB over
+  its 500 kB warning.
+
+Next: the owner decides between steps 10 and 11, which are on hold.
+Waiting for the owner: the real phone, Zalo and Facebook links (core/config/contact.config.ts).
+
 ## 2026-12-30
 - Fixed the catalog menu so it reads the filters in the URL correctly:
   - Understands several values per filter, and ignores an unknown status or
@@ -58,9 +74,6 @@ remaining steps are in docs/FE/plan.md.
   review by the owner both became interactive: try-out demos, a size comparison and a shelf
   of boxes. Merged into main; tests, lint and
   build pass, not looked at in a browser by Claude.
-
-Next: browser check of step 9b (phone, tablet, English). Steps 10 and 11 are on hold, by the owner's choice.
-Waiting for the owner: the real phone, Zalo and Facebook links (core/config/contact.config.ts).
 
 ## 2026-12-29
 - Wrote the project docs: business rules, frontend rules, git rules, API

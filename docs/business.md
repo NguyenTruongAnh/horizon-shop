@@ -13,7 +13,7 @@
 | / | Banner, new products, featured products |
 | /products | Search, filter, sort, pagination |
 | /products/:slug | Product detail |
-| /guide | Kinds of products, Gundam grades and sizes, common words |
+| /guide | Kinds of products, Gundam grades and sizes, common words, ways to start |
 | /brands | The manufacturers and their best-known lines |
 | /contact | Contact information |
 | ** | 404 not found |
@@ -99,11 +99,12 @@ Vietnamese text shown below; the code uses translation keys.
 - Home banner: one static image and a link to /products.
 - /guide explains the hobby to newcomers. Its text lives in the translation files. Each kind
   and grade links to its filtered product list. Kinds and lines beyond the shop are named as
-  examples without links, so visitors know the hobby is larger.
+  examples without links, so visitors know the hobby is larger. It ends with three ways to
+  start (build, display, pose), each leading to a filtered product list.
 - /brands introduces the manufacturers, each once, with the kind it is best known for in
   the shop, with a link to its products. A few makers the shop does not carry are named
   without links. It is reached from /guide and the footer, not from
-  the header. State only facts confirmed by a source, preferably the manufacturer. No logos or photos of the manufacturers: they are not ours. A box shows a photo of a shop product.
+  the header. State only facts confirmed by a source, preferably the manufacturer. No logos or photos of the manufacturers: they are not ours. A brand is shown with a photo of a shop product.
 - /contact: the three contact channels, Zalo first. The footer has them too.
 
 ## Filters

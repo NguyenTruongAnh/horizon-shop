@@ -1,14 +1,25 @@
 <div class="page guide-page">
   <div class="guide-page__intro">
-    <h1>{{ 'guide.meta.title' | transloco }}</h1>
-    <p>{{ 'guide.page.intro' | transloco }}</p>
+    <app-guide-switch class="guide-page__switch" />
+    <div class="guide-page__welcome">
+      <h1>{{ 'guide.meta.title' | transloco }}</h1>
+      <p>{{ 'guide.page.intro' | transloco }}</p>
+    </div>
     <nav [attr.aria-label]="'guide.page.contents' | transloco">
       <ul class="guide-page__contents">
         @for (section of sections; track section.id) {
           <li>
-            <a class="guide-page__jump" routerLink="/guide" [fragment]="section.id">{{
-              section.headingKey | transloco
-            }}</a>
+            <a class="guide-page__jump" routerLink="/guide" [fragment]="section.id">
+              <img
+                class="guide-page__jump-image"
+                alt=""
+                width="160"
+                height="120"
+                loading="eager"
+                [ngSrc]="section.imageUrl"
+              />
+              {{ section.headingKey | transloco }}
+            </a>
           </li>
         }
       </ul>
@@ -39,19 +50,28 @@
           </div>
         }
         @case ('more') {
-          <app-term-list [terms]="otherKinds" />
+          <app-capsule-machine />
         }
         @case ('terms') {
-          <app-term-list [terms]="terms" />
+          <app-build-manual />
         }
       }
     </section>
   }
 
-  <div class="guide-page__next">
-    <a class="guide-page__products" routerLink="/products">{{
-      'common.actions.viewProducts' | transloco
-    }}</a>
-    <a class="guide-page__brands" routerLink="/brands">{{ 'guide.page.brands' | transloco }}</a>
-  </div>
+  <section class="guide-page__start" aria-labelledby="start-heading">
+    <div class="guide-page__title">
+      <h2 class="guide-page__heading" id="start-heading">
+        {{ 'guide.start.heading' | transloco }}
+      </h2>
+      <p>{{ 'guide.start.intro' | transloco }}</p>
+    </div>
+    <app-first-picks class="guide-page__picks" />
+    <div class="guide-page__next">
+      <a class="guide-page__products" routerLink="/products">{{
+        'common.actions.viewProducts' | transloco
+      }}</a>
+      <a class="guide-page__brands" routerLink="/brands">{{ 'guide.page.brands' | transloco }}</a>
+    </div>
+  </section>
 </div>

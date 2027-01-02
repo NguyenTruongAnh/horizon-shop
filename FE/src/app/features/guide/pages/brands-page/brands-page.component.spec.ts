@@ -23,7 +23,7 @@ describe('BrandsPageComponent', () => {
   });
 
   it('leads to the products of every brand', () => {
-    const links = [...page.querySelectorAll('app-brand-shelf a')];
+    const links = [...page.querySelectorAll('app-brand-profile article a')];
 
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       '/products?brand=bandai',
@@ -37,21 +37,35 @@ describe('BrandsPageComponent', () => {
     ]);
   });
 
-  it('opens one box at a time', async () => {
-    const box = (name: string) =>
-      page.querySelector<HTMLButtonElement>(`app-brand-shelf button[aria-label="${name}"]`)!;
+  it('introduces one brand at a time', async () => {
+    const brands = [...page.querySelectorAll<HTMLButtonElement>('app-brand-picker button')];
+    const brandButton = (name: string) =>
+      brands.find((button) => button.textContent.trim() === name)!;
     const visibleNames = () =>
-      [...page.querySelectorAll('app-brand-shelf article:not([hidden]) h2')].map(
+      [...page.querySelectorAll('app-brand-profile article:not([hidden]) h2')].map(
         (heading) => heading.textContent,
       );
     expect(visibleNames()).toEqual(['Bandai']);
 
-    box('Kaiyodo').click();
+    brandButton('Kaiyodo').click();
     await fixture.whenStable();
 
     expect(visibleNames()).toEqual(['Kaiyodo']);
-    expect(box('Kaiyodo').getAttribute('aria-pressed')).toBe('true');
-    expect(box('Bandai').getAttribute('aria-pressed')).toBe('false');
+    expect(brandButton('Kaiyodo').getAttribute('aria-pressed')).toBe('true');
+    expect(brandButton('Bandai').getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('names every line of a brand once', () => {
+    for (const facts of page.querySelectorAll('app-brand-profile dl')) {
+      const [lines, alsoMakes] = [...facts.querySelectorAll('dd')].map((fact) => fact.textContent);
+      for (const line of lines.split(', ')) {
+        expect(alsoMakes).not.toContain(line);
+      }
+    }
+  });
+
+  it('leads back to the guide', () => {
+    expect(page.querySelector('app-guide-switch a[href="/guide"]')).not.toBeNull();
   });
 
   it('has a text for every key', () => {
